@@ -1,0 +1,613 @@
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'euplus.empreender.progress.v1';
+  const app = document.getElementById('app');
+  const saveStatus = document.getElementById('save-status');
+  let courses = [];
+  let state = loadState();
+
+  function emptyState() {
+    return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      return saved && typeof saved === 'object' ? { ...emptyState(), ...saved } : emptyState();
+    } catch (error) {
+      return emptyState();
+    }
+  }
+
+  function persist(message = 'Alterações salvas neste navegador.') {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      saveStatus.textContent = message;
+    } catch (error) {
+      saveStatus.textContent = 'O navegador não conseguiu salvar os dados. Baixe uma cópia antes de sair desta página.';
+    }
+  }
+
+  function el(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined && text !== null) element.textContent = String(text);
+    return element;
+  }
+
+  function link(label, href, className = 'button button-secondary') {
+    const a = el('a', className, label);
+    a.href = href;
+    return a;
+  }
+
+  function actionButton(label, className, callback) {
+    const button = el('button', className, label);
+    button.type = 'button';
+    button.addEventListener('click', callback);
+    return button;
+  }
+
+  function sectionHeading(eyebrow, title, copy) {
+    const header = el('div', 'section-head');
+    const lead = document.createElement('div');
+    lead.append(el('p', 'eyebrow', eyebrow), el('h2', '', title));
+    header.appendChild(lead);
+    if (copy) header.appendChild(el('p', '', copy));
+    return header;
+  }
+
+  function courseById(id) {
+    return courses.find((course) => course.course_id === id);
+  }
+
+  function moduleState(courseId, moduleNumber) {
+    return state.modules[courseId]?.[String(moduleNumber)] || {};
+  }
+
+  function ensureObject(parent, key, childKey) {
+    if (!parent[key] || typeof parent[key] !== 'object') parent[key] = {};
+    if (childKey && (!parent[key][childKey] || typeof parent[key][childKey] !== 'object')) parent[key][childKey] = {};
+    return childKey ? parent[key][childKey] : parent[key];
+  }
+
+  function bookValue(courseId, moduleNumber) {
+    return state.books[courseId]?.[String(moduleNumber)] || '';
+  }
+
+  function courseProgress(course) {
+    const modules = course.modules.filter((item) => moduleState(course.course_id, item.number).passed).length;
+    const assessment = Boolean(state.assessments[course.course_id]?.completed);
+    return { modules, total: course.modules.length, assessment, complete: modules === course.modules.length && assessment };
+  }
+
+  function progressBar(value, label) {
+    const wrapper = el('div', 'progress-wrap');
+    const track = el('div', 'progress-track');
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', label);
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.setAttribute('aria-valuenow', String(value));
+    const fill = el('div', 'progress-fill');
+    fill.style.width = `${value}%`;
+    track.appendChild(fill);
+    wrapper.appendChild(track);
+    return wrapper;
+  }
+
+  function setMain(content) {
+    app.replaceChildren(content);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    app.focus({ preventScroll: true });
+  }
+
+  function renderHome() {
+    const page = document.createElement('div');
+    const hero = el('section', 'hero');
+    const inner = el('div', 'hero-inner');
+    const heroCopy = document.createElement('div');
+    heroCopy.append(
+      el('p', 'eyebrow', 'UMA JORNADA EU+ EMPREENDER'),
+      el('h1', '', 'Uma ideia por vez. Um projeto em movimento.'),
+      el('p', 'hero-intro', 'Uma trilha prática para observar problemas reais, conversar com clientes, testar soluções e construir um pequeno negócio com os recursos que você tem hoje. Aprenda no seu ritmo, aplique no seu projeto e registre suas descobertas nos Books.'),
+    );
+    const actions = el('div', 'hero-actions');
+    actions.append(link('Começar pelo Curso 1 →', `#curso/${courses[0].course_id}`, 'button button-primary'), actionButton('Ver os 10 cursos', 'button button-dark', () => document.getElementById('lista-cursos')?.scrollIntoView({ behavior: 'smooth' })));
+    heroCopy.appendChild(actions);
+    const totalPassed = courses.reduce((sum, course) => sum + courseProgress(course).modules, 0);
+    const totalModules = courses.reduce((sum, course) => sum + course.modules.length, 0);
+    const finishedCourses = courses.filter((course) => courseProgress(course).complete).length;
+    const stat = el('aside', 'hero-stat');
+    stat.setAttribute('aria-label', 'Resumo da jornada');
+    stat.append(el('strong', '', '10'), el('span', '', 'cursos para transformar intenção em prática'), el('small', '', `${finishedCourses} de 10 certificados · ${totalPassed} de ${totalModules} testes aprovados`));
+    inner.append(heroCopy, stat);
+    hero.appendChild(inner);
+    page.appendChild(hero);
+
+    const summary = el('section', 'overview-panel');
+    const overviewTop = el('div', 'overview-top');
+    const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
+    const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
+    overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
+    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso também inclui uma mini-prova aplicada e um certificado próprio.'));
+    page.appendChild(summary);
+
+    const content = el('div', 'content-wrap');
+    content.id = 'lista-cursos';
+    content.appendChild(sectionHeading('O PERCURSO', 'De uma ideia inicial a um plano de crescimento', 'Os cursos avançam do entendimento do problema e do cliente até vendas, operação, finanças e crescimento. Você pode seguir a sequência ou abrir o tema que mais ajuda agora.'));
+    const grid = el('div', 'course-grid');
+    courses.forEach((course, index) => {
+      const progress = courseProgress(course);
+      const card = el('article', 'course-card');
+      const top = el('div', 'course-card-top');
+      top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
+      card.append(top, el('h3', '', course.title), el('p', '', course.summary));
+      const mini = el('div', 'progress-mini');
+      mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', progress.assessment ? 'Mini-prova concluída · certificado liberado' : 'Inclui Book e mini-prova aplicada'));
+      card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
+      grid.appendChild(card);
+    });
+    content.appendChild(grid);
+
+    const steps = el('section', 'learning-steps');
+    [['01 · Observe','Encontre um problema real e entenda quem o vive.'],['02 · Teste','Converse, experimente e registre o que a evidência mostra.'],['03 · Construa','Transforme aprendizados em escolhas, rotina e próximos passos.']].forEach(([title, copy]) => {
+      const card = el('article', 'step-card');
+      card.append(el('strong', '', title), el('p', '', copy));
+      steps.appendChild(card);
+    });
+    content.appendChild(steps);
+    page.appendChild(content);
+    setMain(page);
+  }
+
+  function renderCourse(course) {
+    const progress = courseProgress(course);
+    const page = document.createElement('div');
+    const heading = el('section', 'page-heading');
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · ${course.course_id.replace('curso-', 'CURSO ')}`), el('h1', '', course.title), el('p', '', course.summary), el('p', '', course.objective));
+    const meta = el('div', 'course-meta');
+    meta.append(el('span', 'pill', '7 módulos'), el('span', 'pill', '1 teste por módulo'), el('span', 'pill', 'Book preenchível'), el('span', 'pill', 'Mini-prova aplicada'));
+    heading.appendChild(meta);
+    const actions = el('div', 'heading-actions no-print');
+    actions.append(link('Abrir o Book do curso', `#book/${course.course_id}`), link(progress.complete ? 'Ver certificado' : 'Requisitos do certificado', `#certificado/${course.course_id}`), link('Voltar à trilha', '#trilha'));
+    heading.appendChild(actions);
+    page.appendChild(heading);
+
+    const wrap = el('div', 'content-wrap narrow');
+    const percent = Math.round(progress.modules / progress.total * 100);
+    const summary = el('section', 'panel');
+    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`));
+    wrap.appendChild(summary);
+    wrap.appendChild(sectionHeading('SETE PASSOS', 'Escolha um módulo e coloque a ideia em prática', 'Leia a microaula, experimente a atividade e responda ao teste. Suas anotações ficam no Book deste curso.'));
+    const list = el('div', 'module-list');
+    course.modules.forEach((module) => {
+      const passed = moduleState(course.course_id, module.number).passed;
+      const card = el('article', `module-card${passed ? ' is-done' : ''}`);
+      card.append(el('span', 'module-index', passed ? '✓' : String(module.number)));
+      const info = document.createElement('div');
+      info.append(el('h3', '', module.title), el('p', '', module.outcome));
+      card.append(info, link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary'));
+      list.appendChild(card);
+    });
+    wrap.appendChild(list);
+    const assessment = el('section', 'assessment-card');
+    assessment.append(el('p', 'eyebrow', 'FECHAMENTO DO CURSO'), el('h2', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', 'A mini-prova é uma aplicação do seu projeto: registre uma entrega concreta e faça uma autoavaliação pelos critérios apresentados.'));
+    assessment.appendChild(link(progress.assessment ? 'Revisar mini-prova' : 'Fazer mini-prova aplicada →', `#prova/${course.course_id}`, 'button button-secondary'));
+    wrap.appendChild(assessment);
+    page.appendChild(wrap);
+    setMain(page);
+  }
+
+  function renderModule(course, module) {
+    const page = document.createElement('div');
+    const heading = el('section', 'page-heading');
+    heading.append(el('p', 'eyebrow', `${course.title} · MÓDULO ${module.number} DE 7`), el('h1', '', module.title), el('p', '', module.outcome));
+    const actions = el('div', 'heading-actions no-print');
+    actions.append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
+    heading.appendChild(actions);
+    page.appendChild(heading);
+
+    const wrap = el('div', 'content-wrap');
+    const layout = el('div', 'module-layout');
+    const main = el('article', 'panel lesson-copy');
+    main.append(el('p', 'eyebrow', 'MICROAULA'), el('h2', '', 'Uma ideia para levar à prática'));
+    module.lesson.split(/\n\s*\n/).filter(Boolean).forEach((paragraph) => main.appendChild(el('p', '', paragraph)));
+    const activity = el('section', 'callout');
+    activity.append(el('h3', '', 'Experimente agora'), el('p', '', module.activity));
+    main.appendChild(activity);
+    const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
+    const bookHelp = el('p', 'field-help', 'Salvo automaticamente neste navegador. Você pode editar a resposta mais tarde e imprimir ou salvar o Book em PDF.');
+    const bookArea = el('textarea', 'text-area');
+    bookArea.id = 'book-answer';
+    bookArea.value = bookValue(course.course_id, module.number);
+    bookLabel.htmlFor = bookArea.id;
+    main.append(bookLabel, el('p', 'book-prompt', module.book_prompt), bookArea, bookHelp);
+    bookArea.addEventListener('input', () => {
+      const book = ensureObject(state, 'books');
+      ensureObject(book, course.course_id)[String(module.number)] = bookArea.value;
+      persist();
+    });
+
+    const side = el('aside', 'panel');
+    side.append(el('p', 'eyebrow', 'TESTE DO MÓDULO'), el('h2', '', 'Confira seu entendimento'));
+    const form = document.createElement('form');
+    const quizId = `quiz-${course.course_id}-${module.number}`;
+    const fieldset = document.createElement('fieldset');
+    fieldset.className = 'quiz-options';
+    const legend = el('legend', '', module.quiz.question);
+    fieldset.appendChild(legend);
+    const saved = moduleState(course.course_id, module.number);
+    module.quiz.options.forEach((option, index) => {
+      const label = el('label', 'quiz-option');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = quizId;
+      input.value = String(index);
+      input.checked = Number(saved.selected) === index;
+      label.append(input, el('span', '', option));
+      fieldset.appendChild(label);
+    });
+    const feedback = el('p', 'status-line');
+    feedback.setAttribute('role', 'status');
+    const priorFeedback = () => {
+      if (saved.passed) {
+        feedback.className = 'feedback';
+        feedback.textContent = `Teste aprovado. ${module.quiz.explanation}`;
+      } else if (saved.selected !== undefined && saved.selected !== null) {
+        feedback.className = 'feedback error';
+        feedback.textContent = 'Resposta registrada. Você pode tentar outra opção após revisar a microaula.';
+      }
+    };
+    priorFeedback();
+    form.append(fieldset, actionButton('Conferir resposta', 'button', () => {}), feedback);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const checked = form.querySelector('input[type="radio"]:checked');
+      if (!checked) {
+        feedback.className = 'status-line';
+        feedback.textContent = 'Escolha uma opção para conferir.';
+        return;
+      }
+      const selected = Number(checked.value);
+      const progress = ensureObject(state, 'modules');
+      const courseModules = ensureObject(progress, course.course_id);
+      const old = courseModules[String(module.number)] || {};
+      courseModules[String(module.number)] = { ...old, selected, passed: old.passed === true || selected === module.quiz.answer_index };
+      const passed = courseModules[String(module.number)].passed;
+      persist(passed ? 'Teste aprovado e progresso atualizado neste navegador.' : 'Resposta registrada. Revise e tente novamente.');
+      feedback.className = passed ? 'feedback' : 'feedback error';
+      feedback.textContent = passed ? `Resposta adequada. ${module.quiz.explanation}` : 'Ainda não. Revise a microaula, escolha outra opção e tente novamente.';
+      const index = side.querySelector('.module-status');
+      if (index) index.textContent = passed ? 'Módulo concluído' : 'Teste pendente';
+      if (passed) checked.focus();
+    });
+    const submit = form.querySelector('button');
+    submit.type = 'submit';
+    side.appendChild(form);
+    const moduleStatus = el('p', 'module-status status-line', saved.passed ? 'Módulo concluído' : 'Teste pendente');
+    side.appendChild(moduleStatus);
+    layout.append(main, side);
+    wrap.appendChild(layout);
+
+    const nav = el('div', 'actions-row no-print');
+    const prev = course.modules.find((item) => item.number === module.number - 1);
+    const next = course.modules.find((item) => item.number === module.number + 1);
+    if (prev) nav.appendChild(link('← Módulo anterior', `#curso/${course.course_id}/modulo/${prev.number}`));
+    if (next) nav.appendChild(link('Próximo módulo →', `#curso/${course.course_id}/modulo/${next.number}`));
+    else nav.appendChild(link('Mini-prova aplicada →', `#prova/${course.course_id}`));
+    wrap.appendChild(nav);
+    page.appendChild(wrap);
+    setMain(page);
+  }
+
+  function profileField(labelText, key, placeholder = '') {
+    const label = el('label', 'field-label', labelText);
+    const input = el('input', 'text-input');
+    input.type = 'text';
+    input.value = state.profile[key] || '';
+    input.placeholder = placeholder;
+    input.addEventListener('input', () => {
+      state.profile[key] = input.value;
+      persist();
+    });
+    label.htmlFor = `profile-${key}`;
+    input.id = `profile-${key}`;
+    const group = document.createElement('div');
+    group.append(label, input);
+    return group;
+  }
+
+  function textAreaField(labelText, value, placeholder, onInput, id) {
+    const group = document.createElement('div');
+    const label = el('label', 'field-label', labelText);
+    const area = el('textarea', 'text-area');
+    area.id = id;
+    area.value = value || '';
+    if (placeholder) area.placeholder = placeholder;
+    label.htmlFor = id;
+    area.addEventListener('input', () => onInput(area.value));
+    group.append(label, area);
+    return group;
+  }
+
+  function renderBook(course) {
+    const page = document.createElement('div');
+    const heading = el('section', 'page-heading');
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Os campos ficam neste navegador; use “Imprimir / salvar em PDF” para guardar ou levar uma cópia.'));
+    const actions = el('div', 'heading-actions no-print');
+    actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
+    heading.appendChild(actions);
+    page.appendChild(heading);
+
+    const wrap = el('div', 'content-wrap narrow');
+    const cover = el('section', 'book-cover print-document');
+    cover.append(el('p', 'eyebrow', 'CADERNO DE TRABALHO'), el('h2', '', `Book · ${course.title}`), el('p', '', 'Preencha em etapas. Não é necessário ter todas as respostas hoje: registre o que sabe, o que está supondo e o que ainda precisa descobrir.'));
+    const coverGrid = el('div', 'book-cover-grid');
+    const nameGroup = profileField('Nome (opcional)', 'name', 'Como gostaria de identificar este caderno');
+    const projectGroup = profileField('Projeto / negócio (opcional)', 'project', 'Nome provisório também vale');
+    coverGrid.append(nameGroup, projectGroup);
+    cover.appendChild(coverGrid);
+    wrap.appendChild(cover);
+    course.modules.forEach((module) => {
+      const section = el('section', 'book-module print-document');
+      section.append(el('p', 'eyebrow', `MÓDULO ${String(module.number).padStart(2, '0')}`), el('h3', '', module.title), el('p', 'book-prompt', module.book_prompt));
+      const label = el('label', 'field-label', 'Minha resposta / registro');
+      const area = el('textarea', 'text-area');
+      area.id = `book-${course.course_id}-${module.number}`;
+      area.value = bookValue(course.course_id, module.number);
+      label.htmlFor = area.id;
+      area.addEventListener('input', () => {
+        ensureObject(state, 'books', course.course_id)[String(module.number)] = area.value;
+        persist();
+      });
+      section.append(label, area);
+      wrap.appendChild(section);
+    });
+    const closing = el('section', 'book-module print-document');
+    closing.append(el('p', 'eyebrow', 'SÍNTESE DO CURSO'), el('h3', '', 'O que mudou no meu entendimento?'));
+    closing.appendChild(textAreaField('O que aprendi, o que continua incerto e qual será meu próximo passo?', state.journey[course.course_id] || '', 'Registre sua síntese e uma ação que pretende experimentar.', (value) => { state.journey[course.course_id] = value; persist(); }, `journey-${course.course_id}`));
+    wrap.appendChild(closing);
+    page.appendChild(wrap);
+    setMain(page);
+  }
+
+  function renderAssessment(course) {
+    const page = document.createElement('div');
+    const heading = el('section', 'page-heading');
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · MINI-PROVA APLICADA`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
+    const actions = el('div', 'heading-actions no-print');
+    actions.append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
+    heading.appendChild(actions);
+    page.appendChild(heading);
+    const wrap = el('div', 'content-wrap narrow');
+    const panel = el('section', 'assessment-card');
+    panel.append(el('p', 'eyebrow', 'APLIQUE AO SEU PROJETO'), el('h2', '', 'Prepare uma entrega pequena e concreta'), el('p', '', 'Use o projeto em que está trabalhando. A mini-prova é uma atividade de aprendizagem e autoavaliação, não uma nota externa.'));
+    const saved = state.assessments[course.course_id] || {};
+    panel.appendChild(textAreaField('Sua entrega', saved.text || '', 'Descreva o artefato, a decisão, o teste ou o plano que produziu. Inclua contexto suficiente para você retomar depois.', (value) => {
+      const assessment = ensureObject(state, 'assessments');
+      assessment[course.course_id] = { ...assessment[course.course_id], text: value };
+      persist();
+    }, `assessment-${course.course_id}`));
+    panel.appendChild(el('h3', '', 'Revise sua entrega'));
+    panel.appendChild(el('p', '', 'Marque os critérios que sua entrega atende. Você pode voltar, editar e revisar a mini-prova.'));
+    const rubric = el('div', 'rubric');
+    course.final_assessment.rubric.forEach((criterion, index) => {
+      const label = el('label', '');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = Boolean(saved.rubric?.[String(index)]);
+      input.addEventListener('change', () => {
+        const assessment = ensureObject(state, 'assessments');
+        if (!assessment[course.course_id]) assessment[course.course_id] = { text: '', rubric: {}, completed: false };
+        if (!assessment[course.course_id].rubric) assessment[course.course_id].rubric = {};
+        assessment[course.course_id].rubric[String(index)] = input.checked;
+        persist();
+      });
+      label.append(input, el('span', '', criterion));
+      rubric.appendChild(label);
+    });
+    panel.appendChild(rubric);
+    const status = el('p', 'status-line');
+    status.setAttribute('role', 'status');
+    status.textContent = saved.completed ? 'Mini-prova registrada como concluída neste navegador.' : 'Para concluir, registre uma entrega e marque os critérios que atende.';
+    const finish = actionButton(saved.completed ? 'Atualizar conclusão' : 'Concluir mini-prova', 'button button-primary', () => {
+      const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
+      const checks = Array.from(rubric.querySelectorAll('input[type="checkbox"]'));
+      if (!text) { status.textContent = 'Escreva sua entrega antes de concluir.'; panel.querySelector(`#assessment-${course.course_id}`).focus(); return; }
+      if (checks.some((input) => !input.checked)) { status.textContent = 'Revise os critérios e marque os que sua entrega atende antes de concluir.'; return; }
+      const assessment = ensureObject(state, 'assessments');
+      assessment[course.course_id] = { ...assessment[course.course_id], text, completed: true };
+      persist('Mini-prova concluída e salva neste navegador.');
+      status.textContent = 'Mini-prova concluída. Se os sete testes também estiverem aprovados, o certificado deste curso está liberado.';
+      renderAssessment(course);
+    });
+    panel.append(status, finish);
+    const certificate = link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary');
+    const actionsRow = el('div', 'actions-row no-print');
+    actionsRow.appendChild(certificate);
+    panel.appendChild(actionsRow);
+    wrap.appendChild(panel);
+    page.appendChild(wrap);
+    setMain(page);
+  }
+
+  function renderCertificate(course) {
+    const page = document.createElement('div');
+    const wrap = el('div', 'certificate-wrap');
+    const progress = courseProgress(course);
+    const heading = el('div', 'no-print');
+    heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Certificado de conclusão'), el('p', '', `Para liberar o certificado de ${course.title}, aprove os sete testes dos módulos e conclua a mini-prova aplicada.`));
+    const req = el('section', 'panel');
+    req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `Mini-prova aplicada: ${progress.assessment ? 'concluída' : 'pendente'}.`));
+    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos neste navegador. Informe o nome que deseja exibir para preparar o certificado.' : 'Continue pelo curso: complete os sete testes e registre a mini-prova aplicada.');
+    req.appendChild(status);
+    wrap.append(heading, req);
+    if (progress.complete) {
+      const form = el('section', 'panel no-print');
+      const label = el('label', 'field-label', 'Nome para o certificado');
+      label.htmlFor = `certificate-name-${course.course_id}`;
+      const input = el('input', 'text-input');
+      input.id = label.htmlFor;
+      input.type = 'text';
+      input.autocomplete = 'name';
+      input.value = state.certificates[course.course_id]?.name || '';
+      input.addEventListener('input', () => {
+        ensureObject(state, 'certificates')[course.course_id] = { ...state.certificates[course.course_id], name: input.value };
+        persist();
+      });
+      const certStatus = el('p', 'status-line');
+      const paper = el('section', 'certificate-paper print-document hidden');
+      paper.setAttribute('aria-label', `Certificado EU+ Empreender: ${course.title}`);
+      function updatePaper() {
+        paper.replaceChildren(
+          el('div', 'certificate-mark', 'EU+'),
+          el('p', 'certificate-title', 'Certificado de conclusão'),
+          el('h1', '', 'Uma ideia em movimento.'),
+          el('p', '', 'Certificamos que'),
+          el('p', 'certificate-name', input.value.trim()),
+          el('p', '', 'concluiu a jornada de aprendizagem'),
+          el('p', 'certificate-course', course.title),
+          el('p', 'certificate-note', 'com sete módulos de aprendizagem, testes formativos e uma mini-prova aplicada ao seu projeto.'),
+          el('p', 'certificate-date', `Emitido em ${new Date().toLocaleDateString('pt-BR')}`),
+          el('p', 'certificate-footnote', 'Certificado gerado localmente para registro pessoal. Não possui validação externa enquanto não houver serviço de emissão e verificação.')
+        );
+      }
+      const show = actionButton('Preparar certificado', 'button button-primary', () => {
+        const name = input.value.trim();
+        if (name.length < 3) { certStatus.textContent = 'Informe um nome com pelo menos 3 caracteres.'; input.focus(); return; }
+        state.certificates[course.course_id] = { ...state.certificates[course.course_id], name };
+        persist('Nome do certificado salvo neste navegador.');
+        updatePaper();
+        paper.classList.remove('hidden');
+        certStatus.textContent = 'Certificado preparado. Use “Imprimir / salvar em PDF” para guardar uma cópia.';
+      });
+      const print = actionButton('Imprimir / salvar em PDF', 'button button-secondary', () => window.print());
+      form.append(label, input, el('p', 'field-help', 'O nome é usado apenas nesta página e fica neste navegador.'), el('div', 'actions-row no-print'));
+      form.querySelector('.actions-row').append(show, print);
+      form.appendChild(certStatus);
+      wrap.append(form, paper);
+      if (state.certificates[course.course_id]?.name) {
+        input.value = state.certificates[course.course_id].name;
+      }
+    }
+    const nav = el('div', 'actions-row no-print');
+    nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha', '#trilha'));
+    wrap.appendChild(nav);
+    page.appendChild(wrap);
+    setMain(page);
+  }
+
+  function renderVolume() {
+    const page = document.createElement('div');
+    const heading = el('section', 'page-heading');
+    heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · VOLUME FINAL'), el('h1', '', 'Minha jornada empreendedora'), el('p', '', 'Os dez Books reunidos em um volume só. As respostas são puxadas dos Books de cada curso; acrescente uma síntese final para registrar como sua ideia e suas escolhas evoluíram.'));
+    const actions = el('div', 'heading-actions no-print');
+    actions.append(actionButton('Imprimir / salvar volume em PDF', 'button button-primary', () => window.print()), link('Voltar à trilha', '#trilha'));
+    heading.appendChild(actions);
+    page.appendChild(heading);
+    const wrap = el('div', 'content-wrap');
+    const cover = el('section', 'book-cover print-document');
+    cover.append(el('p', 'eyebrow', 'EU+ EMPREENDER'), el('h2', '', 'Volume da jornada'), el('p', '', 'Um registro de perguntas, evidências, experiências e decisões reunido ao longo dos dez cursos.'));
+    const grid = el('div', 'book-cover-grid');
+    grid.append(profileField('Nome (opcional)', 'name', 'Como gostaria de identificar seu volume'), profileField('Projeto / negócio', 'project', 'Nome provisório também vale'));
+    cover.appendChild(grid);
+    wrap.appendChild(cover);
+    courses.forEach((course, index) => {
+      const chapter = el('section', 'volume-chapter print-document');
+      chapter.append(el('p', 'eyebrow', `CURSO ${String(index + 1).padStart(2, '0')}`), el('h2', '', course.title), el('p', '', course.summary));
+      course.modules.forEach((module) => {
+        const entry = el('div', 'book-module');
+        entry.append(el('h3', '', `M${module.number} · ${module.title}`), el('p', 'book-prompt', module.book_prompt), el('p', '', bookValue(course.course_id, module.number) || 'Resposta ainda não registrada.'));
+        chapter.appendChild(entry);
+      });
+      const synthesisLabel = el('label', 'field-label', 'Síntese deste curso');
+      const synthesisArea = el('textarea', 'text-area');
+      synthesisArea.id = `synthesis-${course.course_id}`;
+      synthesisArea.value = state.journey[course.course_id] || '';
+      synthesisLabel.htmlFor = synthesisArea.id;
+      synthesisArea.addEventListener('input', () => { state.journey[course.course_id] = synthesisArea.value; persist(); });
+      chapter.append(synthesisLabel, synthesisArea);
+      wrap.appendChild(chapter);
+    });
+    const final = el('section', 'volume-chapter print-document');
+    final.append(el('p', 'eyebrow', 'SÍNTESE DA JORNADA'), el('h2', '', 'O que vou levar para os próximos 90 dias?'));
+    const prompts = [
+      ['A ideia e o público que escolhi', 'journeyIdea'],
+      ['As evidências mais importantes que reuni', 'journeyEvidence'],
+      ['O que mudei de opinião — e por quê', 'journeyLearning'],
+      ['Três próximos passos, com datas ou sinais de conclusão', 'journeyNext']
+    ];
+    prompts.forEach(([label, key]) => final.appendChild(textAreaField(label, state.journey[key] || '', 'Escreva sua síntese.', (value) => { state.journey[key] = value; persist(); }, `journey-${key}`)));
+    wrap.appendChild(final);
+    page.appendChild(wrap);
+    setMain(page);
+  }
+
+  function render() {
+    if (!courses.length) return;
+    document.querySelectorAll('[data-nav]').forEach((item) => {
+      const current = item.dataset.nav === (location.hash.startsWith('#volume') ? 'volume' : 'trilha');
+      if (current) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
+    });
+    const parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+    if (parts[0] === 'volume') { renderVolume(); return; }
+    if (parts[0] === 'curso' && parts[1]) {
+      const course = courseById(parts[1]);
+      if (!course) { renderHome(); return; }
+      if (parts[2] === 'modulo' && parts[3]) {
+        const module = course.modules.find((item) => item.number === Number(parts[3]));
+        if (module) { renderModule(course, module); return; }
+      }
+      renderCourse(course);
+      return;
+    }
+    if (parts[0] === 'book' && parts[1]) {
+      const course = courseById(parts[1]);
+      if (course) { renderBook(course); return; }
+    }
+    if (parts[0] === 'prova' && parts[1]) {
+      const course = courseById(parts[1]);
+      if (course) { renderAssessment(course); return; }
+    }
+    if (parts[0] === 'certificado' && parts[1]) {
+      const course = courseById(parts[1]);
+      if (course) { renderCertificate(course); return; }
+    }
+    renderHome();
+  }
+
+  document.getElementById('export-backup').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Empreender', state }, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'euplus-empreender-meu-progresso.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    saveStatus.textContent = 'Cópia do progresso baixada para este dispositivo.';
+  });
+
+  document.getElementById('clear-data').addEventListener('click', () => {
+    if (!window.confirm('Apagar o progresso, as respostas dos Books e as informações salvas neste navegador? Esta ação não pode ser desfeita.')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = emptyState();
+    saveStatus.textContent = 'Seus dados locais foram apagados.';
+    render();
+  });
+
+  window.addEventListener('hashchange', render);
+  fetch('./data/cursos.json')
+    .then((response) => { if (!response.ok) throw new Error('Não foi possível carregar os cursos.'); return response.json(); })
+    .then((data) => {
+      if (!Array.isArray(data) || data.length !== 10) throw new Error('A trilha precisa conter os 10 cursos previstos.');
+      courses = data;
+      render();
+    })
+    .catch((error) => {
+      const panel = el('section', 'loading-panel');
+      panel.append(el('p', 'eyebrow', 'EU+ EMPREENDER'), el('h1', '', 'Não foi possível abrir os cursos'), el('p', '', `${error.message} Se você abriu o arquivo diretamente, inicie um servidor local conforme as instruções do README.`), link('Recarregar', '#trilha'));
+      setMain(panel);
+    });
+})();

@@ -1,0 +1,57 @@
+# EU+ Empreender
+
+Trilha educacional estática, aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis, mini-provas aplicadas e um certificado local por curso.
+
+## Abrir o portal
+
+A página precisa ser servida por HTTP para carregar o arquivo de cursos. Com Python 3 instalado, na pasta do projeto execute:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra `http://localhost:8000`. O ponto de entrada é `index.html`; o conteúdo curricular está em `data/cursos.json`.
+
+## Como funciona para o aluno
+
+1. Escolha um curso e avance pelos sete módulos. Cada teste formativo tem quatro alternativas; a resposta correta conclui o teste daquele módulo.
+2. Use o Book do curso ou o campo no próprio módulo para registrar o trabalho. As respostas são editáveis e salvas automaticamente no navegador.
+3. Conclua a mini-prova aplicada: registre uma entrega concreta e revise os três critérios do curso.
+4. Depois dos sete testes e da mini-prova, informe o nome e prepare o certificado daquele curso.
+5. Em **Minha jornada**, reúna os dez Books e acrescente uma síntese dos próximos 90 dias. Use **Imprimir / salvar em PDF** no Book, certificado ou volume.
+
+A navegação não exige cadastro, e-mail, senha, pagamento nem serviço de sincronização. É possível baixar uma cópia JSON do progresso e apagar os dados locais pela faixa superior. O progresso permanece no armazenamento local deste navegador e endereço; trocar de dispositivo, perfil ou endereço, limpar dados do navegador ou usar navegação privada pode deixá-lo indisponível.
+
+Os certificados são preparados no navegador para registro pessoal. Como não há backend autorizado nesta etapa, não existe validação externa de identidade ou autenticidade.
+
+## Conteúdo da trilha
+
+1. Fundamentos do Empreender
+2. Cliente, Mercado e Oportunidade
+3. Proposta de Valor e Modelo de Negócio
+4. Validação e Primeiras Vendas
+5. Marketing Prático e Presença Digital
+6. Vendas e Relacionamento com Clientes
+7. Operação Enxuta e Gestão do Trabalho
+8. Finanças para Empreendedores
+9. Formalização, Riscos e Governança
+10. Tecnologia, IA e Crescimento Sustentável
+
+Cada Book acompanha os módulos do curso e pode ser impresso ou salvo em PDF pelo navegador. O volume final reúne os registros dos dez Books em uma jornada única. A interface é responsiva e usa texto nativo e componentes acessíveis; não há dependência de imagens ou de serviços externos para carregar os cursos.
+
+## Testes de integridade
+
+Com Python 3 e Node.js instalados:
+
+```bash
+python3 -m unittest discover -s tests -v
+node --check app.js
+```
+
+Os testes conferem quantidade e estrutura dos cursos, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, trilha do primeiro módulo e ausência de chamadas a backend.
+
+## Publicação
+
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. O site não recebe cadastros nem transmite as respostas dos Books.
+
+O repositório `eumaisempresa/empreender` é a fonte deste portal. O projeto separado `eumaisempresa/executivo` foi consultado apenas como referência de organização e princípios de experiência; seus arquivos não são alterados por este projeto.
