@@ -8,10 +8,10 @@
     "answer_index": 1,
     "explanation": "A opção 1 considera os elementos necessários, explicita responsabilidades e prepara uma alternativa sem fazer suposições não confirmadas.",
     "options": [
-      "Contar apenas o dinheiro pago, ignorando tempo e materiais próprios.",
-      "Listar recursos, parceiros, custos e limites, atribuir responsáveis e prever uma alternativa para a principal lacuna.",
-      "Assumir que um parceiro ajudará porque demonstrou simpatia pela ideia.",
-      "Comprar todos os equipamentos antes de conversar com clientes."
+      "Contar apenas o dinheiro pago, ignorando tempo, materiais próprios e limites da entrega planejada.",
+      "Listar recursos, parceiros, custos e limites, atribuir responsáveis e prever alternativa para a principal lacuna.",
+      "Assumir que um parceiro ajudará porque demonstrou simpatia pela ideia, sem confirmar sua disponibilidade.",
+      "Comprar todos os equipamentos necessários antes de conversar com clientes ou testar a entrega proposta."
     ],
     "question": "Qual prática ajuda a verificar se uma entrega é viável antes de ampliá-la?"
   },

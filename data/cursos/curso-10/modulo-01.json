@@ -1,6 +1,6 @@
 {
   "activity": "Converse com três pessoas do público, registre respostas sem tentar convencer e escolha um teste de baixo custo para sete dias.",
-  "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
+  "book_prompt": "Meu ponto de partida: tema; público; estágio; fato ou evidência; recursos; limites; hipótese; decisão; ação de 7 dias; sinal observável.",
   "lesson": "Crescer começa por entender demanda, capacidade e limites, não por comprar ferramentas. Hipótese é uma ideia ainda não verificada; evidência é um sinal observado, como pedidos ou conversas registradas. Exemplo: uma confeiteira percebe interesse em bolos para pequenas celebrações, mas nota que sua cozinha já está no limite. Na prática, separe fatos de suposições, escolha uma ação pequena e observe um sinal de aprendizado antes de ampliar a oferta.",
   "number": 1,
   "outcome": "Distinguir fatos, evidências, hipóteses, recursos e limites e definir uma ação de sete dias com sinal observável.",
@@ -8,12 +8,29 @@
     "answer_index": 1,
     "explanation": "Crescimento responsável combina evidências, capacidade real e teste pequeno.",
     "options": [
-      "Comprar ferramentas antes de confirmar demanda.",
-      "Separar fatos de hipóteses, testar uma ação pequena e observar um sinal definido.",
-      "Aceitar todos os pedidos mesmo sem capacidade.",
-      "Imitar outra empresa que cresceu."
+      "Comprar ferramentas antes de confirmar a demanda do público.",
+      "Separar fatos de hipóteses, testar pequeno e observar um sinal.",
+      "Aceitar todos os pedidos sem verificar a capacidade disponível.",
+      "Imitar outra empresa sem avaliar contexto, recursos ou capacidade."
     ],
     "question": "Qual atitude demonstra melhor prontidão responsável para crescer?"
   },
-  "title": "Prontidão para crescer"
+  "title": "Prontidão para crescer",
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
 }

@@ -8,10 +8,10 @@
     "answer_index": 1,
     "explanation": "Uma decisão responsável conecta os registros à interpretação, reconhece incertezas e define uma ação seguinte.",
     "options": [
-      "Continuar automaticamente, qualquer que seja o resultado",
-      "Escolher continuar, ajustar ou interromper explicando evidências, incertezas e próximo passo",
-      "Descartar todos os registros porque são pequenos",
-      "Concluir que uma única resposta representa todo o mercado"
+      "Continuar automaticamente, independentemente dos resultados observados no teste",
+      "Escolher continuar, ajustar ou interromper com evidências, incertezas e próximo passo",
+      "Descartar registros porque o primeiro teste foi pequeno",
+      "Concluir que uma resposta representa todo o mercado"
     ],
     "question": "Qual é uma boa decisão após um primeiro teste?"
   },

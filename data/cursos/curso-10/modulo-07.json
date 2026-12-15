@@ -8,12 +8,29 @@
     "answer_index": 2,
     "explanation": "O plano orienta ação e aprendizado com limites e revisão baseada em sinais.",
     "options": [
-      "Muitas ações sem responsáveis.",
-      "Promessa de resultado garantido.",
-      "Prioridades, experimentos, recursos, sinais e revisões.",
-      "Compra antecipada de todas as ferramentas."
+      "Listar muitas ações sem responsáveis, sinais ou datas de revisão.",
+      "Prometer resultados garantidos sem testar hipóteses ou limites.",
+      "Definir prioridades, experimentos, recursos, sinais e revisões periódicas.",
+      "Comprar todas as ferramentas antes de validar necessidades e capacidade."
     ],
     "question": "O que não pode faltar em um plano de crescimento de 90 dias?"
   },
-  "title": "Plano de crescimento de 90 dias"
+  "title": "Plano de crescimento de 90 dias",
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
 }

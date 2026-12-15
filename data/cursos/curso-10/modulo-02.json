@@ -8,12 +8,29 @@
     "answer_index": 2,
     "explanation": "A ferramenta deve atender necessidade real sem aumentar desnecessariamente custo ou complexidade.",
     "options": [
-      "Ter o maior número de funções.",
-      "Ser a mais comentada nas redes.",
-      "Resolver uma tarefa concreta de modo proporcional ao negócio.",
-      "Exigir mudança completa imediata."
+      "Escolher a ferramenta com mais funções, mesmo sem necessidade.",
+      "Adotar a ferramenta mais comentada nas redes sociais.",
+      "Escolher solução proporcional para resolver uma tarefa concreta.",
+      "Exigir mudança completa antes de testar a solução escolhida."
     ],
     "question": "Qual é o melhor primeiro critério para escolher uma ferramenta?"
   },
-  "title": "Ferramentas digitais proporcionais"
+  "title": "Ferramentas digitais proporcionais",
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
 }

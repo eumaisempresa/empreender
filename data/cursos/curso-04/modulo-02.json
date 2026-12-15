@@ -8,10 +8,10 @@
     "answer_index": 2,
     "explanation": "Um experimento informativo conecta uma dúvida específica a um procedimento e a evidências que serão registradas.",
     "options": [
-      "Testa muitas hipóteses sem definir o que será observado",
+      "Testa hipóteses diferentes sem definir evidência ou critério",
       "É grande e caro para parecer mais profissional",
-      "Responde a uma dúvida específica e define previamente o que será registrado",
-      "Evita registrar resultados para não influenciar a decisão"
+      "Responde uma dúvida específica e define o registro da evidência",
+      "Evita registrar resultados para preservar a decisão inicial"
     ],
     "question": "Qual é uma característica de um experimento informativo?"
   },

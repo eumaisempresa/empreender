@@ -8,10 +8,10 @@
     "answer_index": 2,
     "explanation": "A opção 2 explicita a oferta, mantém preço e formato como teste e define um sinal observável, sem garantir receita.",
     "options": [
-      "Definir o maior preço possível e tratá-lo como definitivo.",
-      "Copiar o preço de um concorrente sem investigar a entrega.",
-      "Descrever o que será entregue, propor um formato e preço experimentais e indicar que comportamento será observado.",
-      "Escolher uma assinatura porque ela sempre garante receita recorrente."
+      "Definir o maior preço possível para a oferta e tratá-lo como decisão definitiva desde o início.",
+      "Copiar o preço de um concorrente próximo, sem investigar diferenças na entrega ou no público.",
+      "Descrever a entrega, propor preço e formato experimentais e indicar qual comportamento será observado.",
+      "Escolher uma assinatura para a oferta, supondo que ela sempre garanta receita recorrente ao negócio."
     ],
     "question": "O que caracteriza uma hipótese de receita bem formulada?"
   },

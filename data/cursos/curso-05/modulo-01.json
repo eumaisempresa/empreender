@@ -1,6 +1,6 @@
 {
   "activity": "Converse gratuitamente com três pessoas que poderiam usar a solução. Pergunte em que situação buscariam algo assim, o que valorizam e como resolvem hoje. Registre palavras repetidas e revise sua frase de posicionamento.",
-  "book_prompt": "Meu ponto de partida — Ideia: ____; Público: ____; Estágio: ____; Fatos e evidências atuais: ____; Recursos: ____; Limites: ____; Hipóteses: ____; Ação de 7 dias: ____; Sinal observável de aprendizado: ____.",
+  "book_prompt": "Oferta: ____; público: ____; situação de compra: ____; problema: ____; evidência: ____; fato observado: ____; canal: ____; mensagem: ____; decisão: ____; próximo passo em 7 dias: ____.",
   "lesson": "Posicionamento é escolher, com clareza, para quem o negócio trabalha, em qual contexto ajuda e que espaço deseja ocupar na memória das pessoas. Não é dizer que serve para todo mundo; é fazer uma escolha que orienta decisões. Por exemplo, uma pequena confeiteira pode atender pessoas que buscam bolos caseiros sem lactose para encontros familiares, em vez de comunicar apenas “faço doces”. Na prática, escreva uma frase provisória com público, situação e diferença percebida. Trate-a como hipótese: converse com algumas pessoas e observe se ela faz sentido.",
   "number": 1,
   "outcome": "Redigir uma hipótese de posicionamento contendo público, contexto de uso e espaço desejado para a marca.",
@@ -8,9 +8,9 @@
     "answer_index": 1,
     "explanation": "Um posicionamento inicial orienta o foco e deve ser tratado como hipótese verificável, não como certeza.",
     "options": [
-      "Atender todas as pessoas com qualquer necessidade, usando muitas mensagens diferentes.",
-      "Definir um público e uma situação de necessidade, formulando uma promessa que ainda será verificada.",
-      "Escolher apenas uma cor para o logotipo antes de conversar com possíveis clientes.",
+      "Atender qualquer pessoa com mensagens diferentes para cada necessidade percebida.",
+      "Definir um público e situação de necessidade, formulando uma promessa para verificar.",
+      "Escolher a cor do logotipo antes de conversar com possíveis clientes.",
       "Copiar a frase de uma marca conhecida para parecer mais profissional."
     ],
     "question": "Qual formulação melhor representa um posicionamento inicial útil?"

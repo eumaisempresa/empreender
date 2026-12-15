@@ -8,10 +8,10 @@
     "answer_index": 0,
     "explanation": "Diagnóstico combina escuta, perguntas e confirmação, reduzindo o risco de oferecer algo desconectado da situação real.",
     "options": [
-      "Ouvir, fazer perguntas abertas e confirmar o resumo antes de recomendar uma solução",
-      "Falar a maior parte do tempo para explicar todas as características",
-      "Perguntar somente quanto a pessoa pode pagar",
-      "Assumir a necessidade com base no perfil, sem conversar"
+      "Ouvir, perguntar com abertura e confirmar o resumo antes de recomendar.",
+      "Falar quase sempre para explicar todas as características da oferta.",
+      "Perguntar somente quanto a pessoa consegue ou deseja pagar.",
+      "Assumir a necessidade pelo perfil, sem conversar com a pessoa."
     ],
     "question": "O que demonstra um bom diagnóstico da necessidade?"
   },

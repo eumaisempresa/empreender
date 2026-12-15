@@ -8,10 +8,10 @@
     "answer_index": 2,
     "explanation": "Pedir o relato de um episódio real ajuda a compreender a tarefa, a situação e o comportamento sem sugerir uma resposta.",
     "options": [
-      "Você compraria minha solução se ela fosse barata?",
-      "Qual idade você tem e qual é sua profissão?",
-      "Conte como você resolveu isso na última vez, desde o início até o final.",
-      "Você concorda que esse problema é muito urgente?"
+      "Você compraria minha solução se ela fosse realmente barata?",
+      "Qual é sua idade e qual é sua profissão atual?",
+      "Conte como resolveu isso na última vez, passo a passo",
+      "Você concorda que esse problema é urgente para você?"
     ],
     "question": "Qual pergunta explora melhor a tarefa e o contexto do cliente?"
   },

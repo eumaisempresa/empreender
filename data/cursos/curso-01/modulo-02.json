@@ -8,10 +8,10 @@
     "answer_index": 2,
     "explanation": "A terceira opção identifica pessoas, contexto, momento e dificuldade. As outras são genéricas ou já apresentam uma solução.",
     "options": [
-      "Pessoas precisam de inovação.",
-      "O bairro precisa de um aplicativo moderno.",
-      "Pais que trabalham até tarde têm dificuldade para encontrar, no mesmo dia, uma opção confiável de lanche para os filhos.",
-      "A solução é vender lanches saudáveis por assinatura."
+      "Pessoas do bairro buscam melhorias, mas a dificuldade ainda não foi descrita.",
+      "O bairro precisa de um aplicativo moderno, sem indicar qual dificuldade.",
+      "Pais que trabalham até tarde não encontram lanche confiável para os filhos.",
+      "A solução é vender lanches saudáveis por assinatura, sem descrever a dificuldade."
     ],
     "question": "Qual descrição apresenta um problema real de forma mais concreta?"
   },

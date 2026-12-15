@@ -8,12 +8,24 @@
     "answer_index": 1,
     "explanation": "O fluxo de caixa acompanha movimentos financeiros por data; o recebimento parcelado entra conforme cada parcela for recebida.",
     "options": [
-      "Porque o preço da venda muda a cada parcela",
-      "Porque o caixa acompanha o momento em que o dinheiro efetivamente entra",
-      "Porque parcelas nunca são consideradas receita",
-      "Porque despesas fixas deixam de existir quando há parcelamento"
+      "Porque o preço pode mudar conforme cada parcela recebida",
+      "Porque o caixa registra quando cada parcela entra efetivamente",
+      "Porque parcelas nunca entram como receita no controle",
+      "Porque o parcelamento elimina despesas fixas da operação"
     ],
     "question": "Por que uma venda parcelada deve aparecer em datas diferentes no fluxo de caixa?"
   },
-  "title": "Fluxo de caixa: acompanhar o tempo"
+  "title": "Fluxo de caixa: acompanhar o tempo",
+  "references": [
+    {
+      "label": "Banco Central — Caderno de Educação Financeira",
+      "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+      "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+    },
+    {
+      "label": "Sebrae — Gestão financeira para pequenos negócios",
+      "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+      "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+    }
+  ]
 }

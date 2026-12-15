@@ -1,6 +1,6 @@
 {
   "activity": "Faça cinco conversas curtas com pessoas do público escolhido. Pergunte sobre a última vez em que enfrentaram a situação, o que fizeram e o que foi difícil. Registre as respostas sem tentar vender; depois destaque padrões e dúvidas.",
-  "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
+  "book_prompt": "Registro inicial do modelo de negócio — ideia; público e contexto; fato ou evidência sobre o cliente; problema observado; proposta de valor provisória; alternativa atual; recursos e limites; decisão de valor; teste pequeno; próximo passo e sinal observável em 7 dias.",
   "lesson": "Um negócio começa melhor quando delimita quem enfrenta qual problema, em que situação e com que frequência. Evite dizer que atende todo mundo: escolha um primeiro grupo observável e descreva a situação concreta, sem presumir que a dor existe para todas as pessoas. Por exemplo, uma cozinheira que vende marmitas pode investigar pessoas que trabalham em casa e têm pouco tempo para preparar o almoço. Converse com possíveis clientes e separe fatos, evidências e hipóteses. Como orientação prática, escreva uma frase com público, situação e problema e teste-a em cinco conversas.",
   "number": 1,
   "outcome": "Descrever um público inicial e uma situação-problema específica, distinguindo fatos observados de hipóteses ainda não verificadas.",
@@ -8,10 +8,10 @@
     "answer_index": 1,
     "explanation": "A opção 1 identifica um grupo e uma situação concreta, mas mantém a necessidade como algo a investigar, não como fato garantido.",
     "options": [
-      "Quero ajudar qualquer pessoa a viver melhor com uma solução inovadora.",
-      "Pessoas que trabalham em casa e têm dificuldade para almoçar no horário, situação que relatarei em conversas para entender melhor.",
-      "Todos os moradores da cidade que precisam de um produto barato e de qualidade.",
-      "Meu público é quem gostar da ideia quando eu publicar nas redes sociais."
+      "Um público amplo para uma solução útil, sem delimitar situação, frequência ou problema inicial.",
+      "Pessoas que trabalham em casa e perdem o horário do almoço; vou investigar a situação em cinco conversas.",
+      "Moradores da cidade que buscam preço baixo e qualidade, sem indicar uma necessidade ou contexto específico.",
+      "Pessoas que demonstrarem interesse na ideia após uma publicação nas redes sociais, sem problema definido."
     ],
     "question": "Qual descrição delimita melhor um problema e um público para começar a testar uma ideia?"
   },

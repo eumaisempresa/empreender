@@ -1,6 +1,6 @@
 {
   "activity": "Em uma planilha ou caderno, registre pelo menos dez gastos do projeto ou de uma operação semelhante, com valor estimado, finalidade, classificação e comportamento. Marque quais valores ainda são hipóteses e como você poderia verificá-los.",
-  "book_prompt": "Meu ponto de partida — Ideia: ____; Público: ____; Estágio: ____; Fatos e evidências atuais: ____; Recursos disponíveis: ____; Limites: ____; Hipóteses: ____; Ação de 7 dias: ____; Sinal observável de aprendizado: ____; Quais gastos iniciais você já identifica e como os classifica? ____",
+  "book_prompt": "Registre seu ponto de partida financeiro em 10 campos: oferta; público; estágio; fatos e evidências; recursos; limites; hipóteses; gastos iniciais classificados; decisão financeira em 7 dias; próximo passo e sinal observável de aprendizado.",
   "lesson": "Gasto é o uso de dinheiro ou recurso; custo se relaciona diretamente ao que é vendido, enquanto despesa apoia a operação, como divulgação ou internet. Uma confeiteira que vende bolos pode considerar farinha e recheio como custos por unidade e a mensalidade de um aplicativo como despesa. A classificação pode mudar conforme o negócio. Na prática, liste seus gastos recentes, indique a que atividade cada um serve e marque se varia com as vendas ou permanece parecido mesmo quando elas mudam.",
   "number": 1,
   "outcome": "Classificar gastos do próprio projeto como custos ou despesas e indicar, com justificativa simples, se tendem a variar ou permanecer estáveis.",
@@ -15,5 +15,17 @@
     ],
     "question": "Uma pessoa vende marmitas e paga uma taxa mensal de internet usada para receber pedidos. Como esse gasto tende a ser classificado?"
   },
-  "title": "Custos e despesas: entender os gastos"
+  "title": "Custos e despesas: entender os gastos",
+  "references": [
+    {
+      "label": "Banco Central — Caderno de Educação Financeira",
+      "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+      "description": "Referência sobre orçamento, organização de receitas e despesas e planejamento financeiro."
+    },
+    {
+      "label": "Sebrae — Gestão financeira para pequenos negócios",
+      "url": "https://blog.rn.sebrae.com.br/gestao-financeira-para-pequenos-negocios/",
+      "description": "Material de apoio sobre fluxo de caixa, controles financeiros, precificação e capital de giro."
+    }
+  ]
 }
