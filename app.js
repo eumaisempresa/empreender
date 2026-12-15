@@ -77,9 +77,7 @@
   }
 
   function courseProgress(course) {
-    const modules = course.modules.filter((item) => moduleState(course.course_id, item.number).passed).length;
-    const assessment = Boolean(state.assessments[course.course_id]?.completed);
-    return { modules, total: course.modules.length, assessment, complete: modules === course.modules.length && assessment };
+    return EUPlusProgress.courseProgress(course, state);
   }
 
   function progressBar(value, label) {
@@ -121,7 +119,7 @@
     const finishedCourses = courses.filter((course) => courseProgress(course).complete).length;
     const stat = el('aside', 'hero-stat');
     stat.setAttribute('aria-label', 'Resumo da jornada');
-    stat.append(el('strong', '', '10'), el('span', '', 'cursos para transformar intenção em prática'), el('small', '', `${finishedCourses} de 10 certificados · ${totalPassed} de ${totalModules} testes aprovados`));
+    stat.append(el('strong', '', '10'), el('span', '', 'cursos para transformar intenção em prática'), el('small', '', `${finishedCourses} de 10 cursos com requisitos do certificado concluídos · ${totalPassed} de ${totalModules} testes aprovados`));
     inner.append(heroCopy, stat);
     hero.appendChild(inner);
     page.appendChild(hero);
@@ -145,7 +143,8 @@
       top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
       card.append(top, el('h3', '', course.title), el('p', '', course.summary));
       const mini = el('div', 'progress-mini');
-      mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', progress.assessment ? 'Mini-prova concluída · certificado liberado' : 'Inclui Book e mini-prova aplicada'));
+      const activityStatus = progress.complete ? 'Todas as atividades concluídas · certificado liberado' : `${progress.books}/7 atividades do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`;
+      mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
       card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
       grid.appendChild(card);
     });
@@ -178,7 +177,7 @@
     const wrap = el('div', 'content-wrap narrow');
     const percent = Math.round(progress.modules / progress.total * 100);
     const summary = el('section', 'panel');
-    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`));
+    summary.append(el('div', 'overview-top'), progressBar(percent, `Progresso em ${course.title}`), el('p', 'progress-label', `${progress.modules} de 7 testes aprovados · ${progress.books} de 7 atividades do Book preenchidas · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`));
     wrap.appendChild(summary);
     wrap.appendChild(sectionHeading('SETE PASSOS', 'Escolha um módulo e coloque a ideia em prática', 'Leia a microaula, experimente a atividade e responda ao teste. Suas anotações ficam no Book deste curso.'));
     const list = el('div', 'module-list');
@@ -420,7 +419,7 @@
       const assessment = ensureObject(state, 'assessments');
       assessment[course.course_id] = { ...assessment[course.course_id], text, completed: true };
       persist('Mini-prova concluída e salva neste navegador.');
-      status.textContent = 'Mini-prova concluída. Se os sete testes também estiverem aprovados, o certificado deste curso está liberado.';
+      status.textContent = 'Mini-prova concluída. Para liberar o certificado, aprove também os sete testes e preencha as sete atividades do Book.';
       renderAssessment(course);
     });
     panel.append(status, finish);
@@ -438,10 +437,10 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Certificado de conclusão'), el('p', '', `Para liberar o certificado de ${course.title}, aprove os sete testes dos módulos e conclua a mini-prova aplicada.`));
+    heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Certificado de conclusão'), el('p', '', `Para liberar o certificado de ${course.title}, aprove os sete testes dos módulos, preencha as sete atividades do Book e conclua a mini-prova aplicada.`));
     const req = el('section', 'panel');
-    req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `Mini-prova aplicada: ${progress.assessment ? 'concluída' : 'pendente'}.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos neste navegador. Informe o nome que deseja exibir para preparar o certificado.' : 'Continue pelo curso: complete os sete testes e registre a mini-prova aplicada.');
+    req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 atividades do Book preenchidas.`), el('p', '', `Mini-prova aplicada: ${progress.assessment ? 'concluída' : 'pendente'}.`));
+    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos neste navegador. Informe o nome que deseja exibir para preparar o certificado.' : 'Continue pelo curso: aprove os sete testes, preencha as sete atividades do Book e conclua a mini-prova aplicada.');
     req.appendChild(status);
     wrap.append(heading, req);
     if (progress.complete) {

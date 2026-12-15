@@ -72,9 +72,25 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertNotIn("fetch('https://", app)
         self.assertNotIn("syncenabled", app)
 
+    def test_certificate_requires_quizzes_books_and_assessment(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        progress = (ROOT / "progress.js").read_text(encoding="utf-8")
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("return EUPlusProgress.courseProgress(course, state);", app)
+        self.assertIn("passedModules === modules.length", progress)
+        self.assertIn("completedBooks === modules.length", progress)
+        self.assertIn("&& assessment", progress)
+        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js"'))
+
+    def test_mini_prova_keeps_existing_submission_criteria(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("if (!text)", app)
+        self.assertIn("checks.some((input) => !input.checked)", app)
+
     def test_pages_workflow_runs_integrity_checks(self):
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
         self.assertIn("python3 -m unittest discover -s tests -v", workflow)
+        self.assertIn("node --test tests/test_progress.js", workflow)
         self.assertIn("node --check app.js", workflow)
         self.assertIn("actions/deploy-pages", workflow)
 

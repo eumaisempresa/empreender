@@ -17,7 +17,7 @@ Abra `http://localhost:8000`. O ponto de entrada é `index.html`; o conteúdo cu
 1. Escolha um curso e avance pelos sete módulos. Cada teste formativo tem quatro alternativas; a resposta correta conclui o teste daquele módulo.
 2. Use o Book do curso ou o campo no próprio módulo para registrar o trabalho. As respostas são editáveis e salvas automaticamente no navegador.
 3. Conclua a mini-prova aplicada: registre uma entrega concreta e revise os três critérios do curso.
-4. Depois dos sete testes e da mini-prova, informe o nome e prepare o certificado daquele curso.
+4. Depois de aprovar os sete testes, preencher as sete atividades do Book associadas aos módulos e concluir a mini-prova, informe o nome e prepare o certificado daquele curso.
 5. Em **Minha jornada**, reúna os dez Books e acrescente uma síntese dos próximos 90 dias. Use **Imprimir / salvar em PDF** no Book, certificado ou volume.
 
 A navegação não exige cadastro, e-mail, senha, pagamento nem serviço de sincronização. É possível baixar uma cópia JSON do progresso e apagar os dados locais pela faixa superior. O progresso permanece no armazenamento local deste navegador e endereço; trocar de dispositivo, perfil ou endereço, limpar dados do navegador ou usar navegação privada pode deixá-lo indisponível.
@@ -45,10 +45,11 @@ Com Python 3 e Node.js instalados:
 
 ```bash
 python3 -m unittest discover -s tests -v
+node --test tests/test_progress.js
 node --check app.js
 ```
 
-Os testes conferem quantidade e estrutura dos cursos, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, trilha do primeiro módulo e ausência de chamadas a backend.
+Os testes conferem quantidade e estrutura dos cursos, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, a regra funcional de liberação do certificado e ausência de chamadas a backend.
 
 ## Publicação
 
