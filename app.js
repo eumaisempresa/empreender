@@ -55,38 +55,39 @@
     return button;
   }
 
+  async function shareCurrentTrail() {
+    const url = `${window.location.origin}${window.location.pathname}`;
+    try {
+      if (window.navigator.share) {
+        await window.navigator.share({ title: document.title, text: CONTRIBUTION_MESSAGE, url });
+        return 'Obrigado por compartilhar as trilhas de formação EU+.';
+      }
+      if (window.navigator.clipboard?.writeText) {
+        await window.navigator.clipboard.writeText(url);
+        return 'Link da trilha copiado; compartilhe com quem possa se interessar.';
+      }
+      window.prompt('Copie o link da trilha para compartilhar:', url);
+      return 'Link da trilha pronto para copiar.';
+    } catch (error) {
+      return error?.name === 'AbortError' ? 'Compartilhamento cancelado.' : 'Não foi possível compartilhar agora. Tente copiar o endereço da página.';
+    }
+  }
+
   function contributionInvitation() {
     const section = el('section', 'contribution-panel no-print');
     section.setAttribute('aria-label', 'Contribuição voluntária e compartilhamento');
     section.appendChild(el('p', 'contribution-message', CONTRIBUTION_MESSAGE));
     const actions = el('div', 'contribution-actions');
-    const contribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
-    contribute.disabled = true;
-    const note = el('p', 'contribution-link-note', 'Link Asaas reservado para quando Bruno o fornecer.');
+    const contribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
+    contribute.target = '_blank';
+    contribute.rel = 'noopener noreferrer';
+    const note = el('p', 'contribution-link-note', 'Contribuição opcional; não altera conclusão, avanço ou liberação do certificado.');
     note.id = 'contribution-link-note';
     contribute.setAttribute('aria-describedby', note.id);
     const status = el('p', 'status-line');
     status.setAttribute('role', 'status');
     const share = actionButton('Compartilhar esta trilha', 'button button-primary', async () => {
-      const url = `${window.location.origin}${window.location.pathname}`;
-      try {
-        if (window.navigator.share) {
-          await window.navigator.share({ title: document.title, text: CONTRIBUTION_MESSAGE, url });
-          status.textContent = 'Obrigado por compartilhar as trilhas EU+.';
-          return;
-        }
-        if (window.navigator.clipboard?.writeText) {
-          await window.navigator.clipboard.writeText(url);
-          status.textContent = 'Link da trilha copiado; compartilhe com quem possa se interessar.';
-          return;
-        }
-        window.prompt('Copie o link da trilha para compartilhar:', url);
-        status.textContent = 'Link da trilha pronto para copiar.';
-      } catch (error) {
-        status.textContent = error?.name === 'AbortError'
-          ? 'Compartilhamento cancelado.'
-          : 'Não foi possível compartilhar agora. Tente copiar o endereço da página.';
-      }
+      status.textContent = await shareCurrentTrail();
     });
     actions.append(contribute, share);
     section.append(actions, note, status);
@@ -173,13 +174,6 @@
     if (certificates[course.course_id].completedAt) return false;
     certificates[course.course_id].completedAt = new Date().toISOString();
     return true;
-  }
-
-  function newVerificationCode(courseId) {
-    const token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID().replace(/-/g, '')
-      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
-    return `EU-${courseId.toUpperCase()}-${token.slice(0, 12).toUpperCase()}`;
   }
 
   function progressBar(value, label) {
@@ -664,35 +658,63 @@
         const workload = Number(course.estimated_workload_hours) || 7;
         const signatures = el('div', 'certificate-signatures');
         const signature = el('div', 'certificate-signature');
-        signature.append(el('span', 'signature-caption', 'Assinatura institucional'), el('strong', '', 'EU+ Empresa'), el('span', '', 'Bruno Vieira · Administrador'), el('span', '', 'CRA: __________________'));
+        const signatureImage = document.createElement('img');
+        signatureImage.className = 'certificate-signature-image';
+        signatureImage.src = 'assets/bruno-vieira-signature.png';
+        signatureImage.alt = 'Assinatura de Bruno Vieira';
+        signature.append(signatureImage, el('div', 'signature-line'), el('strong', '', 'Bruno Vieira'), el('span', '', 'Administrador · CRA-ES 28692 · registro em 22/09/2020'));
         signatures.appendChild(signature);
+        const watermark = el('div', 'certificate-watermark');
+        watermark.setAttribute('aria-hidden', 'true');
+        const wordmark = el('span', 'watermark-eu', 'EU');
+        wordmark.appendChild(el('sup', 'watermark-plus', '+'));
+        watermark.appendChild(wordmark);
         paper.replaceChildren(
+          watermark,
           el('div', 'certificate-mark', 'EU+'),
-          el('p', 'certificate-title', 'Registro de conclusão de aprendizagem'),
-          el('h1', '', 'EU+ Empreender'),
-          el('p', 'certificate-track', 'Trilha: EU+ Empreender'),
-          el('p', '', 'Registramos que'),
+          el('p', 'certificate-title', 'Registro de conclusão · trilha de formação'),
+          el('h1', '', 'Certificado de Formação Empreendedora'),
+          el('p', 'certificate-track', 'Trilha de formação: EU+ Empreender'),
+          el('p', 'certificate-note', 'Este certificado registra a conclusão, por'),
           el('p', 'certificate-name', certificate.name),
-          el('p', '', 'concluiu o curso'),
+          el('p', 'certificate-note', 'das atividades formativas do curso'),
           el('p', 'certificate-course', course.title),
-          el('p', 'certificate-workload', `Carga horária estimada: ${workload} horas`),
+          el('p', 'certificate-workload', `Carga horária estimada: ${workload} horas · 7 módulos`),
           el('p', 'certificate-date', `Data de conclusão registrada: ${new Date(completedAt).toLocaleDateString('pt-BR')}`),
-          el('p', 'certificate-code', `Código de verificação local: ${certificate.verificationCode}`),
           signatures,
-          el('p', 'certificate-footnote', 'Registro local de conclusão das atividades de aprendizagem. Não é diploma, credencial ou certificação oficial. O código é gerado nesta página e não possui validação externa.')
+          el('div', 'certificate-verification-reservation', 'Código de verificação: reservado para geração pelo Apps Script · Página de validação: URL do Apps Script pendente.'),
+          el('p', 'certificate-legal', 'Certificado emitido nos termos do art. 42 da Lei nº 9.394/1996 (LDB).'),
+          el('p', 'certificate-footnote', 'Registro de conclusão das atividades de aprendizagem. Não equivale a diploma ou credencial acadêmica oficial, não implica credenciamento pelo MEC e não habilita ao exercício profissional.')
         );
+        paper.nextElementSibling?.classList.contains('certificate-learning') && paper.nextElementSibling.remove();
+        const learning = el('section', 'certificate-learning print-document');
+        learning.append(el('h2', '', 'Registro de aprendizagem · 7 módulos'), el('p', 'learning-intro', 'Resultados de aprendizagem registrados a partir dos módulos reais deste curso:'));
+        const list = el('ol', 'certificate-learning-list');
+        course.modules.forEach((module) => {
+          const item = el('li', 'certificate-learning-item');
+          item.append(el('strong', '', `${module.number}. ${module.title}`), el('span', '', module.outcome));
+          list.appendChild(item);
+        });
+        learning.appendChild(list);
+        learning.appendChild(el('p', 'learning-contribution-message', CONTRIBUTION_MESSAGE));
+        const learningActions = el('div', 'contribution-actions');
+        const learningContribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
+        learningContribute.target = '_blank';
+        learningContribute.rel = 'noopener noreferrer';
+        learningActions.append(learningContribute, actionButton('Compartilhar esta trilha', 'button button-primary', () => shareCurrentTrail()));
+        learning.appendChild(learningActions);
+        paper.after(learning);
       }
       const show = actionButton('Preparar certificado', 'button button-primary', () => {
         const name = input.value.trim();
         if (name.length < 3) { certStatus.textContent = 'Informe um nome com pelo menos 3 caracteres.'; input.focus(); return; }
         recordCompletionDates();
         const current = state.certificates[course.course_id] || {};
-        const certificate = { ...current, name, completedAt: current.completedAt || new Date().toISOString(), verificationCode: current.verificationCode || newVerificationCode(course.course_id), prepared: true, preparedAt: new Date().toISOString() };
+        const certificate = { ...current, name, completedAt: current.completedAt || new Date().toISOString(), prepared: true, preparedAt: new Date().toISOString() };
         state.certificates[course.course_id] = certificate;
         persist('Registro de conclusão preparado neste navegador.');
         updatePaper(certificate);
         paper.classList.remove('hidden');
-        preparedInvitation.classList.remove('hidden');
         print.classList.remove('hidden');
         certStatus.textContent = 'Registro preparado. Use “Imprimir / salvar em PDF” para guardar uma cópia.';
       });
@@ -700,23 +722,19 @@
         const current = state.certificates[course.course_id] || {};
         state.certificates[course.course_id] = { ...current, name: input.value, prepared: false };
         paper.classList.add('hidden');
-        preparedInvitation.classList.add('hidden');
         print.classList.add('hidden');
         certStatus.textContent = 'O nome foi alterado. Prepare novamente o registro atualizado.';
         persist();
       });
       form.append(label, input, el('p', 'field-help', `O nome fica neste navegador. Carga horária estimada: ${Number(course.estimated_workload_hours) || 7} horas, considerando uma hora por módulo.`), el('div', 'actions-row no-print'));
-      form.querySelector('.actions-row').append(show, print);
-      form.appendChild(certStatus);
-      const preparedInvitation = contributionInvitation();
-      preparedInvitation.classList.add('hidden');
-      wrap.append(form, paper, preparedInvitation);
-      const savedCertificate = state.certificates[course.course_id];
-      if (savedCertificate?.prepared && savedCertificate.name && savedCertificate.verificationCode) {
-        updatePaper(savedCertificate);
-        paper.classList.remove('hidden');
-        preparedInvitation.classList.remove('hidden');
-        print.classList.remove('hidden');
+        form.querySelector('.actions-row').append(show, print);
+        form.appendChild(certStatus);
+        wrap.append(form, paper);
+        const savedCertificate = state.certificates[course.course_id];
+        if (savedCertificate?.prepared && savedCertificate.name) {
+          updatePaper(savedCertificate);
+          paper.classList.remove('hidden');
+          print.classList.remove('hidden');
         certStatus.textContent = 'Registro preparado. Você pode imprimir ou salvar em PDF.';
       }
     }
