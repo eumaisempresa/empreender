@@ -3,7 +3,22 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-COURSES = json.loads((ROOT / "data" / "cursos.json").read_text(encoding="utf-8"))
+MANIFEST = json.loads((ROOT / "data" / "cursos.json").read_text(encoding="utf-8"))
+
+
+def load_courses():
+    courses = []
+    for entry in MANIFEST:
+        course = {key: value for key, value in entry.items() if key != "module_files"}
+        course["modules"] = [
+            json.loads((ROOT / "data" / module_file).read_text(encoding="utf-8"))
+            for module_file in entry["module_files"]
+        ]
+        courses.append(course)
+    return courses
+
+
+COURSES = load_courses()
 
 
 class CurriculumIntegrityTests(unittest.TestCase):
@@ -22,6 +37,18 @@ class CurriculumIntegrityTests(unittest.TestCase):
                 self.assertTrue(all(module["activity"].strip() for module in modules))
                 self.assertTrue(all(module["outcome"].strip() for module in modules))
                 self.assertTrue(all(module["book_prompt"].strip() for module in modules))
+
+    def test_each_module_has_an_independent_file(self):
+        module_files = [path for course in MANIFEST for path in course["module_files"]]
+        self.assertEqual(70, len(module_files))
+        self.assertEqual(70, len(set(module_files)))
+        for course in MANIFEST:
+            with self.subTest(course=course["course_id"]):
+                self.assertEqual(7, len(course["module_files"]))
+                for number, module_file in enumerate(course["module_files"], start=1):
+                    self.assertTrue((ROOT / "data" / module_file).is_file())
+                    module = json.loads((ROOT / "data" / module_file).read_text(encoding="utf-8"))
+                    self.assertEqual(number, module["number"])
 
     def test_every_module_has_four_answer_quiz(self):
         for course in COURSES:

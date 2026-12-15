@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma tabela com três grupos que poderiam usar ou influenciar a compra da sua solução. Para cada grupo, anote situação, necessidade percebida, acesso ao produto e o que ainda precisa ser descoberto. Converse informalmente com uma pessoa de cada grupo, sem tentar vender.",
+  "book_prompt": "Meu ponto de partida — ideia: ____; público: ____; estágio: ____; fatos e evidências atuais: ____; recursos: ____; limites: ____; hipóteses: ____; ação de 7 dias: ____; sinal observável de aprendizado: _____. Além disso, quais dois segmentos de clientes considero primeiro e por quê? ____",
+  "lesson": "Segmentos de clientes são grupos de pessoas ou organizações que compartilham necessidades, contextos ou dificuldades relevantes para uma solução. Eles não precisam ter a mesma idade ou morar no mesmo lugar: podem se distinguir pelo momento, recurso disponível ou tarefa que tentam realizar. Por exemplo, uma pequena marmitaria pode atender estudantes que buscam praticidade no almoço e pessoas idosas que precisam de porções menores, embora ambas comprem comida pronta. Na prática, descreva dois ou três grupos possíveis, registre o que diferencia cada um e trate essas descrições como hipóteses a investigar.",
+  "number": 1,
+  "outcome": "Descrever pelo menos dois segmentos possíveis, indicando para cada um uma necessidade, um contexto e uma diferença observável, sem afirmar que a hipótese já foi validada.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Um segmento reúne pessoas ou organizações com características de necessidade ou contexto relevantes para investigar e atender.",
+    "options": [
+      "Todas as pessoas que poderiam ouvir falar da ideia",
+      "Um grupo com necessidades ou contextos relevantes em comum para a solução",
+      "Somente quem já comprou de um concorrente",
+      "Uma lista de bairros escolhidos sem relação com o problema"
+    ],
+    "question": "Qual descrição representa melhor um segmento de clientes?"
+  },
+  "title": "Quem pode se beneficiar?"
+}

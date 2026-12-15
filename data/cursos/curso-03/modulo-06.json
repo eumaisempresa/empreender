@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha uma entrega piloto e faça uma lista de tudo que será necessário. Separe custos financeiros de tempo e materiais já disponíveis. Converse com um possível parceiro e registre o que ele pode oferecer, o que espera e qual plano alternativo existiria.",
+  "book_prompt": "Para realizar meu próximo teste, preciso de: recursos ____, parceiros ____, custos financeiros ____, tempo ____. A principal lacuna é ____. Minha alternativa caso ela não esteja disponível é ____.",
+  "lesson": "Recursos são o que você precisa para entregar: tempo, conhecimento, ferramentas, espaço, materiais e dinheiro. Parceiros podem complementar capacidades, ampliar acesso ou reduzir esforço, mas também exigem alinhamento. Custos incluem pagamentos e recursos consumidos, mesmo quando o trabalho é feito pela própria pessoa. Uma pequena marca de geleias pode precisar de ingredientes, embalagens, cozinha adequada, tempo de produção e um ponto de venda parceiro. Faça um mapa mínimo: recurso, responsável, custo ou limite e alternativa. Assim você identifica o que viabiliza o teste sem confundir possibilidade com disponibilidade garantida.",
+  "number": 6,
+  "outcome": "Listar recursos, parceiros e custos essenciais para um teste inicial, identificando lacunas, responsáveis e alternativas.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A opção 1 considera os elementos necessários, explicita responsabilidades e prepara uma alternativa sem fazer suposições não confirmadas.",
+    "options": [
+      "Contar apenas o dinheiro pago, ignorando tempo e materiais próprios.",
+      "Listar recursos, parceiros, custos e limites, atribuir responsáveis e prever uma alternativa para a principal lacuna.",
+      "Assumir que um parceiro ajudará porque demonstrou simpatia pela ideia.",
+      "Comprar todos os equipamentos antes de conversar com clientes."
+    ],
+    "question": "Qual prática ajuda a verificar se uma entrega é viável antes de ampliá-la?"
+  },
+  "title": "Recursos, parceiros e custos"
+}

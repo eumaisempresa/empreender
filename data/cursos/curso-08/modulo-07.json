@@ -1,0 +1,19 @@
+{
+  "activity": "Crie um painel em papel ou planilha com até cinco indicadores. Para cada um, escreva fórmula ou definição, fonte, responsável, frequência e ação associada quando sair da faixa esperada.",
+  "book_prompt": "Quais até cinco indicadores você acompanhará, com que frequência, de onde virão os dados e que decisão cada um pode apoiar? ____",
+  "lesson": "Um painel financeiro reúne poucos indicadores úteis para acompanhar e decidir, em vez de acumular números sem ação. Um pequeno negócio de alimentação pode acompanhar vendas recebidas, margem estimada, saldo de caixa, contas a pagar e pedidos em aberto. Cada indicador precisa de definição, fonte, frequência e limite de atenção. Na prática, escolha até cinco indicadores, registre-os em uma página e combine uma rotina semanal curta. Se um número mudar, pergunte qual decisão ele orienta e qual informação ainda falta antes de agir.",
+  "number": 7,
+  "outcome": "Selecionar indicadores financeiros relevantes, definir sua periodicidade e usar um limite ou pergunta de decisão para cada um.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Um painel útil é seletivo, tem definição e rotina de atualização e conecta mudanças a decisões possíveis.",
+    "options": [
+      "Todos os números disponíveis, sem periodicidade nem responsável",
+      "Poucos indicadores definidos, atualizados em rotina e ligados a ações possíveis",
+      "Apenas curtidas nas redes sociais, sem relação com recursos",
+      "Um único número escolhido porque parece alto"
+    ],
+    "question": "Qual conjunto representa melhor um painel financeiro orientado à decisão?"
+  },
+  "title": "Painel financeiro para decisão"
+}

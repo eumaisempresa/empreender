@@ -1,0 +1,19 @@
+{
+  "activity": "Use IA para um rascunho de baixo risco, remova dados sensíveis, compare a resposta com suas informações e marque correções.",
+  "book_prompt": "Em qual tarefa a IA será apoio? Que dados retiro? O que verifico? Quem revisa? Que limite impede uso automático?",
+  "lesson": "A inteligência artificial pode organizar ideias, criar rascunhos ou comparar alternativas, mas não substitui julgamento e revisão. Supervisão é conferir o resultado; privacidade é não inserir dados pessoais ou confidenciais sem necessidade; verificação é checar fatos, cálculos e tom. Exemplo: uma loja de costura pode pedir descrições de serviços, revisar medidas e preços e adaptar a linguagem. Na prática, use dados fictícios ou mínimos, peça tarefa delimitada e mantenha a decisão final com você.",
+  "number": 3,
+  "outcome": "Usar IA em tarefa delimitada, com dados minimizados, revisão humana e verificação antes do uso.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Essa prática reduz exposição de dados e mantém responsabilidade humana.",
+    "options": [
+      "Enviar dados completos e publicar sem leitura.",
+      "Usar dados mínimos ou fictícios, delimitar a tarefa e conferir o resultado.",
+      "Aceitar a resposta porque parece bem escrita.",
+      "Deixar a IA decidir preços sozinha."
+    ],
+    "question": "Qual prática combina supervisão, privacidade e verificação?"
+  },
+  "title": "IA como apoio prático"
+}

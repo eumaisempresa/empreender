@@ -1,0 +1,19 @@
+{
+  "activity": "Em uma folha, desenhe seu projeto no centro. Ao redor, coloque categorias, canais, públicos e alternativas encontradas em uma pesquisa de baixo custo. Para cada item, registre fonte, data, observação concreta e uma pergunta que ainda precisa de verificação.",
+  "book_prompt": "Em que categoria ou categorias meu projeto pode atuar? Quais alternativas o cliente encontra hoje? Que canais e condições influenciam a escolha? Quais fontes consultei e que lacunas permanecem? ____",
+  "lesson": "Mapear o mercado é organizar onde sua solução pode atuar: categorias, públicos, canais, alternativas e condições do contexto. O mapa não precisa ser uma lista perfeita de empresas; deve ajudar a enxergar o espaço de decisão. Uma pequena oficina de conserto de celulares pode observar assistência de bairro, lojas autorizadas, técnicos que atendem em casa e tutoriais usados pelo cliente. Compare tipos de oferta, alcance, preço anunciado quando disponível e conveniências. Use fontes acessíveis, como visitas, cardápios, sites e conversas, registrando a data e o que não foi possível verificar.",
+  "number": 4,
+  "outcome": "Construir um mapa inicial com pelo menos três categorias ou alternativas e explicar como cada uma se relaciona ao contexto do projeto.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "O mapa organiza o terreno e orienta perguntas; não prova ausência de concorrência nem elimina a necessidade de investigação.",
+    "options": [
+      "Provar que não existe nenhuma alternativa",
+      "Organizar categorias, alternativas e contexto para orientar investigação",
+      "Definir automaticamente o preço final do produto",
+      "Substituir entrevistas e observação de clientes"
+    ],
+    "question": "Qual é uma finalidade adequada de um mapa de mercado?"
+  },
+  "title": "O terreno do mercado"
+}

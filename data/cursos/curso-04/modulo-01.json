@@ -1,0 +1,19 @@
+{
+  "activity": "Preencha uma tabela com três colunas: hipótese, por que ela é importante e que observação poderia colocá-la em dúvida. Escolha uma hipótese e planeje uma conversa ou observação de baixo custo nos próximos sete dias.",
+  "book_prompt": "Meu ponto de partida: ideia; público; estágio atual; fatos e evidências atuais; recursos disponíveis; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
+  "lesson": "Uma hipótese é uma suposição que precisa ser aprendida, não uma verdade sobre o negócio. Comece perguntando o que poderia invalidar a ideia: quem teria o problema, com que frequência e por que escolheria sua solução. Exemplo: uma pessoa que faz marmitas vegetarianas pode supor que trabalhadores do bairro querem pedir almoço com antecedência. Escreva essa suposição e o que observaria para colocá-la à prova. Diferencie fatos já conhecidos, opiniões e lacunas. Assim, você escolhe uma ação pequena de sete dias para aprender antes de investir mais.",
+  "number": 1,
+  "outcome": "Distinguir fatos, suposições e evidências atuais, registrando pelo menos uma hipótese crítica e um sinal observável que possa confirmá-la ou enfraquecê-la.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Hipótese crítica é uma suposição relevante para a viabilidade da ideia e que deve ser confrontada com observações ou testes.",
+    "options": [
+      "Uma certeza que já dispensa investigação",
+      "Uma suposição importante que pode ser testada e até invalidar a ideia",
+      "Uma meta de faturamento definida para o fim do ano",
+      "Uma descrição detalhada do logotipo do negócio"
+    ],
+    "question": "Qual afirmação descreve melhor uma hipótese crítica?"
+  },
+  "title": "Hipóteses críticas"
+}

@@ -1,0 +1,19 @@
+{
+  "activity": "Crie uma tabela para as próximas quatro semanas com saldo inicial, entradas e saídas por data. Inclua pelo menos uma venda a prazo ou pagamento parcelado, se fizer sentido para o projeto, e destaque semanas de maior aperto.",
+  "book_prompt": "Em quais datas você espera entradas e saídas nos próximos 30 dias? Qual saldo mínimo deseja preservar e que ação tomará se uma entrada atrasar? ____",
+  "lesson": "Fluxo de caixa registra quando o dinheiro entra e quando sai, não apenas quando uma venda ou compra é combinada. Uma fotógrafa pode fechar um evento em abril, receber parte antes e o restante depois, enquanto paga transporte e edição em datas diferentes. O saldo depende dessas datas. Na prática, faça uma projeção semanal ou mensal com saldo inicial, entradas previstas, saídas previstas e saldo final. Separe o que já aconteceu do que é previsão e atualize o registro quando houver confirmação.",
+  "number": 4,
+  "outcome": "Montar e atualizar um fluxo de caixa simples, distinguindo saldo, entradas, saídas e datas reais ou previstas.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "O fluxo de caixa acompanha movimentos financeiros por data; o recebimento parcelado entra conforme cada parcela for recebida.",
+    "options": [
+      "Porque o preço da venda muda a cada parcela",
+      "Porque o caixa acompanha o momento em que o dinheiro efetivamente entra",
+      "Porque parcelas nunca são consideradas receita",
+      "Porque despesas fixas deixam de existir quando há parcelamento"
+    ],
+    "question": "Por que uma venda parcelada deve aparecer em datas diferentes no fluxo de caixa?"
+  },
+  "title": "Fluxo de caixa: acompanhar o tempo"
+}

@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha uma hipótese e escreva um plano de uma página: pergunta, teste em até sete dias, participantes ou canais, evidência a registrar e duas decisões possíveis conforme o resultado.",
+  "book_prompt": "Qual pergunta este experimento responde? O que farei, com quem, durante quanto tempo, que evidência registrarei e quais serão minhas duas interpretações possíveis?",
+  "lesson": "Um bom experimento reduz uma dúvida específica com pouco custo e tempo. Em vez de construir todo um aplicativo, uma profissional que oferece aulas de reforço pode publicar uma descrição simples de uma aula-piloto e convidar pessoas do bairro a manifestar interesse. Defina antes o que será testado, para quem, por quanto tempo, como registrar respostas e o que cada resultado pode significar. Evite misturar várias hipóteses no mesmo teste. O objetivo não é provar que você está certo, mas produzir informação útil para escolher o próximo passo.",
+  "number": 2,
+  "outcome": "Desenhar um experimento de baixo custo com hipótese, público, procedimento, período, registro e interpretação prevista dos possíveis resultados.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Um experimento informativo conecta uma dúvida específica a um procedimento e a evidências que serão registradas.",
+    "options": [
+      "Testa muitas hipóteses sem definir o que será observado",
+      "É grande e caro para parecer mais profissional",
+      "Responde a uma dúvida específica e define previamente o que será registrado",
+      "Evita registrar resultados para não influenciar a decisão"
+    ],
+    "question": "Qual é uma característica de um experimento informativo?"
+  },
+  "title": "Experimentos pequenos"
+}

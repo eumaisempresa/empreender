@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha uma hipótese de demanda e desenhe um teste reversível, de baixo custo e sem pressão, como uma pré-encomenda claramente identificada ou um protótipo pago. Defina antes o sinal a observar, o que ele indicaria e quais conclusões continuam proibidas.",
+  "book_prompt": "Qual hipótese de demanda estou testando? Que comportamento observável contaria como sinal? O que esse sinal pode indicar e o que não prova? Quais limites de preço, acesso, privacidade ou capacidade devo respeitar? ____",
+  "lesson": "Sinais de demanda são comportamentos ou compromissos observáveis, como repetir uma compra, reservar tempo, fornecer dados, testar um protótipo ou pagar uma oferta real. Curtidas, elogios e respostas hipotéticas podem indicar interesse, mas têm força limitada e não garantem compra. Uma artesã pode testar uma pequena encomenda paga de kits personalizados e observar prazo, dúvidas e recompra; isso ainda não prova um mercado amplo. Defina o que cada sinal permite inferir e o que não permite. Respeite limites, renda e privacidade das pessoas ao testar.",
+  "number": 6,
+  "outcome": "Distinguir sinais comportamentais de interesse declaratório e registrar uma inferência limitada para cada evidência observada.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Um compromisso comportamental, como pagar em um teste real, fornece evidência mais concreta, mas ainda exige contexto e não garante escala.",
+    "options": [
+      "Uma curtida sem comentário",
+      "Uma resposta dizendo “parece interessante”",
+      "Um pagamento ou compromisso real em um teste claramente definido",
+      "Uma suposição baseada no tamanho da população"
+    ],
+    "question": "Qual evidência costuma ser mais forte do que um elogio, sem provar sozinha um mercado amplo?"
+  },
+  "title": "Demanda com evidências"
+}

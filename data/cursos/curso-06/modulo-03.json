@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma conversa voluntária de até 20 minutos com alguém que represente seu público. Prepare três perguntas abertas, duas perguntas de confirmação e um resumo final. Após a conversa, marque o que foi fato e o que continua sendo hipótese.",
+  "book_prompt": "As três perguntas que usarei para entender a necessidade são: ____; o que ouvi como fato? ____; o que ainda é hipótese? ____; minha confirmação do entendimento será: ____.",
+  "lesson": "Diagnosticar é compreender a situação antes de indicar uma solução. Isso envolve fazer perguntas abertas, escutar sem interromper e confirmar o que foi entendido. Uma pessoa que vende marmitas pode perguntar em quais dias há mais dificuldade para cozinhar, o que já foi tentado e quais limites de orçamento ou rotina existem. Depois, deve resumir: “Entendi que...”. Pratique com curiosidade, sem transformar toda resposta em argumento de venda. Registre fatos ditos pelo cliente e separe-os das suas hipóteses.",
+  "number": 3,
+  "outcome": "Conduzir uma conversa com perguntas abertas, registrar necessidades e confirmar o entendimento antes de propor algo.",
+  "quiz": {
+    "answer_index": 0,
+    "explanation": "Diagnóstico combina escuta, perguntas e confirmação, reduzindo o risco de oferecer algo desconectado da situação real.",
+    "options": [
+      "Ouvir, fazer perguntas abertas e confirmar o resumo antes de recomendar uma solução",
+      "Falar a maior parte do tempo para explicar todas as características",
+      "Perguntar somente quanto a pessoa pode pagar",
+      "Assumir a necessidade com base no perfil, sem conversar"
+    ],
+    "question": "O que demonstra um bom diagnóstico da necessidade?"
+  },
+  "title": "Diagnóstico da necessidade"
+}

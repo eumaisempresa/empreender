@@ -1,0 +1,19 @@
+{
+  "activity": "Escreva uma oferta de cinco linhas e envie-a a até cinco contatos adequados, deixando claro que é uma primeira versão. Registre dúvidas, pedidos de ajuste e manifestações de interesse sem pressionar ninguém.",
+  "book_prompt": "Para quem é minha primeira oferta? O que entrego, em quanto tempo, por qual condição, por qual preço ou critério, e qual resposta observarei?",
+  "lesson": "Uma primeira oferta clara explica para quem é, qual problema atende, o que está incluído, condições, prazo e preço ou forma de combinar o valor. Uma pessoa que prepara bolos caseiros pode oferecer uma caixa de seis unidades, sabores disponíveis, data de retirada e canal de pedido, sem prometer resultado que ainda não conhece. Use linguagem simples e informe o que não está incluído. A oferta é um convite para uma troca real, não uma tentativa de esconder incertezas. Observe perguntas, recusas e pedidos de ajuste para aprimorá-la.",
+  "number": 5,
+  "outcome": "Redigir uma oferta compreensível, honesta e testável, com público, benefício, entrega, condições, preço ou critério de preço e canal de resposta.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Clareza sobre entrega, condições e limites permite que a pessoa decida com informação suficiente.",
+    "options": [
+      "Prometer resultados que ainda não foram observados",
+      "Esconder condições para aumentar a curiosidade",
+      "Explicar claramente público, entrega, condições e o que não está incluído",
+      "Usar termos técnicos para parecer mais sofisticada"
+    ],
+    "question": "O que uma primeira oferta honesta deve fazer?"
+  },
+  "title": "Primeira oferta"
+}

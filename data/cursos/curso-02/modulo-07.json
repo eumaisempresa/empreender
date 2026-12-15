@@ -1,0 +1,19 @@
+{
+  "activity": "Revise suas anotações do curso e faça cinco linhas de evidência. Em cada uma, registre fonte e data, fato observado, interpretação, incerteza, confiança explicada em palavras e próximo teste. Escolha uma ação de até sete dias para a incerteza mais importante.",
+  "book_prompt": "Qual evidência sustenta minha principal hipótese? Qual é a fonte e a data? O que é fato, interpretação ou hipótese? O que ainda é incerto? Qual próximo passo em até sete dias pode produzir um aprendizado observável? ____",
+  "lesson": "O mapa de evidências reúne o que foi observado, de onde veio, quão confiável parece e qual decisão pode orientar. Separe fonte, fato, interpretação, hipótese e incerteza. Uma cozinheira que testa refeições congeladas pode registrar conversa com clientes, duas encomendas pagas, prazo de entrega e dúvidas sobre armazenamento; esses dados ajudam a escolher o próximo teste, mas não determinam um resultado futuro. Organize as evidências em uma tabela simples e priorize a incerteza que, se resolvida, mais mudaria sua decisão. Assim, aprender vira ação progressiva.",
+  "number": 7,
+  "outcome": "Montar um mapa de evidências com fontes, achados, incertezas, nível de confiança justificado e próximo passo verificável.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Esses campos permitem rastrear o achado, separar fato de interpretação e transformar incertezas em próximos testes.",
+    "options": [
+      "Apenas a conclusão favorável ao projeto",
+      "Fonte, data, fato observado, incerteza e próximo passo verificável",
+      "Uma previsão de vendas apresentada como resultado",
+      "Opiniões sem indicação de quem falou ou quando"
+    ],
+    "question": "Qual registro pertence a um mapa de evidências bem organizado?"
+  },
+  "title": "Do achado à próxima ação"
+}

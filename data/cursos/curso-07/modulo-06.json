@@ -1,0 +1,19 @@
+{
+  "activity": "Liste cinco atividades importantes da semana. Ao lado, escreva quem responde por cada uma, que decisão pode tomar sem consulta, qual limite deve respeitar e em que situação deve pedir ajuda.",
+  "book_prompt": "Qual resultado precisa de um responsável claro? Que decisões essa pessoa pode tomar? Quais limites, recursos e sinais indicam que deve pedir ajuda?",
+  "lesson": "Papéis esclarecem quem cuida de cada resultado; delegação acrescenta limites e autonomia para agir. Isso evita tanto tarefas sem dono quanto a necessidade de pedir autorização para tudo. Em um pequeno salão, uma pessoa pode cuidar da confirmação de horários e ter autonomia para oferecer um encaixe dentro de regras combinadas, enquanto casos fora delas sobem para a responsável. Para cada atividade importante, registre responsável, decisão que pode tomar, limite e quando pedir ajuda. Depois, observe onde ainda há dúvida e ajuste o acordo.",
+  "number": 6,
+  "outcome": "Distribuir responsabilidades e explicitar pelo menos um limite de autonomia e um momento de escalonamento.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A combinação de resultado, autonomia, limites e escalonamento orienta a ação sem abandonar o acompanhamento.",
+    "options": [
+      "Transferir a tarefa e deixar a pessoa descobrir sozinha todos os limites",
+      "Definir resultado, autonomia, limites e situações em que deve pedir ajuda",
+      "Manter todas as decisões com a pessoa fundadora para evitar qualquer erro",
+      "Dar autonomia ilimitada, mesmo para decisões com impacto desconhecido"
+    ],
+    "question": "O que torna uma delegação mais clara e segura?"
+  },
+  "title": "Combine papéis e autonomia"
+}

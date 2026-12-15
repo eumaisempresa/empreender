@@ -11,144 +11,18 @@
       ],
       "title": "Desafio aplicado: projeto em uma página e próximo teste"
     },
-    "modules": [
-      {
-        "activity": "Em uma folha, preencha os campos do rascunho e escolha uma ação que caiba nos próximos sete dias, como conversar com três pessoas do público imaginado, observar uma rotina ou preparar uma pequena amostra. Defina antecipadamente o que contará como aprendizado observável.",
-        "book_prompt": "Meu ponto de partida — Ideia: ____; Público: ____; Estágio atual: ____; Fatos e evidências atuais: ____; Recursos disponíveis: ____; Limites ou restrições: ____; Hipóteses: ____; Ação de 7 dias: ____; Sinal observável de aprendizado: ____.",
-        "lesson": "Todo projeto começa com uma fotografia honesta do momento atual. Registre o que você imagina, para quem seria, em que estágio está e quais fatos já observou. Diferencie evidência de opinião: uma conversa registrada é evidência; dizer que muitas pessoas comprariam é uma hipótese. Anote também recursos e limites, pois eles orientam escolhas possíveis. Exemplo: quem pensa em vender marmitas pode listar equipamentos disponíveis, tempo para cozinhar e o que ouviu de potenciais clientes. Termine com uma ação de sete dias e um sinal observável de aprendizado.",
-        "number": 1,
-        "outcome": "Ao final, o aluno produz um ponto de partida preenchido, distinguindo fatos, recursos, limites e hipóteses, com uma ação de sete dias e um sinal observável de aprendizado.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A conversa registrada descreve algo observado. As demais alternativas apresentam previsões, opiniões ou afirmações ainda não verificadas.",
-          "options": [
-            "‘Muitas pessoas vão comprar’ é uma evidência porque parece provável.",
-            "‘Conversei com quatro pessoas e duas relataram dificuldade para encontrar marmitas no horário’ é uma evidência registrada.",
-            "‘Tenho certeza de que o preço será aceito’ é um fato atual.",
-            "‘Meu produto será o melhor’ é uma observação do contexto."
-          ],
-          "question": "Qual registro separa melhor uma hipótese de uma evidência no ponto de partida?"
-        },
-        "title": "Meu ponto de partida"
-      },
-      {
-        "activity": "Escolha uma situação próxima de você e escreva cinco linhas: quem está envolvido, em que momento, qual tarefa tenta realizar, onde encontra dificuldade e o que faz hoje para lidar com ela. Não proponha uma solução ainda.",
-        "book_prompt": "Qual situação concreta merece ser melhor compreendida? Quem a vive, em que contexto, ao tentar fazer o quê, e que dificuldade observável acontece? ____.",
-        "lesson": "Um problema real aparece em uma situação concreta, com alguém tentando fazer algo e encontrando dificuldade, custo, risco, demora ou frustração. Evite começar pelo produto que você quer vender; comece pelo que acontece. Exemplo: uma pequena costureira pode perceber que moradores do bairro adiam ajustes de roupas porque não sabem o prazo e precisam se deslocar longe. A orientação prática é descrever quem enfrenta a situação, quando ela ocorre, o que a pessoa tenta fazer e qual consequência observável surge.",
-        "number": 2,
-        "outcome": "Ao final, o aluno descreve uma situação-problema específica, incluindo pessoa envolvida, contexto, tarefa e dificuldade observável.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A terceira opção identifica pessoas, contexto, momento e dificuldade. As outras são genéricas ou já apresentam uma solução.",
-          "options": [
-            "Pessoas precisam de inovação.",
-            "O bairro precisa de um aplicativo moderno.",
-            "Pais que trabalham até tarde têm dificuldade para encontrar, no mesmo dia, uma opção confiável de lanche para os filhos.",
-            "A solução é vender lanches saudáveis por assinatura."
-          ],
-          "question": "Qual descrição apresenta um problema real de forma mais concreta?"
-        },
-        "title": "Problema real"
-      },
-      {
-        "activity": "Pegue um problema descrito no módulo anterior e desenhe três colunas: situação ou possível causa, consequência percebida e solução aparente. Preencha com base no que sabe e marque com ‘a confirmar’ tudo que ainda não foi observado.",
-        "book_prompt": "Na situação escolhida, qual pode ser a causa ou dificuldade central, qual é o sintoma ou consequência e qual solução aparente alguém sugeriria? O que ainda precisa ser confirmado? ____.",
-        "lesson": "A dor é a dificuldade vivida; o sintoma é um sinal ou consequência; a solução aparente é uma resposta que alguém já imagina. Separar os três evita tratar apenas a superfície. Exemplo: em uma pequena feira, o sintoma pode ser o cliente desistir da compra; a dor pode ser não conseguir comparar preços com rapidez; uma solução aparente seria criar um cartaz. Pergunte ‘o que acontece antes?’ e ‘o que a pessoa tenta fazer?’. Trate cada resposta como hipótese até observar ou conversar com pessoas.",
-        "number": 3,
-        "outcome": "Ao final, o aluno classifica uma situação em causa possível, consequência observada e solução aparente, indicando o que ainda precisa investigar.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "O formulário é uma resposta possível. A necessidade e as situações vividas descrevem a dor ou seus sinais, não uma solução já escolhida.",
-          "options": [
-            "A cliente não consegue usar uma roupa no evento porque o ajuste não ficou pronto.",
-            "A cliente precisa de um ajuste dentro de um prazo que consiga acompanhar.",
-            "Criar um formulário on-line para pedir ajustes.",
-            "A cliente procura uma costureira e pergunta se o prazo será cumprido."
-          ],
-          "question": "Em um serviço de costura, qual opção é mais provavelmente uma solução aparente, e não a dor em si?"
-        },
-        "title": "Dor versus sintoma"
-      },
-      {
-        "activity": "Faça uma observação curta, presencial ou remota, de uma tarefa relacionada ao problema. Anote horário, local ou canal, sequência de ações, objetos usados, interrupções e restrições. Depois, destaque em outra cor suas interpretações e perguntas em aberto.",
-        "book_prompt": "O que observei sobre pessoas, tarefas, ambiente e restrições? Quais registros são descrições diretas, quais são interpretações e quais perguntas ficaram em aberto? ____.",
-        "lesson": "Observar contexto é olhar para pessoas, tarefas, ambientes e restrições antes de tirar conclusões. Registre ações e falas com precisão, sem transformar uma impressão em fato. Exemplo: ao acompanhar uma pequena banca de frutas, você pode notar em que horários há fila, como os clientes escolhem, onde deixam sacolas e o que fazem quando um item está em falta. Observe sem atrapalhar, peça autorização quando necessário e preserve a privacidade. A prática é buscar padrões em mais de uma situação, reconhecendo também exceções.",
-        "number": 4,
-        "outcome": "Ao final, o aluno realiza e registra uma observação contextual com ações, falas, ambiente, restrições e distinção entre descrição e interpretação.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um registro separado de descrição e interpretação reduz conclusões precipitadas e preserva detalhes importantes do contexto.",
-          "options": [
-            "Anotar apenas a impressão geral depois de sair do local.",
-            "Registrar ações e falas relevantes, o contexto e as restrições, separando observação de interpretação.",
-            "Escolher somente os fatos que confirmam a ideia inicial.",
-            "Interromper a pessoa várias vezes para sugerir a solução durante a tarefa."
-          ],
-          "question": "Qual prática torna uma observação mais útil para entender um contexto?"
-        },
-        "title": "Observação do contexto"
-      },
-      {
-        "activity": "Escreva uma frase de hipótese usando ‘Acreditamos que [público], em [situação], pode se beneficiar de [abordagem], porque [evidência atual]. Vamos testar com [ação] e observar [sinal]’. Marque o que ainda é suposição.",
-        "book_prompt": "Qual é sua hipótese de oportunidade? Para quem, em qual situação, com qual abordagem provisória, baseada em que evidência, e qual teste pequeno pode gerar novo aprendizado? ____.",
-        "lesson": "Uma hipótese de oportunidade transforma evidências em uma afirmação que pode ser testada, sem ser tratada como verdade. Ela deve indicar para quem, em qual situação, qual necessidade parece existir e que abordagem será experimentada. Exemplo: ‘Para trabalhadores que saem tarde, uma encomenda semanal de refeições congeladas pode facilitar o jantar, se conseguirem escolher e retirar em um ponto próximo’. A hipótese orienta um teste pequeno. Defina o que fará, com quem, por quanto tempo e que evidência apoiaria, enfraqueceria ou mudaria a ideia.",
-        "number": 5,
-        "outcome": "Ao final, o aluno formula uma hipótese de oportunidade com público, situação, proposta de valor provisória, teste e evidência esperada.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A terceira opção explicita público, situação, proposta provisória, teste e sinal observável, sem apresentar a ideia como fato.",
-          "options": [
-            "Todo mundo precisa de um serviço melhor.",
-            "Nosso produto certamente dará lucro.",
-            "Acreditamos que estudantes que chegam tarde podem preferir kits de jantar simples; vamos oferecer uma amostra a cinco deles e observar se pedem informações para repetir.",
-            "Vamos abrir uma loja completa imediatamente para descobrir se a ideia funciona."
-          ],
-          "question": "Qual formulação é uma hipótese testável de oportunidade?"
-        },
-        "title": "Hipótese de oportunidade"
-      },
-      {
-        "activity": "Monte uma tabela simples com duas ou três oportunidades nas linhas e três a cinco critérios nas colunas. Use uma escala curta, escreva uma justificativa para cada pontuação e registre qual informação poderia mudar sua escolha.",
-        "book_prompt": "Quais oportunidades estou comparando? Quais critérios explícitos usarei, por que eles importam, que pontuação provisória cada opção recebe e o que pode mudar minha decisão? ____.",
-        "lesson": "Quando existem várias oportunidades, critérios simples ajudam a escolher sem depender apenas de entusiasmo. Você pode comparar relevância do problema, acesso ao público, recursos necessários, facilidade de testar e aprendizado esperado. Defina o que cada critério significa antes de pontuar, usando uma escala curta, como de 1 a 3, e registre dúvidas. Exemplo: uma pessoa que faz doces pode comparar encomendas para festas e kits para cafés de empresas, considerando acesso aos clientes, tempo de produção e possibilidade de testar com poucos pedidos. A pontuação apoia a decisão, mas não garante resultado.",
-        "number": 6,
-        "outcome": "Ao final, o aluno compara pelo menos duas oportunidades usando critérios definidos previamente e justifica uma escolha provisória.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Critérios explícitos e justificativas tornam a comparação compreensível e revisável; a decisão continua aberta a novas evidências.",
-          "options": [
-            "Escolher a ideia que parece mais elegante, sem registrar razões.",
-            "Usar critérios definidos antes, comparar as opções, justificar as pontuações e manter a decisão como provisória.",
-            "Escolher sempre a opção que exige mais investimento.",
-            "Somar opiniões de pessoas diferentes sem explicar o que está sendo comparado."
-          ],
-          "question": "Qual é uma forma mais cuidadosa de escolher entre oportunidades?"
-        },
-        "title": "Critérios para escolher"
-      },
-      {
-        "activity": "Revise os registros dos seis módulos anteriores e produza uma página com cinco blocos: problema real, público e contexto, evidências, hipótese de oportunidade, ação próxima e sinal de aprendizado. Peça a alguém que explique de volta o que entendeu.",
-        "book_prompt": "Projeto em uma página — Problema: ____; Público e contexto: ____; Evidências: ____; Hipótese: ____; Ação de teste: ____; Sinal de aprendizado: ____; O que ainda preciso descobrir: ____.",
-        "lesson": "Um projeto em uma página conecta o que você aprendeu e deixa claro o próximo passo. Reúna problema, público, evidências, hipótese, ação de teste e sinal de aprendizado. Seja específico o suficiente para outra pessoa entender, mas reconheça o que ainda não sabe. Exemplo: uma profissional de beleza pode registrar a dificuldade de clientes em encontrar horários após o trabalho, sua hipótese sobre atendimento noturno em dias definidos e um teste com uma lista de interesse. A página não é um plano definitivo: é um mapa curto para agir, observar e revisar.",
-        "number": 7,
-        "outcome": "Ao final, o aluno entrega uma página coerente que conecta problema, público, hipótese, ação de teste e aprendizado esperado.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A síntese precisa ligar entendimento do problema a uma hipótese e a um próximo teste com aprendizado observável; não exige promessa nem previsão garantida.",
-          "options": [
-            "Apenas o nome da marca e uma frase de divulgação.",
-            "Uma promessa de sucesso e uma previsão exata de vendas.",
-            "Problema e público conectados a evidências, hipótese, ação de teste e sinal de aprendizado.",
-            "Uma lista extensa de tarefas, mesmo sem relação com o problema."
-          ],
-          "question": "O que não pode faltar em um projeto em uma página bem estruturado?"
-        },
-        "title": "Projeto em uma página"
-      }
-    ],
     "objective": "Ajudar o aluno a criar, estruturar e validar progressivamente um projeto de pequeno negócio, distinguindo fatos de hipóteses, compreendendo problemas concretos, observando o contexto, escolhendo uma oportunidade com critérios explícitos e sintetizando o projeto em uma página.",
     "summary": "Um curso introdutório e prático da trilha EU+ Empreender para transformar uma ideia em um projeto mais claro, estruturado e validável. Ao longo de sete módulos, o aluno observa situações reais, organiza evidências, formula hipóteses, compara oportunidades e registra um próximo passo possível, sem precisar começar com muitos recursos.",
-    "title": "Fundamentos do Empreender"
+    "title": "Fundamentos do Empreender",
+    "module_files": [
+      "cursos/curso-01/modulo-01.json",
+      "cursos/curso-01/modulo-02.json",
+      "cursos/curso-01/modulo-03.json",
+      "cursos/curso-01/modulo-04.json",
+      "cursos/curso-01/modulo-05.json",
+      "cursos/curso-01/modulo-06.json",
+      "cursos/curso-01/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-02",
@@ -162,144 +36,18 @@
       ],
       "title": "Mapa aplicado de cliente, mercado e oportunidade"
     },
-    "modules": [
-      {
-        "activity": "Faça uma tabela com três grupos que poderiam usar ou influenciar a compra da sua solução. Para cada grupo, anote situação, necessidade percebida, acesso ao produto e o que ainda precisa ser descoberto. Converse informalmente com uma pessoa de cada grupo, sem tentar vender.",
-        "book_prompt": "Meu ponto de partida — ideia: ____; público: ____; estágio: ____; fatos e evidências atuais: ____; recursos: ____; limites: ____; hipóteses: ____; ação de 7 dias: ____; sinal observável de aprendizado: _____. Além disso, quais dois segmentos de clientes considero primeiro e por quê? ____",
-        "lesson": "Segmentos de clientes são grupos de pessoas ou organizações que compartilham necessidades, contextos ou dificuldades relevantes para uma solução. Eles não precisam ter a mesma idade ou morar no mesmo lugar: podem se distinguir pelo momento, recurso disponível ou tarefa que tentam realizar. Por exemplo, uma pequena marmitaria pode atender estudantes que buscam praticidade no almoço e pessoas idosas que precisam de porções menores, embora ambas comprem comida pronta. Na prática, descreva dois ou três grupos possíveis, registre o que diferencia cada um e trate essas descrições como hipóteses a investigar.",
-        "number": 1,
-        "outcome": "Descrever pelo menos dois segmentos possíveis, indicando para cada um uma necessidade, um contexto e uma diferença observável, sem afirmar que a hipótese já foi validada.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um segmento reúne pessoas ou organizações com características de necessidade ou contexto relevantes para investigar e atender.",
-          "options": [
-            "Todas as pessoas que poderiam ouvir falar da ideia",
-            "Um grupo com necessidades ou contextos relevantes em comum para a solução",
-            "Somente quem já comprou de um concorrente",
-            "Uma lista de bairros escolhidos sem relação com o problema"
-          ],
-          "question": "Qual descrição representa melhor um segmento de clientes?"
-        },
-        "title": "Quem pode se beneficiar?"
-      },
-      {
-        "activity": "Escolha uma pessoa próxima do público que imagina atender. Peça que conte a última vez em que realizou a tarefa relacionada ao problema. Anote sequência, local, tempo aproximado, ferramentas usadas, dificuldades e desfecho; não proponha sua solução durante o relato.",
-        "book_prompt": "Que tarefa meu cliente tenta realizar? Em qual situação ela acontece? O que costuma dificultar? Que resultado a pessoa considera bom o bastante? Quais partes são fatos relatados e quais são minhas interpretações? ____",
-        "lesson": "A tarefa do cliente é o que a pessoa tenta realizar, resolver ou avançar em uma situação concreta; não é apenas uma característica demográfica. O contexto inclui tempo, lugar, recursos, restrições e emoções que influenciam a escolha. Uma costureira autônoma, por exemplo, pode tentar enviar orçamentos rapidamente entre atendimentos, usando apenas o celular e internet instável. Em vez de perguntar somente o que ela gostaria de comprar, observe como faz hoje, o que dificulta o processo e qual resultado considera suficiente. Registre fatos separados das suas interpretações.",
-        "number": 2,
-        "outcome": "Formular uma tarefa do cliente como ação e contexto, identificando ao menos uma restrição e um resultado desejado.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Pedir o relato de um episódio real ajuda a compreender a tarefa, a situação e o comportamento sem sugerir uma resposta.",
-          "options": [
-            "Você compraria minha solução se ela fosse barata?",
-            "Qual idade você tem e qual é sua profissão?",
-            "Conte como você resolveu isso na última vez, desde o início até o final.",
-            "Você concorda que esse problema é muito urgente?"
-          ],
-          "question": "Qual pergunta explora melhor a tarefa e o contexto do cliente?"
-        },
-        "title": "Tarefas no contexto real"
-      },
-      {
-        "activity": "Crie cinco perguntas sobre uma experiência recente do cliente, começando por “conte sobre a última vez...”. Realize duas conversas de até 20 minutos, peça exemplos e não apresente sua proposta antes do final. Depois, destaque três fatos, duas citações curtas e duas dúvidas restantes.",
-        "book_prompt": "Quem entrevistei, quando e em que contexto? Quais três fatos apareceram? Que fala ou exemplo me surpreendeu? Que pergunta fiz de modo neutro? O que ainda não sei? ____",
-        "lesson": "Entrevistas de descoberta buscam aprender sobre experiências reais, não confirmar uma ideia nem convencer alguém. Uma boa conversa começa com contexto e episódios recentes, usa perguntas abertas e pede exemplos. Uma pessoa que vende bolos por encomenda pode perguntar a clientes como escolheram um bolo na última comemoração, o que compararam e onde tiveram dificuldade, sem apresentar seu novo cardápio como resposta. Evite elogios que direcionem, perguntas com “não é verdade?” e promessas. Ao terminar, agradeça, registre frases e fatos, e marque o que permanece incerto.",
-        "number": 3,
-        "outcome": "Planejar e conduzir uma entrevista com perguntas abertas, distinguindo relato do entrevistado de interpretação própria.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Perguntas abertas sobre experiências reais favorecem relatos, em vez de conduzir a pessoa para uma resposta desejada.",
-          "options": [
-            "Descrever a solução antes de fazer qualquer pergunta",
-            "Usar perguntas abertas sobre um episódio recente e pedir exemplos",
-            "Perguntar apenas se a pessoa gostou da ideia",
-            "Oferecer uma resposta e pedir que a pessoa escolha entre duas opções"
-          ],
-          "question": "Qual prática reduz a indução em uma entrevista de descoberta?"
-        },
-        "title": "Conversas que descobrem"
-      },
-      {
-        "activity": "Em uma folha, desenhe seu projeto no centro. Ao redor, coloque categorias, canais, públicos e alternativas encontradas em uma pesquisa de baixo custo. Para cada item, registre fonte, data, observação concreta e uma pergunta que ainda precisa de verificação.",
-        "book_prompt": "Em que categoria ou categorias meu projeto pode atuar? Quais alternativas o cliente encontra hoje? Que canais e condições influenciam a escolha? Quais fontes consultei e que lacunas permanecem? ____",
-        "lesson": "Mapear o mercado é organizar onde sua solução pode atuar: categorias, públicos, canais, alternativas e condições do contexto. O mapa não precisa ser uma lista perfeita de empresas; deve ajudar a enxergar o espaço de decisão. Uma pequena oficina de conserto de celulares pode observar assistência de bairro, lojas autorizadas, técnicos que atendem em casa e tutoriais usados pelo cliente. Compare tipos de oferta, alcance, preço anunciado quando disponível e conveniências. Use fontes acessíveis, como visitas, cardápios, sites e conversas, registrando a data e o que não foi possível verificar.",
-        "number": 4,
-        "outcome": "Construir um mapa inicial com pelo menos três categorias ou alternativas e explicar como cada uma se relaciona ao contexto do projeto.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "O mapa organiza o terreno e orienta perguntas; não prova ausência de concorrência nem elimina a necessidade de investigação.",
-          "options": [
-            "Provar que não existe nenhuma alternativa",
-            "Organizar categorias, alternativas e contexto para orientar investigação",
-            "Definir automaticamente o preço final do produto",
-            "Substituir entrevistas e observação de clientes"
-          ],
-          "question": "Qual é uma finalidade adequada de um mapa de mercado?"
-        },
-        "title": "O terreno do mercado"
-      },
-      {
-        "activity": "Pergunte a três pessoas como resolvem hoje o problema relacionado à sua ideia. Liste cada solução, o benefício percebido, o esforço, o custo conhecido ou estimado e o motivo de continuar usando-a. Classifique as alternativas e marque o que é observação e o que é hipótese.",
-        "book_prompt": "Quais são minhas soluções concorrentes diretas, indiretas e improvisadas? O que cada alternativa faz bem? O que parece limitar sua escolha? Que evidência sustenta cada classificação? ____",
-        "lesson": "Concorrentes diretos oferecem algo parecido para uma necessidade semelhante; indiretos resolvem a mesma necessidade por outro caminho; substitutos improvisados podem ser planilhas, favores, adaptações ou simplesmente adiar a tarefa. Uma pequena lavanderia pode competir diretamente com outra lavanderia, indiretamente com serviços de passadoria e com máquinas compartilhadas, e com o hábito de lavar em casa ou pedir ajuda a alguém. O ponto não é copiar ofertas, mas entender escolhas, forças e limites. Observe o que as pessoas fazem hoje antes de concluir que uma alternativa é fraca.",
-        "number": 5,
-        "outcome": "Classificar pelo menos quatro alternativas do cliente como direta, indireta ou improvisada, justificando cada classificação com uma evidência.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Substitutos improvisados são práticas ou recursos adaptados pelo cliente para lidar com a necessidade, mesmo sem serem soluções formais.",
-          "options": [
-            "Outra empresa que oferece o mesmo serviço com marca diferente",
-            "Uma ferramenta ou gambiarra que a pessoa adapta para resolver a tarefa",
-            "Um fornecedor de matéria-prima do negócio",
-            "Um anúncio que ainda não foi visto por nenhum cliente"
-          ],
-          "question": "Qual exemplo é um substituto improvisado?"
-        },
-        "title": "Alternativas à solução"
-      },
-      {
-        "activity": "Escolha uma hipótese de demanda e desenhe um teste reversível, de baixo custo e sem pressão, como uma pré-encomenda claramente identificada ou um protótipo pago. Defina antes o sinal a observar, o que ele indicaria e quais conclusões continuam proibidas.",
-        "book_prompt": "Qual hipótese de demanda estou testando? Que comportamento observável contaria como sinal? O que esse sinal pode indicar e o que não prova? Quais limites de preço, acesso, privacidade ou capacidade devo respeitar? ____",
-        "lesson": "Sinais de demanda são comportamentos ou compromissos observáveis, como repetir uma compra, reservar tempo, fornecer dados, testar um protótipo ou pagar uma oferta real. Curtidas, elogios e respostas hipotéticas podem indicar interesse, mas têm força limitada e não garantem compra. Uma artesã pode testar uma pequena encomenda paga de kits personalizados e observar prazo, dúvidas e recompra; isso ainda não prova um mercado amplo. Defina o que cada sinal permite inferir e o que não permite. Respeite limites, renda e privacidade das pessoas ao testar.",
-        "number": 6,
-        "outcome": "Distinguir sinais comportamentais de interesse declaratório e registrar uma inferência limitada para cada evidência observada.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Um compromisso comportamental, como pagar em um teste real, fornece evidência mais concreta, mas ainda exige contexto e não garante escala.",
-          "options": [
-            "Uma curtida sem comentário",
-            "Uma resposta dizendo “parece interessante”",
-            "Um pagamento ou compromisso real em um teste claramente definido",
-            "Uma suposição baseada no tamanho da população"
-          ],
-          "question": "Qual evidência costuma ser mais forte do que um elogio, sem provar sozinha um mercado amplo?"
-        },
-        "title": "Demanda com evidências"
-      },
-      {
-        "activity": "Revise suas anotações do curso e faça cinco linhas de evidência. Em cada uma, registre fonte e data, fato observado, interpretação, incerteza, confiança explicada em palavras e próximo teste. Escolha uma ação de até sete dias para a incerteza mais importante.",
-        "book_prompt": "Qual evidência sustenta minha principal hipótese? Qual é a fonte e a data? O que é fato, interpretação ou hipótese? O que ainda é incerto? Qual próximo passo em até sete dias pode produzir um aprendizado observável? ____",
-        "lesson": "O mapa de evidências reúne o que foi observado, de onde veio, quão confiável parece e qual decisão pode orientar. Separe fonte, fato, interpretação, hipótese e incerteza. Uma cozinheira que testa refeições congeladas pode registrar conversa com clientes, duas encomendas pagas, prazo de entrega e dúvidas sobre armazenamento; esses dados ajudam a escolher o próximo teste, mas não determinam um resultado futuro. Organize as evidências em uma tabela simples e priorize a incerteza que, se resolvida, mais mudaria sua decisão. Assim, aprender vira ação progressiva.",
-        "number": 7,
-        "outcome": "Montar um mapa de evidências com fontes, achados, incertezas, nível de confiança justificado e próximo passo verificável.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Esses campos permitem rastrear o achado, separar fato de interpretação e transformar incertezas em próximos testes.",
-          "options": [
-            "Apenas a conclusão favorável ao projeto",
-            "Fonte, data, fato observado, incerteza e próximo passo verificável",
-            "Uma previsão de vendas apresentada como resultado",
-            "Opiniões sem indicação de quem falou ou quando"
-          ],
-          "question": "Qual registro pertence a um mapa de evidências bem organizado?"
-        },
-        "title": "Do achado à próxima ação"
-      }
-    ],
     "objective": "Ao concluir o curso, a pessoa deverá conseguir segmentar clientes, investigar tarefas e contextos, conduzir entrevistas sem indução, mapear o mercado, reconhecer concorrentes e substitutos, interpretar sinais de demanda e disposição a pagar com limites de inferência e organizar evidências, incertezas e próximos passos para seu projeto. O certificado é obtido quando os 7 testes são aprovados e a mini-prova é concluída pelo aluno.",
     "summary": "Curso prático para compreender quem pode se beneficiar de uma solução, em que contexto, quais alternativas já existem e que evidências ajudam a decidir os próximos passos. A proposta é apoiar quem está tirando uma ideia do papel ou estruturando um pequeno negócio, com investigação acessível, progressiva e cuidadosa, sem confundir hipótese com fato.",
-    "title": "Cliente, Mercado e Oportunidade"
+    "title": "Cliente, Mercado e Oportunidade",
+    "module_files": [
+      "cursos/curso-02/modulo-01.json",
+      "cursos/curso-02/modulo-02.json",
+      "cursos/curso-02/modulo-03.json",
+      "cursos/curso-02/modulo-04.json",
+      "cursos/curso-02/modulo-05.json",
+      "cursos/curso-02/modulo-06.json",
+      "cursos/curso-02/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-03",
@@ -313,144 +61,18 @@
       ],
       "title": "Desafio: modelo testável do seu projeto"
     },
-    "modules": [
-      {
-        "activity": "Faça cinco conversas curtas com pessoas do público escolhido. Pergunte sobre a última vez em que enfrentaram a situação, o que fizeram e o que foi difícil. Registre as respostas sem tentar vender; depois destaque padrões e dúvidas.",
-        "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
-        "lesson": "Um negócio começa melhor quando delimita quem enfrenta qual problema, em que situação e com que frequência. Evite dizer que atende todo mundo: escolha um primeiro grupo observável e descreva a situação concreta, sem presumir que a dor existe para todas as pessoas. Por exemplo, uma cozinheira que vende marmitas pode investigar pessoas que trabalham em casa e têm pouco tempo para preparar o almoço. Converse com possíveis clientes e separe fatos, evidências e hipóteses. Como orientação prática, escreva uma frase com público, situação e problema e teste-a em cinco conversas.",
-        "number": 1,
-        "outcome": "Descrever um público inicial e uma situação-problema específica, distinguindo fatos observados de hipóteses ainda não verificadas.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A opção 1 identifica um grupo e uma situação concreta, mas mantém a necessidade como algo a investigar, não como fato garantido.",
-          "options": [
-            "Quero ajudar qualquer pessoa a viver melhor com uma solução inovadora.",
-            "Pessoas que trabalham em casa e têm dificuldade para almoçar no horário, situação que relatarei em conversas para entender melhor.",
-            "Todos os moradores da cidade que precisam de um produto barato e de qualidade.",
-            "Meu público é quem gostar da ideia quando eu publicar nas redes sociais."
-          ],
-          "question": "Qual descrição delimita melhor um problema e um público para começar a testar uma ideia?"
-        },
-        "title": "Problema e público"
-      },
-      {
-        "activity": "Escreva duas versões da proposta de valor. Mostre-as a três pessoas do público e pergunte qual necessidade e resultado elas identificaram. Revise a frase com base no que foi compreendido, não apenas no que você pretendia dizer.",
-        "book_prompt": "Minha proposta de valor: para [público] que [necessidade ou situação], ofereço [solução], para possibilitar [resultado]. O que já sei e o que ainda preciso testar?",
-        "lesson": "Proposta de valor é uma frase clara que conecta uma necessidade relevante, um resultado desejado e a solução oferecida. Ela não é apenas o nome do produto nem uma promessa de sucesso. Uma pequena oficina de costura pode oferecer ajustes de roupas com retirada e devolução combinadas, ajudando pessoas com pouco tempo a vestir peças que já possuem. Para praticar, complete: “Para [público] que enfrenta [necessidade], ofereço [solução], para possibilitar [resultado]”. Em seguida, peça a alguém do público que repita com suas palavras o que entendeu.",
-        "number": 2,
-        "outcome": "Formular uma proposta de valor que relacione público, necessidade, solução e resultado desejado sem prometer o que ainda não foi validado.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A opção 2 conecta público, necessidade, solução e resultado, além de indicar que preferências ainda são hipóteses a testar.",
-          "options": [
-            "Um aplicativo revolucionário para todo mundo.",
-            "Bolos deliciosos, sempre os melhores da cidade.",
-            "Para famílias que precisam de um lanche simples no fim da tarde, ofereço kits de bolo caseiro por encomenda, para facilitar uma opção compartilhada; vou testar quais sabores e tamanhos são desejados.",
-            "Vendo bolos porque sei que ninguém recusará uma sobremesa."
-          ],
-          "question": "Qual frase apresenta uma proposta de valor mais completa e testável?"
-        },
-        "title": "Proposta de valor"
-      },
-      {
-        "activity": "Escolha três alternativas que o público já usa. Monte uma tabela simples com facilidade, limitações e aspecto que sua proposta pretende testar. Apresente uma versão piloto da diferença a dois ou três clientes e registre reações e pedidos de mudança.",
-        "book_prompt": "A alternativa que meu público usa hoje é ____. Minha diferença proposta é ____. Ela pode ser observada ou comparada por meio de ____. Ainda é hipótese porque ____. ",
-        "lesson": "Diferenciação é explicar por que sua alternativa pode ser adequada para aquele público e situação. Não exige dizer que você é o melhor nem atacar concorrentes. Pode estar na conveniência, no cuidado, na adaptação, na transparência, no preço coerente ou em uma combinação difícil de encontrar. Uma pequena papelaria de bairro pode montar kits escolares por faixa de orçamento e permitir substituições, em vez de prometer economia para todos. Compare alternativas reais: o que o cliente faz hoje, o que funciona e o que falta? Depois teste uma diferença específica em pequena escala.",
-        "number": 3,
-        "outcome": "Comparar uma alternativa existente com a própria solução e comunicar uma diferença verificável, sem promessas vazias.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A opção 2 descreve uma diferença concreta e trata sua valorização como hipótese verificável, sem garantia de resultado.",
-          "options": [
-            "Prometer que nenhum concorrente conseguirá entregar algo parecido.",
-            "Dizer que o produto é o melhor para todas as pessoas.",
-            "Explicar que a solução oferece montagem de kits conforme o orçamento, e testar se essa flexibilidade é valorizada pelo público escolhido.",
-            "Usar palavras como premium e exclusivo sem explicar a diferença prática."
-          ],
-          "question": "Qual é uma forma responsável de apresentar diferenciação?"
-        },
-        "title": "Diferenciação"
-      },
-      {
-        "activity": "Converse com três possíveis clientes sobre onde procuram soluções semelhantes. Desenhe a jornada em cinco passos e escolha um canal inicial para testar. Faça um convite claro, registre dúvidas recebidas e anote quanto tempo o atendimento exigiu.",
-        "book_prompt": "Meu canal inicial para alcançar clientes será ____. O atendimento e a entrega acontecerão por ____. Vou aprender perguntando ____. Sinal de que o canal merece novo teste: ____.",
-        "lesson": "Canais são os caminhos para alcançar, vender, entregar e ouvir clientes; relacionamento é a maneira de atender e aprender ao longo do contato. Um pequeno negócio de conserto de bicicletas pode receber pedidos por mensagem, combinar orçamento presencial e enviar uma orientação de manutenção após o serviço. Escolha canais compatíveis com os hábitos do público e com sua capacidade de resposta. Não é necessário estar em todos os lugares. Mapeie a jornada: como a pessoa descobre, pergunta, compra, recebe e retorna? Defina uma pergunta simples para coletar aprendizado em cada etapa.",
-        "number": 4,
-        "outcome": "Desenhar uma jornada básica do cliente, indicando canais de descoberta, atendimento, entrega e aprendizagem.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A opção 1 relaciona hábitos do público, capacidade real de atendimento e coleta de aprendizado após a entrega.",
-          "options": [
-            "Abrir perfis em todas as redes e publicar sem observar respostas.",
-            "Usar o canal em que o público já busca o serviço, combinar um atendimento possível para o negócio e perguntar após a entrega o que funcionou ou faltou.",
-            "Escolher o canal mais popular, mesmo que o público não o utilize.",
-            "Evitar perguntas aos clientes para não receber críticas."
-          ],
-          "question": "Qual escolha combina canal, relacionamento e aprendizagem de forma coerente?"
-        },
-        "title": "Canais e relacionamento"
-      },
-      {
-        "activity": "Crie duas ofertas simples para a mesma solução, por exemplo avulsa e pacote. Descreva entrega, preço experimental e condição de teste. Apresente-as a cinco pessoas do público e registre qual escolheriam, por quê e se avançariam para uma compra real.",
-        "book_prompt": "A fonte de receita que vou testar é ____. O cliente recebe ____. Minha hipótese de preço ou formato é ____. Vou observar como sinal: interesse, decisão de compra, pagamento ou outro indicador: ____.",
-        "lesson": "Fonte de receita é o modo como o negócio recebe valor, como venda unitária, pacote, assinatura, comissão ou serviço sob medida. A escolha deve combinar o que o cliente considera valioso com o que o negócio consegue entregar. Uma profissional que faz aulas de reforço pode testar aula avulsa e um pacote de quatro encontros, sem concluir ainda qual formato funcionará melhor. Liste custos e limites antes de definir preço. Trate preço e formato como hipóteses: explique o que está incluído, teste com poucas pessoas e observe interesse, dúvidas e pagamentos efetivamente realizados.",
-        "number": 5,
-        "outcome": "Propor uma ou mais fontes de receita e definir uma hipótese de preço ou formato para testar com clareza sobre o que é entregue.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A opção 2 explicita a oferta, mantém preço e formato como teste e define um sinal observável, sem garantir receita.",
-          "options": [
-            "Definir o maior preço possível e tratá-lo como definitivo.",
-            "Copiar o preço de um concorrente sem investigar a entrega.",
-            "Descrever o que será entregue, propor um formato e preço experimentais e indicar que comportamento será observado.",
-            "Escolher uma assinatura porque ela sempre garante receita recorrente."
-          ],
-          "question": "O que caracteriza uma hipótese de receita bem formulada?"
-        },
-        "title": "Fontes de receita"
-      },
-      {
-        "activity": "Escolha uma entrega piloto e faça uma lista de tudo que será necessário. Separe custos financeiros de tempo e materiais já disponíveis. Converse com um possível parceiro e registre o que ele pode oferecer, o que espera e qual plano alternativo existiria.",
-        "book_prompt": "Para realizar meu próximo teste, preciso de: recursos ____, parceiros ____, custos financeiros ____, tempo ____. A principal lacuna é ____. Minha alternativa caso ela não esteja disponível é ____.",
-        "lesson": "Recursos são o que você precisa para entregar: tempo, conhecimento, ferramentas, espaço, materiais e dinheiro. Parceiros podem complementar capacidades, ampliar acesso ou reduzir esforço, mas também exigem alinhamento. Custos incluem pagamentos e recursos consumidos, mesmo quando o trabalho é feito pela própria pessoa. Uma pequena marca de geleias pode precisar de ingredientes, embalagens, cozinha adequada, tempo de produção e um ponto de venda parceiro. Faça um mapa mínimo: recurso, responsável, custo ou limite e alternativa. Assim você identifica o que viabiliza o teste sem confundir possibilidade com disponibilidade garantida.",
-        "number": 6,
-        "outcome": "Listar recursos, parceiros e custos essenciais para um teste inicial, identificando lacunas, responsáveis e alternativas.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A opção 1 considera os elementos necessários, explicita responsabilidades e prepara uma alternativa sem fazer suposições não confirmadas.",
-          "options": [
-            "Contar apenas o dinheiro pago, ignorando tempo e materiais próprios.",
-            "Listar recursos, parceiros, custos e limites, atribuir responsáveis e prever uma alternativa para a principal lacuna.",
-            "Assumir que um parceiro ajudará porque demonstrou simpatia pela ideia.",
-            "Comprar todos os equipamentos antes de conversar com clientes."
-          ],
-          "question": "Qual prática ajuda a verificar se uma entrega é viável antes de ampliá-la?"
-        },
-        "title": "Recursos, parceiros e custos"
-      },
-      {
-        "activity": "Use uma folha dividida nos blocos do curso e preencha cada um com frases curtas. Marque fatos, hipóteses e dúvidas com símbolos diferentes. Peça a alguém que explique o modelo com suas palavras e revise um ponto que ficou incoerente ou incompreensível.",
-        "book_prompt": "Meu modelo em uma página: público e problema ____; proposta de valor ____; diferenciação ____; canais e relacionamento ____; receitas ____; recursos, parceiros e custos ____. Hipótese prioritária e próximo teste: ____.",
-        "lesson": "Um modelo de negócio em uma página reúne escolhas conectadas e hipóteses que ainda precisam de evidência. Inclua público e problema, proposta de valor, diferenciação, canais e relacionamento, receitas, recursos, parceiros e custos. O objetivo não é produzir um plano perfeito, mas tornar o raciocínio visível para escolher o próximo teste. Por exemplo, uma pessoa que vende refeições congeladas pode ligar um público específico a um cardápio piloto, um canal de encomendas, um formato de pagamento e uma capacidade semanal realista. Revise contradições e destaque qual hipótese é mais arriscada.",
-        "number": 7,
-        "outcome": "Preencher uma visão de uma página do modelo de negócio, conectando escolhas e priorizando uma hipótese para o próximo teste.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A opção 2 mostra que o modelo serve para tornar escolhas e hipóteses visíveis e orientar testes, não para garantir resultados.",
-          "options": [
-            "Garantir que o negócio terá lucro antes de qualquer teste.",
-            "Substituir conversas e observações com clientes.",
-            "Organizar escolhas e hipóteses conectadas para identificar contradições e orientar o próximo aprendizado.",
-            "Registrar somente o produto, pois os demais elementos serão definidos depois."
-          ],
-          "question": "Qual é a finalidade principal de um modelo de negócio em uma página no início de um projeto?"
-        },
-        "title": "Modelo de negócio em uma página"
-      }
-    ],
     "objective": "Ajudar a criar, estruturar e validar projetos com soluções práticas, acessíveis e progressivas, registrando hipóteses, realizando testes de baixo custo e aprendendo com sinais observáveis antes de fazer promessas ou investimentos maiores.",
     "summary": "Curso prático da trilha EU+ Empreender para transformar uma ideia em uma proposta clara e em um modelo de negócio testável, começando pelo problema e pelo público e avançando até canais, receitas, recursos, parcerias, custos e escolhas reunidas em uma página.",
-    "title": "Proposta de Valor e Modelo de Negócio"
+    "title": "Proposta de Valor e Modelo de Negócio",
+    "module_files": [
+      "cursos/curso-03/modulo-01.json",
+      "cursos/curso-03/modulo-02.json",
+      "cursos/curso-03/modulo-03.json",
+      "cursos/curso-03/modulo-04.json",
+      "cursos/curso-03/modulo-05.json",
+      "cursos/curso-03/modulo-06.json",
+      "cursos/curso-03/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-04",
@@ -464,144 +86,18 @@
       ],
       "title": "Desafio aplicado: do palpite ao próximo passo"
     },
-    "modules": [
-      {
-        "activity": "Preencha uma tabela com três colunas: hipótese, por que ela é importante e que observação poderia colocá-la em dúvida. Escolha uma hipótese e planeje uma conversa ou observação de baixo custo nos próximos sete dias.",
-        "book_prompt": "Meu ponto de partida: ideia; público; estágio atual; fatos e evidências atuais; recursos disponíveis; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
-        "lesson": "Uma hipótese é uma suposição que precisa ser aprendida, não uma verdade sobre o negócio. Comece perguntando o que poderia invalidar a ideia: quem teria o problema, com que frequência e por que escolheria sua solução. Exemplo: uma pessoa que faz marmitas vegetarianas pode supor que trabalhadores do bairro querem pedir almoço com antecedência. Escreva essa suposição e o que observaria para colocá-la à prova. Diferencie fatos já conhecidos, opiniões e lacunas. Assim, você escolhe uma ação pequena de sete dias para aprender antes de investir mais.",
-        "number": 1,
-        "outcome": "Distinguir fatos, suposições e evidências atuais, registrando pelo menos uma hipótese crítica e um sinal observável que possa confirmá-la ou enfraquecê-la.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Hipótese crítica é uma suposição relevante para a viabilidade da ideia e que deve ser confrontada com observações ou testes.",
-          "options": [
-            "Uma certeza que já dispensa investigação",
-            "Uma suposição importante que pode ser testada e até invalidar a ideia",
-            "Uma meta de faturamento definida para o fim do ano",
-            "Uma descrição detalhada do logotipo do negócio"
-          ],
-          "question": "Qual afirmação descreve melhor uma hipótese crítica?"
-        },
-        "title": "Hipóteses críticas"
-      },
-      {
-        "activity": "Escolha uma hipótese e escreva um plano de uma página: pergunta, teste em até sete dias, participantes ou canais, evidência a registrar e duas decisões possíveis conforme o resultado.",
-        "book_prompt": "Qual pergunta este experimento responde? O que farei, com quem, durante quanto tempo, que evidência registrarei e quais serão minhas duas interpretações possíveis?",
-        "lesson": "Um bom experimento reduz uma dúvida específica com pouco custo e tempo. Em vez de construir todo um aplicativo, uma profissional que oferece aulas de reforço pode publicar uma descrição simples de uma aula-piloto e convidar pessoas do bairro a manifestar interesse. Defina antes o que será testado, para quem, por quanto tempo, como registrar respostas e o que cada resultado pode significar. Evite misturar várias hipóteses no mesmo teste. O objetivo não é provar que você está certo, mas produzir informação útil para escolher o próximo passo.",
-        "number": 2,
-        "outcome": "Desenhar um experimento de baixo custo com hipótese, público, procedimento, período, registro e interpretação prevista dos possíveis resultados.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Um experimento informativo conecta uma dúvida específica a um procedimento e a evidências que serão registradas.",
-          "options": [
-            "Testa muitas hipóteses sem definir o que será observado",
-            "É grande e caro para parecer mais profissional",
-            "Responde a uma dúvida específica e define previamente o que será registrado",
-            "Evita registrar resultados para não influenciar a decisão"
-          ],
-          "question": "Qual é uma característica de um experimento informativo?"
-        },
-        "title": "Experimentos pequenos"
-      },
-      {
-        "activity": "Faça um protótipo em papel, mensagem, formulário, catálogo simples ou demonstração manual. Mostre-o a pelo menos uma pessoa do público e registre sua ação, dúvidas e pontos de confusão.",
-        "book_prompt": "Qual é a menor representação que permite aprender sobre minha hipótese? Que ação espero que a pessoa realize? O que deixarei de fora por enquanto e por quê?",
-        "lesson": "Protótipo ou MVP enxuto é uma representação mínima que permite aprender sobre uma hipótese, não uma versão incompleta feita sem propósito. Uma costureira que quer oferecer ajustes de roupas pode criar uma página simples com serviços, prazo estimado e botão de contato, antes de montar uma loja virtual completa. Inclua apenas o necessário para a pessoa entender a proposta e realizar a ação observada. Explique limites e condições com honestidade. Depois, registre onde as pessoas travaram, o que perguntaram e o que fizeram, não apenas elogios.",
-        "number": 3,
-        "outcome": "Criar uma representação mínima de sua solução, ligada a uma hipótese e a uma ação observável do público.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "O MVP enxuto deve permitir aprendizado relevante com escopo mínimo; ele não garante resultados nem substitui a escuta.",
-          "options": [
-            "Entregar todos os recursos planejados de uma vez",
-            "Aprender com uma hipótese usando somente o necessário",
-            "Substituir qualquer conversa com possíveis clientes",
-            "Garantir que o negócio terá lucro"
-          ],
-          "question": "Para que serve principalmente um MVP enxuto?"
-        },
-        "title": "Protótipo ou MVP enxuto"
-      },
-      {
-        "activity": "Prepare cinco perguntas abertas e converse com duas pessoas que possam enfrentar o problema. Peça autorização para anotar, agradeça o tempo e faça um resumo sem identificar dados desnecessários.",
-        "book_prompt": "O que a pessoa disse? O que ela fez? Que necessidade ou barreira apareceu? O que é observação e o que é minha interpretação?",
-        "lesson": "Testar com clientes exige curiosidade, respeito e registro fiel. Uma pequena confeiteira pode convidar pessoas a provar uma opção de bolo em uma conversa curta, explicando que está aprendendo e que não há obrigação de comprar. Faça perguntas abertas sobre a situação atual, peça autorização para anotar e observe ações além de opiniões. Não pressione, não conduza respostas e proteja dados pessoais desnecessários. Ao final, separe frases, comportamentos e interpretações. A comparação entre relatos ajuda a perceber padrões, sem transformar uma conversa em certeza sobre todo o público.",
-        "number": 4,
-        "outcome": "Conduzir uma interação de teste com consentimento, perguntas abertas e registro separado de falas, comportamentos e interpretações.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Consentimento, perguntas abertas e separação entre observação e interpretação tornam o teste mais respeitoso e útil.",
-          "options": [
-            "Pressionar a pessoa para comprar, pois isso gera uma resposta clara",
-            "Fazer perguntas abertas, pedir consentimento e registrar falas e comportamentos separadamente",
-            "Explicar a resposta desejada antes de perguntar",
-            "Anotar apenas elogios para proteger a ideia"
-          ],
-          "question": "Qual conduta é mais adequada em um teste com clientes?"
-        },
-        "title": "Teste com clientes"
-      },
-      {
-        "activity": "Escreva uma oferta de cinco linhas e envie-a a até cinco contatos adequados, deixando claro que é uma primeira versão. Registre dúvidas, pedidos de ajuste e manifestações de interesse sem pressionar ninguém.",
-        "book_prompt": "Para quem é minha primeira oferta? O que entrego, em quanto tempo, por qual condição, por qual preço ou critério, e qual resposta observarei?",
-        "lesson": "Uma primeira oferta clara explica para quem é, qual problema atende, o que está incluído, condições, prazo e preço ou forma de combinar o valor. Uma pessoa que prepara bolos caseiros pode oferecer uma caixa de seis unidades, sabores disponíveis, data de retirada e canal de pedido, sem prometer resultado que ainda não conhece. Use linguagem simples e informe o que não está incluído. A oferta é um convite para uma troca real, não uma tentativa de esconder incertezas. Observe perguntas, recusas e pedidos de ajuste para aprimorá-la.",
-        "number": 5,
-        "outcome": "Redigir uma oferta compreensível, honesta e testável, com público, benefício, entrega, condições, preço ou critério de preço e canal de resposta.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Clareza sobre entrega, condições e limites permite que a pessoa decida com informação suficiente.",
-          "options": [
-            "Prometer resultados que ainda não foram observados",
-            "Esconder condições para aumentar a curiosidade",
-            "Explicar claramente público, entrega, condições e o que não está incluído",
-            "Usar termos técnicos para parecer mais sofisticada"
-          ],
-          "question": "O que uma primeira oferta honesta deve fazer?"
-        },
-        "title": "Primeira oferta"
-      },
-      {
-        "activity": "Escolha um experimento em andamento e monte uma planilha simples com data, ação esperada, ação observada, quantidade e observações de contexto. Revise ao final do período definido.",
-        "book_prompt": "Qual comportamento está ligado à minha hipótese? Como vou contar ou descrever esse comportamento, em qual período e quais limitações podem afetar a leitura?",
-        "lesson": "Métrica de validação é uma medida ligada ao comportamento relevante para a hipótese, não apenas um número chamativo. Para uma pequena banca de produtos de higiene reutilizáveis, visualizações podem indicar alcance, mas pedidos de informação, respostas completas ou encomendas podem ensinar mais sobre intenção de uso. Defina o que contará, em qual período e como interpretará o resultado. Registre também contexto e limitações: poucos contatos, canal novo ou mensagem confusa podem afetar a leitura. Métricas apoiam decisões; não transformam automaticamente um resultado em verdade geral.",
-        "number": 6,
-        "outcome": "Selecionar uma métrica comportamental relacionada à hipótese, definir sua forma de registro e interpretar o resultado considerando contexto e limitações.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A ação combinada, como pedir ou reservar, é um comportamento diretamente relacionado à hipótese de interesse, embora ainda precise de contexto.",
-          "options": [
-            "Quantidade de cores usadas no logotipo",
-            "Número de pessoas que realizaram a ação combinada, como pedir ou reservar",
-            "Quantidade de horas gastas pensando na ideia",
-            "Número de seguidores sem observar nenhuma ação"
-          ],
-          "question": "Qual medida tende a estar mais próxima de uma hipótese sobre intenção de compra?"
-        },
-        "title": "Métricas de validação"
-      },
-      {
-        "activity": "Revise os registros de um experimento e escreva uma decisão em três partes: evidências observadas, interpretação cautelosa e próximo passo com prazo. Compartilhe com alguém de confiança para verificar se a justificativa está clara.",
-        "book_prompt": "Com base nas evidências, decido continuar, ajustar ou interromper o quê? O que aprendi, o que ainda não sei e qual próximo passo farei até quando?",
-        "lesson": "Depois do teste, escolha entre continuar, ajustar ou interromper a próxima ação, sem tratar um resultado isolado como sentença definitiva. Uma pessoa que vende marmitas pode continuar se pedidos repetidos confirmarem a necessidade; ajustar se o público demonstrar interesse, mas pedir outro tamanho ou horário; ou interromper aquele caminho se ninguém realizar a ação combinada após revisar o teste e seus limites. Registre o que aprendeu, o que permanece incerto e qual será o próximo experimento. Interromper uma abordagem não invalida a pessoa nem impede uma nova hipótese.",
-        "number": 7,
-        "outcome": "Produzir uma decisão justificada por evidências, distinguindo o que foi aprendido, o que permanece incerto e o próximo passo entre continuar, ajustar ou interromper.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Uma decisão responsável conecta os registros à interpretação, reconhece incertezas e define uma ação seguinte.",
-          "options": [
-            "Continuar automaticamente, qualquer que seja o resultado",
-            "Escolher continuar, ajustar ou interromper explicando evidências, incertezas e próximo passo",
-            "Descartar todos os registros porque são pequenos",
-            "Concluir que uma única resposta representa todo o mercado"
-          ],
-          "question": "Qual é uma boa decisão após um primeiro teste?"
-        },
-        "title": "Decisão baseada em evidências"
-      }
-    ],
     "objective": "Ao final, o aluno será capaz de formular hipóteses críticas, desenhar experimentos pequenos, criar um protótipo ou MVP enxuto, conduzir testes respeitosos com clientes, apresentar uma oferta clara, acompanhar métricas ligadas às hipóteses e decidir continuar, ajustar ou interromper com transparência, sem tratar hipóteses como fatos.",
     "summary": "Curso da trilha EU+ Empreender para transformar uma ideia em aprendizado concreto: identificar riscos, testar com baixo custo, ouvir pessoas, formular uma primeira oferta e decidir os próximos passos com base em evidências. A proposta é acessível e progressiva para quem está tirando uma ideia do papel ou estruturando um pequeno negócio. O certificado é concedido quando os 7 testes são aprovados e a mini-prova é concluída pelo aluno.",
-    "title": "Validação e Primeiras Vendas"
+    "title": "Validação e Primeiras Vendas",
+    "module_files": [
+      "cursos/curso-04/modulo-01.json",
+      "cursos/curso-04/modulo-02.json",
+      "cursos/curso-04/modulo-03.json",
+      "cursos/curso-04/modulo-04.json",
+      "cursos/curso-04/modulo-05.json",
+      "cursos/curso-04/modulo-06.json",
+      "cursos/curso-04/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-05",
@@ -615,144 +111,18 @@
       ],
       "title": "Mini-prova aplicada: presença digital em um ciclo de teste"
     },
-    "modules": [
-      {
-        "activity": "Converse gratuitamente com três pessoas que poderiam usar a solução. Pergunte em que situação buscariam algo assim, o que valorizam e como resolvem hoje. Registre palavras repetidas e revise sua frase de posicionamento.",
-        "book_prompt": "Meu ponto de partida — Ideia: ____; Público: ____; Estágio: ____; Fatos e evidências atuais: ____; Recursos: ____; Limites: ____; Hipóteses: ____; Ação de 7 dias: ____; Sinal observável de aprendizado: ____.",
-        "lesson": "Posicionamento é escolher, com clareza, para quem o negócio trabalha, em qual contexto ajuda e que espaço deseja ocupar na memória das pessoas. Não é dizer que serve para todo mundo; é fazer uma escolha que orienta decisões. Por exemplo, uma pequena confeiteira pode atender pessoas que buscam bolos caseiros sem lactose para encontros familiares, em vez de comunicar apenas “faço doces”. Na prática, escreva uma frase provisória com público, situação e diferença percebida. Trate-a como hipótese: converse com algumas pessoas e observe se ela faz sentido.",
-        "number": 1,
-        "outcome": "Redigir uma hipótese de posicionamento contendo público, contexto de uso e espaço desejado para a marca.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um posicionamento inicial orienta o foco e deve ser tratado como hipótese verificável, não como certeza.",
-          "options": [
-            "Atender todas as pessoas com qualquer necessidade, usando muitas mensagens diferentes.",
-            "Definir um público e uma situação de necessidade, formulando uma promessa que ainda será verificada.",
-            "Escolher apenas uma cor para o logotipo antes de conversar com possíveis clientes.",
-            "Copiar a frase de uma marca conhecida para parecer mais profissional."
-          ],
-          "question": "Qual formulação melhor representa um posicionamento inicial útil?"
-        },
-        "title": "Posicionamento: ocupar um espaço claro"
-      },
-      {
-        "activity": "Peça a duas pessoas que leiam sua mensagem por alguns segundos e respondam: o que você oferece, para quem e qual benefício entendeu? Ajuste os trechos que causarem interpretações diferentes.",
-        "book_prompt": "Minha mensagem principal: ____; Problema ou desejo que reconheço: ____; Benefício que entrego: ____; Evidência ou demonstração disponível: ____; Tom que quero transmitir: ____.",
-        "lesson": "Uma mensagem clara conecta problema, solução e motivo para considerar o negócio. Marca não é somente nome, logo ou estética: é também a impressão construída pela experiência e pela comunicação coerente. Imagine uma pessoa que faz ajustes de roupas em casa. Em vez de “serviços de costura”, pode explicar: “Ajustes rápidos para roupas que precisam vestir melhor, com orçamento antes do serviço”. Na prática, escreva uma mensagem principal em linguagem cotidiana, acrescente uma prova disponível e revise se o tom combina com a experiência entregue.",
-        "number": 2,
-        "outcome": "Criar uma mensagem principal que explique público, benefício e forma de entrega sem exageros.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Clareza surge quando a pessoa entende sua necessidade, o benefício oferecido e como a solução é entregue.",
-          "options": [
-            "Usar o maior número possível de adjetivos positivos.",
-            "Falar apenas da história pessoal de quem empreende.",
-            "Conectar uma necessidade do público a um benefício compreensível e à forma de entrega.",
-            "Prometer o melhor resultado para qualquer pessoa, sem explicar condições."
-          ],
-          "question": "O que torna uma mensagem de valor mais clara para um pequeno negócio?"
-        },
-        "title": "Mensagem e marca: explicar o valor"
-      },
-      {
-        "activity": "Liste cinco perguntas recebidas ou observadas em conversas. Escolha uma, crie um conteúdo de até um minuto ou uma página e peça a alguém do público para apontar a parte mais útil e a parte confusa.",
-        "book_prompt": "Dúvida que vou responder: ____; Para quem o conteúdo é útil: ____; Formato escolhido: ____; Próximo passo sugerido: ____; Retorno recebido: ____.",
-        "lesson": "Conteúdo útil responde dúvidas, reduz inseguranças ou ajuda alguém a dar um próximo passo antes de comprar. Ele não precisa ser sofisticado nem diário. Uma pequena profissional de alimentação pode publicar uma lista simples de cuidados para transportar marmitas, explicando o que consegue oferecer e onde sua orientação termina. O conceito central é utilidade para um público específico. Na prática, escolha uma dúvida real, produza uma resposta curta em texto, áudio ou vídeo e convide as pessoas a dizerem se aquilo ajudou ou que dúvida ficou.",
-        "number": 3,
-        "outcome": "Produzir uma peça de conteúdo que responda a uma dúvida real do público e indique um próximo passo adequado.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A utilidade começa por uma necessidade concreta do público e pode ser aprimorada com retorno observado.",
-          "options": [
-            "Escolher um formato da moda, mesmo sem saber se o público o utiliza.",
-            "Publicar somente ofertas, pois todo conteúdo deve vender imediatamente.",
-            "Responder uma dúvida real de um público definido e observar a reação.",
-            "Repetir conteúdos de outras marcas sem adaptar ao próprio contexto."
-          ],
-          "question": "Qual é o melhor ponto de partida para criar conteúdo útil?"
-        },
-        "title": "Conteúdo útil antes da venda"
-      },
-      {
-        "activity": "Faça uma tabela com três canais possíveis. Para cada um, registre onde o público o utiliza, qual objetivo atende, quanto tempo exige e como você observará sinais de interesse. Escolha os dois mais viáveis.",
-        "book_prompt": "Canal principal: ____; Canal de apoio: ____; Público usa esses canais para: ____; Objetivo de cada canal: ____; Capacidade semanal disponível: ____; Sinal a observar: ____.",
-        "lesson": "Canal é o meio pelo qual a mensagem chega às pessoas, como conversa presencial, WhatsApp, rede social, e-mail, parceria local ou página própria. A melhor escolha depende de onde o público busca informação, do objetivo e da capacidade de manter o canal. Uma pequena loja de conserto de bicicletas pode priorizar indicação de clientes, WhatsApp e parceria com um condomínio, em vez de tentar estar em todas as redes. Na prática, selecione um canal principal e um de apoio, defina sua finalidade e teste por um período curto.",
-        "number": 4,
-        "outcome": "Justificar a escolha de até dois canais relacionando público, objetivo e capacidade de manutenção.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um canal é adequado quando há compatibilidade entre público, finalidade e recursos disponíveis para mantê-lo.",
-          "options": [
-            "A quantidade de canais que outras empresas usam.",
-            "A combinação entre hábitos do público, objetivo do negócio e capacidade real de manter o canal.",
-            "A promessa de que um canal sempre gera vendas rápidas.",
-            "A preferência pessoal por uma ferramenta, independentemente do público."
-          ],
-          "question": "Qual critério é mais adequado para escolher um canal de marketing?"
-        },
-        "title": "Escolha de canais: foco possível"
-      },
-      {
-        "activity": "Peça a uma pessoa que tente entender seu negócio usando apenas seus canais digitais. Em cinco minutos, ela deve encontrar oferta, área atendida, contato e próximo passo. Corrija cada obstáculo encontrado.",
-        "book_prompt": "Onde minha presença digital está publicada: ____; Oferta descrita: ____; Área e horários: ____; Contato e próximo passo: ____; Informação que precisa ser atualizada: ____; Rotina de revisão: ____.",
-        "lesson": "Uma presença digital básica é um conjunto consistente de informações que ajuda alguém a entender, confiar e entrar em contato: descrição do que você oferece, público atendido, localização ou área, horários, formas de contato e próximo passo. Para uma pequena manicure que atende em domicílio, isso pode ser um perfil atualizado e uma mensagem automática no WhatsApp com serviços, região e como pedir orçamento. Na prática, revise nomes, fotos, descrição, contatos e links. Remova informação desatualizada e escolha uma rotina simples de manutenção.",
-        "number": 5,
-        "outcome": "Montar uma checklist de presença digital com informações essenciais, consistentes e fáceis de atualizar.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A base digital deve facilitar entendimento e contato; frequência e complexidade não substituem informações essenciais.",
-          "options": [
-            "Publicar diariamente, mesmo sem informação relevante.",
-            "Ter uma identidade visual complexa com muitos elementos.",
-            "Oferecer informações consistentes sobre solução, atendimento, contato e próximo passo.",
-            "Manter todos os canais possíveis, ainda que estejam desatualizados."
-          ],
-          "question": "Qual item é essencial em uma presença digital básica?"
-        },
-        "title": "Presença digital básica e sustentável"
-      },
-      {
-        "activity": "Crie uma campanha de sete dias para uma única oferta. Defina um orçamento máximo confortável, uma mensagem, um canal, uma chamada para ação e uma planilha simples para registrar contatos e aprendizados.",
-        "book_prompt": "Hipótese da campanha: ____; Objetivo: ____; Público: ____; Período: ____; Orçamento máximo: ____; Chamada para ação: ____; Sinal de aprendizagem: ____; O que farei depois: ____.",
-        "lesson": "Uma campanha enxuta é uma ação pequena, com objetivo definido, público delimitado, período, orçamento e forma de aprender com o resultado. Ela não precisa prometer sucesso; serve para testar uma hipótese. Por exemplo, uma pessoa que vende cadernos artesanais pode mostrar um modelo a estudantes de um bairro, usar um orçamento que possa perder e comparar mensagens diferentes. Na prática, escreva o que espera descobrir, limite o investimento, combine uma chamada para ação e registre respostas, contatos ou pedidos, além de custos e observações.",
-        "number": 6,
-        "outcome": "Planejar uma campanha pequena contendo objetivo, público, período, orçamento, chamada para ação e sinal de aprendizagem.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "O teste enxuto limita variáveis e recursos para produzir aprendizado útil, além de qualquer resultado comercial.",
-          "options": [
-            "Investir o máximo possível e avaliar apenas se a marca ficou conhecida.",
-            "Testar uma hipótese com público, objetivo, período, limite de orçamento e registro de aprendizado.",
-            "Publicar a mesma oferta em todos os canais sem definir o que observar.",
-            "Mudar oferta, público e mensagem ao mesmo tempo para acelerar resultados."
-          ],
-          "question": "Qual plano caracteriza melhor uma campanha enxuta?"
-        },
-        "title": "Campanhas enxutas: testar e aprender"
-      },
-      {
-        "activity": "Escolha uma ação recente. Registre objetivo, indicador de atenção, indicador de avanço e indicador de resultado possível. Analise o que ocorreu e escreva uma decisão: manter, ajustar ou interromper, com justificativa.",
-        "book_prompt": "Decisão que quero apoiar: ____; Pergunta de aprendizagem: ____; Indicador de atenção: ____; Indicador de avanço: ____; Período e contexto: ____; O que os dados sugerem: ____; Próxima decisão: ____.",
-        "lesson": "Indicadores são sinais que ajudam a decidir, não troféus. Uma métrica só ganha sentido quando ligada a uma pergunta. Se uma pequena fotógrafa oferece retratos para profissionais autônomos, pode acompanhar quantas pessoas qualificadas pediram informações após um conteúdo, quantas avançaram para conversa e quais dúvidas apareceram. Curtidas podem ser observadas, mas não respondem sozinhas se houve interesse adequado. Na prática, escolha poucos indicadores, anote período e contexto, compare com sua própria linha de base e decida o que manter, ajustar ou interromper.",
-        "number": 7,
-        "outcome": "Selecionar indicadores relacionados a uma decisão e registrar dados com período, contexto e próxima ação.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Indicadores são úteis quando respondem a uma pergunta e orientam uma decisão situada no contexto do projeto.",
-          "options": [
-            "Considerar qualquer número alto como prova de sucesso.",
-            "Comparar números de negócios diferentes sem considerar contexto.",
-            "Relacionar o indicador a uma pergunta e usá-lo, junto do contexto, para decidir o próximo passo.",
-            "Acompanhar todas as métricas disponíveis para evitar qualquer incerteza."
-          ],
-          "question": "Como usar um indicador de marketing de forma responsável?"
-        },
-        "title": "Indicadores: medir para decidir"
-      }
-    ],
     "objective": "Ao final, a pessoa participante será capaz de definir para quem e por que seu negócio existe, comunicar seu valor, criar conteúdo útil, escolher canais viáveis, organizar uma presença digital básica, executar campanhas enxutas e acompanhar indicadores para tomar decisões melhores sem depender de promessas ou fórmulas prontas.",
     "summary": "Um curso introdutório e aplicado para transformar uma ideia ou pequeno negócio em uma presença de marketing clara, útil e possível de manter. A trilha avança do posicionamento aos indicadores, com ações acessíveis, testes pequenos e aprendizagem baseada em evidências do próprio projeto.",
-    "title": "Marketing Prático e Presença Digital"
+    "title": "Marketing Prático e Presença Digital",
+    "module_files": [
+      "cursos/curso-05/modulo-01.json",
+      "cursos/curso-05/modulo-02.json",
+      "cursos/curso-05/modulo-03.json",
+      "cursos/curso-05/modulo-04.json",
+      "cursos/curso-05/modulo-05.json",
+      "cursos/curso-05/modulo-06.json",
+      "cursos/curso-05/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-06",
@@ -766,144 +136,18 @@
       ],
       "title": "Desafio: uma venda cuidadosa de ponta a ponta"
     },
-    "modules": [
-      {
-        "activity": "Em uma folha, desenhe o caminho de uma pessoa desde o primeiro contato até o acompanhamento após a entrega. Para cada etapa, anote uma ação sua, uma dúvida provável do cliente e um registro simples que possa fazer sem custo.",
-        "book_prompt": "Meu ponto de partida: ideia: ____; público: ____; estágio: ____; fatos e evidências atuais: ____; recursos: ____; limites: ____; hipóteses: ____; ação de 7 dias: ____; sinal observável de aprendizado: _____. Além disso, minha jornada comercial hoje tem estas etapas: ____.",
-        "lesson": "A jornada comercial é o caminho entre uma pessoa descobrir sua solução e decidir continuar com você. Ela pode incluir descoberta, conversa, diagnóstico, proposta, decisão, entrega e acompanhamento. Não é uma escada igual para todos: alguém pode precisar de mais tempo ou voltar a uma etapa. Por exemplo, uma costureira que oferece ajustes pode registrar como clientes chegam, que perguntas fazem, quando aprovam o serviço e como recebem o retorno. Desenhe esse caminho com palavras simples e escolha um ponto para observar nesta semana.",
-        "number": 1,
-        "outcome": "Descrever as principais etapas da própria jornada comercial e indicar um sinal observável para acompanhar em cada etapa.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "Mapear etapas e sinais observáveis permite aprender onde as pessoas avançam, param ou precisam de mais clareza.",
-          "options": [
-            "Registrar etapas, dúvidas e sinais observáveis do contato até o acompanhamento",
-            "Oferecer desconto em todas as etapas, mesmo sem conhecer a necessidade",
-            "Pular o diagnóstico para chegar rapidamente ao preço",
-            "Usar exatamente o mesmo roteiro para qualquer pessoa"
-          ],
-          "question": "Qual prática ajuda mais a entender a jornada comercial de um pequeno negócio?"
-        },
-        "title": "Jornada comercial"
-      },
-      {
-        "activity": "Liste cinco contatos ou lugares que possam ter relação com sua solução. Para três deles, escreva uma mensagem curta com contexto, pergunta aberta e convite sem pressão. Revise para retirar promessas que você ainda não comprovou.",
-        "book_prompt": "Quem pode ter uma necessidade relacionada à minha ideia? ____; que contexto torna a conversa relevante? ____; minha mensagem inicial será: ____; como respeitarei um não ou silêncio? ____.",
-        "lesson": "Prospecção é iniciar conversas com possíveis clientes de maneira relevante e respeitosa. O conceito central é contexto: antes de escrever, observe se a pessoa ou organização tem uma situação relacionada ao que você oferece. Uma pequena confeiteira pode conversar com uma escola de bairro sobre kits para reuniões, mencionando a ocasião e perguntando se há interesse, em vez de enviar uma mensagem genérica em massa. Na prática, escolha poucos contatos, personalize a abertura, peça permissão para continuar e registre a resposta sem insistir.",
-        "number": 2,
-        "outcome": "Elaborar e enviar uma abordagem inicial contextualizada, respeitosa e relacionada a uma hipótese de necessidade.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "A opção correta conecta a abordagem a um contexto e abre espaço para a pessoa confirmar ou não uma possível necessidade.",
-          "options": [
-            "Olá, vi que você organiza encontros no bairro. Posso entender se kits de lanche seriam úteis para alguma ocasião?",
-            "Compre agora, porque esta é a melhor oferta e termina hoje.",
-            "Envio meu catálogo completo; responda apenas com seu pedido.",
-            "Você precisa do meu produto, mesmo que ainda não conheça seu trabalho."
-          ],
-          "question": "Qual abertura representa uma prospecção com respeito e contexto?"
-        },
-        "title": "Prospecção com contexto"
-      },
-      {
-        "activity": "Faça uma conversa voluntária de até 20 minutos com alguém que represente seu público. Prepare três perguntas abertas, duas perguntas de confirmação e um resumo final. Após a conversa, marque o que foi fato e o que continua sendo hipótese.",
-        "book_prompt": "As três perguntas que usarei para entender a necessidade são: ____; o que ouvi como fato? ____; o que ainda é hipótese? ____; minha confirmação do entendimento será: ____.",
-        "lesson": "Diagnosticar é compreender a situação antes de indicar uma solução. Isso envolve fazer perguntas abertas, escutar sem interromper e confirmar o que foi entendido. Uma pessoa que vende marmitas pode perguntar em quais dias há mais dificuldade para cozinhar, o que já foi tentado e quais limites de orçamento ou rotina existem. Depois, deve resumir: “Entendi que...”. Pratique com curiosidade, sem transformar toda resposta em argumento de venda. Registre fatos ditos pelo cliente e separe-os das suas hipóteses.",
-        "number": 3,
-        "outcome": "Conduzir uma conversa com perguntas abertas, registrar necessidades e confirmar o entendimento antes de propor algo.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "Diagnóstico combina escuta, perguntas e confirmação, reduzindo o risco de oferecer algo desconectado da situação real.",
-          "options": [
-            "Ouvir, fazer perguntas abertas e confirmar o resumo antes de recomendar uma solução",
-            "Falar a maior parte do tempo para explicar todas as características",
-            "Perguntar somente quanto a pessoa pode pagar",
-            "Assumir a necessidade com base no perfil, sem conversar"
-          ],
-          "question": "O que demonstra um bom diagnóstico da necessidade?"
-        },
-        "title": "Diagnóstico da necessidade"
-      },
-      {
-        "activity": "Crie uma proposta de uma página para uma solução sua. Inclua: problema ou objetivo do cliente, entrega, escopo e exclusões, prazo, investimento, forma de decisão e canal para dúvidas. Peça a alguém que identifique qualquer trecho confuso.",
-        "book_prompt": "A necessidade que minha proposta atende é ____; a entrega inclui ____; não inclui ____; prazo: ____; investimento: ____; próximo passo: ____; dúvida que preciso esclarecer: ____.",
-        "lesson": "Uma proposta clara conecta a necessidade entendida à solução, ao escopo, ao valor e aos próximos passos. Valor não é apenas preço: é a utilidade percebida naquela situação, explicada sem exagero. Por exemplo, uma designer que cria cardápios para um restaurante pequeno pode apresentar o que será entregue, quantas revisões estão incluídas, prazo, investimento e como começar. Use linguagem acessível, destaque o que fica de fora e convide a pessoa a tirar dúvidas antes de decidir.",
-        "number": 4,
-        "outcome": "Montar uma proposta breve que relacione necessidade, entrega, limites, investimento e próximo passo.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "A conexão entre necessidade, entrega e limites ajuda o cliente a avaliar utilidade e decidir com clareza.",
-          "options": [
-            "Relacionar a entrega à necessidade confirmada e explicitar escopo, limites e próximo passo",
-            "Listar muitas características sem explicar para que servem",
-            "Esconder o que não está incluído para evitar dúvidas",
-            "Apresentar apenas o preço e esperar que a pessoa imagine o restante"
-          ],
-          "question": "Qual item torna uma proposta mais conectada ao valor para o cliente?"
-        },
-        "title": "Proposta que conecta valor"
-      },
-      {
-        "activity": "Peça a alguém para representar três objeções comuns ao seu projeto. Responda usando: acolhimento, pergunta de exploração, confirmação e alternativa possível. Anote o que pode ser ajustado e qual limite não deve ser ultrapassado.",
-        "book_prompt": "A objeção mais provável é ____; preciso descobrir se ela se refere a ____; minha pergunta de exploração será ____; posso ajustar ____; não posso prometer ____.",
-        "lesson": "Objeção é uma dúvida, preocupação ou limite que precisa ser compreendido; não é automaticamente uma rejeição. Explore com uma pergunta, escute e confirme o ponto antes de responder. Uma fotógrafa pode ouvir “está acima do que planejei” e perguntar qual faixa e quais partes são prioritárias, sem desvalorizar seu trabalho. Negociar com transparência significa ajustar escopo, prazo ou forma de pagamento apenas quando possível, deixando claro o que muda. Não prometa exceções que seu negócio não consegue sustentar.",
-        "number": 5,
-        "outcome": "Responder a uma objeção identificando sua causa e registrar uma alternativa negociada sem ocultar limites.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "A pergunta explora a causa da preocupação e cria espaço para ajustar o que for viável sem prometer o impossível.",
-          "options": [
-            "Entendo. O que pesa mais para você: o investimento total, o prazo ou algum item da entrega?",
-            "Posso fazer qualquer coisa pelo menor preço, sem mudar nada no escopo.",
-            "Esse é o preço e não há necessidade de explicar o que está incluído.",
-            "Se você não aceitar agora, perderá uma oportunidade garantida."
-          ],
-          "question": "Qual resposta inicia uma negociação transparente diante de uma preocupação com preço?"
-        },
-        "title": "Objeções e negociação"
-      },
-      {
-        "activity": "Use um modelo simples para um cliente real ou simulado: o que será feito, por quem, quando, por quanto, como será pago e como dúvidas serão tratadas. Após a entrega, faça um contato de acompanhamento e registre a resposta.",
-        "book_prompt": "Meu checklist de fechamento contém ____; a responsabilidade do cliente é ____; minha responsabilidade é ____; data do próximo passo: ____; pergunta de pós-venda: ____.",
-        "lesson": "Fechar é combinar uma decisão de forma explícita, não pressionar alguém. Recapitule solução, escopo, prazo, valor, responsabilidades e próximo passo; depois confirme a escolha e registre o combinado. No pós-venda, cuide da entrega e abra um canal para acompanhar a experiência. Por exemplo, uma pessoa que faz manutenção de computadores pode enviar um resumo do serviço, combinar a data de retirada e perguntar depois se o equipamento voltou a funcionar como esperado. Organização e comunicação evitam surpresas.",
-        "number": 6,
-        "outcome": "Registrar um fechamento com decisões e responsabilidades e executar pelo menos um contato de pós-venda.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "Recapitular, confirmar e registrar reduz mal-entendidos e cria uma base para acompanhar a entrega.",
-          "options": [
-            "Recapitular o combinado, confirmar a decisão e registrar próximos passos e responsabilidades",
-            "Considerar silêncio como aprovação e iniciar a entrega",
-            "Falar apenas o valor, deixando prazos para depois",
-            "Encerrar o contato assim que o pagamento for recebido"
-          ],
-          "question": "Qual ação caracteriza um fechamento cuidadoso?"
-        },
-        "title": "Fechamento e pós-venda"
-      },
-      {
-        "activity": "Escolha três clientes ou pessoas que testaram sua solução. Pergunte o que ajudou, o que faltou e qual próximo uso poderia ser útil. A partir das respostas, implemente uma melhoria pequena e escreva um convite opcional para indicação.",
-        "book_prompt": "O motivo real para alguém continuar comigo pode ser ____; feedback que preciso buscar: ____; melhoria escolhida: ____; momento adequado para pedir indicação: ____; convite opcional: ____.",
-        "lesson": "Retenção acontece quando a pessoa encontra motivos reais para continuar; indicação acontece quando ela percebe valor suficiente para recomendar. Esses motivos podem incluir entrega consistente, comunicação clara, melhoria após feedback e solução de problemas. Uma pequena gráfica pode perguntar, depois de entregar um pedido, se o material atendeu ao uso previsto e o que poderia melhorar na próxima vez. Só peça indicação quando houver sinais de satisfação e explique que a recomendação é opcional. Construa confiança com cuidado, não com pressão.",
-        "number": 7,
-        "outcome": "Definir uma ação de melhoria para aumentar a continuidade e um pedido de indicação coerente com a experiência entregue.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "Continuidade e recomendação devem nascer de valor percebido, melhoria e liberdade de escolha, não de pressão ou garantias.",
-          "options": [
-            "Entregar com consistência, aprender com feedback e pedir indicação apenas de modo opcional",
-            "Pedir que toda pessoa indique alguém antes de receber a entrega",
-            "Oferecer uma promessa de resultado garantido para gerar recomendações",
-            "Enviar mensagens repetidas até a pessoa aceitar indicar"
-          ],
-          "question": "Qual prática favorece retenção e indicação de forma ética?"
-        },
-        "title": "Retenção e indicação"
-      }
-    ],
     "objective": "Ao concluir o curso, a pessoa será capaz de organizar uma jornada comercial simples, iniciar conversas relevantes, diagnosticar necessidades, apresentar uma proposta, lidar com objeções, combinar o fechamento, cuidar do pós-venda e criar bases reais para retenção e indicação, sempre testando hipóteses com recursos acessíveis.",
     "summary": "Curso prático para transformar conversas com clientes em aprendizado, propostas claras e relações cuidadosas, apoiando quem está tirando uma ideia do papel ou estruturando um pequeno negócio no Brasil.",
-    "title": "Vendas e Relacionamento com Clientes"
+    "title": "Vendas e Relacionamento com Clientes",
+    "module_files": [
+      "cursos/curso-06/modulo-01.json",
+      "cursos/curso-06/modulo-02.json",
+      "cursos/curso-06/modulo-03.json",
+      "cursos/curso-06/modulo-04.json",
+      "cursos/curso-06/modulo-05.json",
+      "cursos/curso-06/modulo-06.json",
+      "cursos/curso-06/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-07",
@@ -917,144 +161,18 @@
       ],
       "title": "Desafio: organize e teste uma entrega"
     },
-    "modules": [
-      {
-        "activity": "Em uma folha, faça cartões para cada etapa de uma entrega e organize-os na ordem em que acontecem. Use setas e acrescente o tempo aproximado ou a espera percebida. Converse com quem participa e corrija o mapa.",
-        "book_prompt": "Meu ponto de partida — ideia: ____; público: ____; estágio: ____; fatos e evidências atuais: ____; recursos: ____; limites: ____; hipóteses: ____; ação de 7 dias: ____; sinal observável de aprendizado: ____.",
-        "lesson": "Fluxo de valor é acompanhar uma demanda desde o primeiro contato até a entrega e o pós-venda, observando esperas, retrabalho e decisões. Uma confeiteira que recebe encomendas pode mapear: mensagem do cliente, orçamento, confirmação, compra de ingredientes, produção, embalagem, entrega e retorno. O mapa não precisa ser perfeito: ele serve para tornar o trabalho visível. Hoje, escolha uma entrega real ou recente, anote cada etapa e marque onde houve espera, dúvida ou repetição. Assim, você encontra um primeiro ponto de teste.",
-        "number": 1,
-        "outcome": "Desenhar o fluxo de uma entrega real, identificando pelo menos uma espera, um retrabalho ou uma dúvida que possa ser investigada.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Seguir o trabalho de ponta a ponta mostra onde o cliente espera e onde o negócio repete esforços, sem presumir a causa.",
-          "options": [
-            "Listar apenas as tarefas mais importantes para não detalhar demais",
-            "Acompanhar a demanda desde o pedido até a entrega e registrar esperas e retrabalho",
-            "Escolher a etapa mais barata e eliminá-la imediatamente",
-            "Copiar o processo de um negócio maior sem observar a realidade local"
-          ],
-          "question": "Ao mapear o fluxo de valor de uma encomenda, qual prática ajuda mais a encontrar uma oportunidade de melhoria?"
-        },
-        "title": "Enxergue o caminho da entrega"
-      },
-      {
-        "activity": "Escolha uma tarefa repetida ao menos uma vez por semana. Observe sua execução, escreva os passos em um cartão ou folha e peça a outra pessoa para seguir a sequência, se possível. Anote qualquer dúvida encontrada.",
-        "book_prompt": "Qual rotina recorrente mais consome atenção hoje? Quais são seus passos essenciais, do início ao fim? O que pode ser retirado, combinado ou esclarecido no próximo teste?",
-        "lesson": "Processos essenciais são rotinas que se repetem e sustentam a entrega, como confirmar pedidos, repor materiais ou fechar o caixa. Desenhá-los de forma simples reduz esquecimentos sem transformar o negócio em burocracia. Uma pessoa que vende marmitas pode criar uma sequência diária: conferir pedidos, separar ingredientes, cozinhar, embalar, revisar nomes e organizar entregas. Comece por uma rotina frequente e descreva de cinco a sete passos. Teste por alguns dias, pergunte o que ficou confuso e ajuste somente o necessário.",
-        "number": 2,
-        "outcome": "Descrever uma rotina recorrente em passos ordenados e testar essa sequência em uma situação real.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Uma rotina frequente e descrita com o necessário pode ser testada rapidamente e melhorada com base em dúvidas reais.",
-          "options": [
-            "Escrever todos os detalhes possíveis antes de observar a tarefa",
-            "Começar por uma rotina frequente e registrar seus passos essenciais em ordem",
-            "Criar regras diferentes para cada pessoa, mesmo quando a tarefa é igual",
-            "Esperar a operação crescer para só então registrar qualquer rotina"
-          ],
-          "question": "Qual é uma boa primeira forma de desenhar um processo essencial para um pequeno negócio?"
-        },
-        "title": "Simplifique as rotinas"
-      },
-      {
-        "activity": "Escolha uma tarefa com erros ou diferenças frequentes. Faça uma lista de até oito itens indispensáveis, teste-a em duas execuções e marque quais itens ajudaram ou precisam de outra redação.",
-        "book_prompt": "Qual tarefa precisa de um padrão mínimo? Quais itens não podem ser esquecidos? Como você saberá se o padrão reduziu dúvidas, erros ou variação?",
-        "lesson": "Um padrão de execução é um acordo simples sobre como realizar uma tarefa, mantendo espaço para julgamento quando a situação mudar. Ele ajuda a reduzir erros e variação, não a controlar cada movimento. Em uma pequena loja on-line, o padrão de envio pode incluir conferir produto e quantidade, proteger a embalagem, inserir identificação do pedido e registrar a postagem. Escreva apenas o que é importante para a qualidade e a segurança da entrega. Depois, revise o padrão quando surgir um erro ou uma melhoria comprovada.",
-        "number": 3,
-        "outcome": "Criar um padrão curto para uma tarefa e usá-lo como lista de conferência durante uma execução.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "O padrão deve registrar o mínimo relevante, ser compreensível e melhorar quando a experiência revelar uma necessidade.",
-          "options": [
-            "Um documento longo que descreve todas as situações imagináveis",
-            "Uma lista curta do indispensável, testada e revisada com base na prática",
-            "Uma instrução fixa que nunca deve mudar, mesmo após novos problemas",
-            "Uma preferência pessoal que não precisa ser compartilhada com ninguém"
-          ],
-          "question": "O que caracteriza um bom padrão de execução para uma tarefa repetida?"
-        },
-        "title": "Registre o jeito combinado"
-      },
-      {
-        "activity": "Escolha uma relação-chave e crie uma ficha com critérios, combinado atual e data de revisão. Após a próxima compra ou parceria, registre o que ocorreu, sem transformar um episódio isolado em conclusão definitiva.",
-        "book_prompt": "Qual fornecedor ou parceiro é mais importante agora? Quais critérios você usará para avaliá-lo? Que combinado precisa ficar explícito e quando será revisado?",
-        "lesson": "Fornecedores e parceiros influenciam prazo, custo e qualidade, por isso precisam de critérios claros e acompanhamento simples. Uma artesã que compra tecidos pode comparar disponibilidade, qualidade percebida, prazo de reposição, comunicação e condições de pagamento, sem escolher apenas pelo menor preço. Registre o combinado: item, quantidade, prazo, canal de contato e o que fazer se houver atraso. Comece acompanhando uma relação importante por pedido ou período. Use fatos observados para conversar e decidir se mantém, ajusta ou busca alternativa.",
-        "number": 4,
-        "outcome": "Definir critérios de escolha e registrar um combinado operacional com um fornecedor ou parceiro relevante.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Critérios e combinados tornam a relação mais clara; o acompanhamento permite decidir com base no que foi observado.",
-          "options": [
-            "Escolher sempre o menor preço, independentemente de prazo e qualidade",
-            "Definir critérios relevantes, registrar combinados e acompanhar o que acontece",
-            "Trocar de fornecedor a cada problema, sem investigar o contexto",
-            "Manter a relação apenas por confiança, sem combinar prazos ou condições"
-          ],
-          "question": "Ao escolher um fornecedor importante, qual atitude é mais consistente com uma gestão cuidadosa?"
-        },
-        "title": "Cuide das relações-chave"
-      },
-      {
-        "activity": "Para uma oferta real, escreva três sinais de qualidade e experiência que o cliente possa reconhecer. Em uma entrega, explique-os e faça uma pergunta de retorno, como “o que ficou claro ou faltou?”. Registre a resposta.",
-        "book_prompt": "Como o cliente reconhecerá uma boa entrega? Quais três sinais são observáveis? Que pergunta curta você fará para aprender com a experiência?",
-        "lesson": "Qualidade é o conjunto de características que faz uma entrega atender ao uso e às expectativas combinadas. Experiência inclui como a pessoa é atendida, informada e apoiada, não apenas o produto final. Uma profissional que oferece manutenção de computadores pode definir como boa entrega: diagnóstico explicado, orçamento confirmado, serviço realizado, equipamento testado e orientação de uso. Escolha poucos sinais observáveis e comunique-os antes, quando possível. Após a entrega, peça um retorno específico e use-o para investigar ajustes, sem tratar toda opinião como prova isolada.",
-        "number": 5,
-        "outcome": "Definir critérios observáveis para uma boa entrega e coletar um retorno relacionado a esses critérios.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Itens conferíveis conectam a ideia de qualidade a comportamentos e resultados que podem ser observados.",
-          "options": [
-            "Prometer que o cliente ficará sempre encantado",
-            "Definir que o pedido será conferido, embalado e entregue conforme o combinado",
-            "Dizer que qualidade depende apenas do esforço de quem trabalha",
-            "Usar somente uma avaliação geral, sem perguntar sobre a entrega"
-          ],
-          "question": "Qual exemplo melhor transforma qualidade em algo observável?"
-        },
-        "title": "Defina uma boa entrega"
-      },
-      {
-        "activity": "Liste cinco atividades importantes da semana. Ao lado, escreva quem responde por cada uma, que decisão pode tomar sem consulta, qual limite deve respeitar e em que situação deve pedir ajuda.",
-        "book_prompt": "Qual resultado precisa de um responsável claro? Que decisões essa pessoa pode tomar? Quais limites, recursos e sinais indicam que deve pedir ajuda?",
-        "lesson": "Papéis esclarecem quem cuida de cada resultado; delegação acrescenta limites e autonomia para agir. Isso evita tanto tarefas sem dono quanto a necessidade de pedir autorização para tudo. Em um pequeno salão, uma pessoa pode cuidar da confirmação de horários e ter autonomia para oferecer um encaixe dentro de regras combinadas, enquanto casos fora delas sobem para a responsável. Para cada atividade importante, registre responsável, decisão que pode tomar, limite e quando pedir ajuda. Depois, observe onde ainda há dúvida e ajuste o acordo.",
-        "number": 6,
-        "outcome": "Distribuir responsabilidades e explicitar pelo menos um limite de autonomia e um momento de escalonamento.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A combinação de resultado, autonomia, limites e escalonamento orienta a ação sem abandonar o acompanhamento.",
-          "options": [
-            "Transferir a tarefa e deixar a pessoa descobrir sozinha todos os limites",
-            "Definir resultado, autonomia, limites e situações em que deve pedir ajuda",
-            "Manter todas as decisões com a pessoa fundadora para evitar qualquer erro",
-            "Dar autonomia ilimitada, mesmo para decisões com impacto desconhecido"
-          ],
-          "question": "O que torna uma delegação mais clara e segura?"
-        },
-        "title": "Combine papéis e autonomia"
-      },
-      {
-        "activity": "Faça uma tabela para a próxima semana com demandas, horas ou recursos necessários e capacidade disponível. Identifique o maior descompasso, escolha um ajuste reversível e registre o que mudou e o que aconteceu.",
-        "book_prompt": "Qual demanda está pressionando a capacidade? Quais recursos são o limite agora? Que ajuste pequeno você testará, por quanto tempo e qual sinal observará?",
-        "lesson": "Capacidade é o que o negócio consegue realizar com os recursos disponíveis em um período, como tempo, pessoas, espaço e materiais. Quando a demanda supera essa capacidade, surgem atrasos, cansaço e queda de qualidade. Uma fotógrafa autônoma pode comparar ensaios confirmados, horas disponíveis, edição e deslocamento antes de aceitar novos trabalhos. Anote a demanda prevista, os recursos críticos e um limite prudente. Se aparecer um descompasso, teste uma mudança pequena: ajustar prazo, reduzir escopo, agrupar tarefas ou buscar apoio. Revise o efeito e aprenda.",
-        "number": 7,
-        "outcome": "Comparar demanda prevista e capacidade disponível, escolhendo um ajuste pequeno e observável para testar.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A comparação explicita o descompasso e permite testar uma resposta proporcional, aprendendo antes de fazer mudanças maiores.",
-          "options": [
-            "Aceitar tudo e compensar com esforço indefinido",
-            "Comparar demanda e recursos, escolher um ajuste pequeno e observar o efeito",
-            "Recusar todos os próximos pedidos sem analisar prazos ou escopo",
-            "Aumentar tarefas simultâneas para parecer mais rápido"
-          ],
-          "question": "Diante de uma demanda maior que a capacidade disponível, qual é uma resposta inicial adequada?"
-        },
-        "title": "Equilibre capacidade e melhoria"
-      }
-    ],
     "objective": "Ajudar o aluno a visualizar o fluxo de valor, definir processos essenciais, registrar padrões simples, cuidar de fornecedores e parceiros, reconhecer qualidade, distribuir responsabilidades e equilibrar capacidade e demanda, usando pequenos testes e evidências para ajustar o projeto.",
     "summary": "Um curso prático para acompanhar o trabalho, organizar rotinas e melhorar entregas sem complicar a operação. A proposta atende quem está tirando uma ideia do papel ou estruturando um pequeno negócio, com soluções acessíveis, progressivas e testáveis no dia a dia.",
-    "title": "Operação Enxuta e Gestão do Trabalho"
+    "title": "Operação Enxuta e Gestão do Trabalho",
+    "module_files": [
+      "cursos/curso-07/modulo-01.json",
+      "cursos/curso-07/modulo-02.json",
+      "cursos/curso-07/modulo-03.json",
+      "cursos/curso-07/modulo-04.json",
+      "cursos/curso-07/modulo-05.json",
+      "cursos/curso-07/modulo-06.json",
+      "cursos/curso-07/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-08",
@@ -1068,144 +186,18 @@
       ],
       "title": "Desafio financeiro do seu projeto"
     },
-    "modules": [
-      {
-        "activity": "Em uma planilha ou caderno, registre pelo menos dez gastos do projeto ou de uma operação semelhante, com valor estimado, finalidade, classificação e comportamento. Marque quais valores ainda são hipóteses e como você poderia verificá-los.",
-        "book_prompt": "Meu ponto de partida — Ideia: ____; Público: ____; Estágio: ____; Fatos e evidências atuais: ____; Recursos disponíveis: ____; Limites: ____; Hipóteses: ____; Ação de 7 dias: ____; Sinal observável de aprendizado: ____; Quais gastos iniciais você já identifica e como os classifica? ____",
-        "lesson": "Gasto é o uso de dinheiro ou recurso; custo se relaciona diretamente ao que é vendido, enquanto despesa apoia a operação, como divulgação ou internet. Uma confeiteira que vende bolos pode considerar farinha e recheio como custos por unidade e a mensalidade de um aplicativo como despesa. A classificação pode mudar conforme o negócio. Na prática, liste seus gastos recentes, indique a que atividade cada um serve e marque se varia com as vendas ou permanece parecido mesmo quando elas mudam.",
-        "number": 1,
-        "outcome": "Classificar gastos do próprio projeto como custos ou despesas e indicar, com justificativa simples, se tendem a variar ou permanecer estáveis.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A internet apoia a operação e não é consumida diretamente em cada marmita; por isso, tende a ser uma despesa.",
-          "options": [
-            "Custo diretamente proporcional a cada marmita",
-            "Despesa de apoio à operação",
-            "Receita antecipada de vendas",
-            "Lucro reservado para investimento"
-          ],
-          "question": "Uma pessoa vende marmitas e paga uma taxa mensal de internet usada para receber pedidos. Como esse gasto tende a ser classificado?"
-        },
-        "title": "Custos e despesas: entender os gastos"
-      },
-      {
-        "activity": "Escolha um produto ou serviço. Calcule um preço mínimo que cubra os gastos conhecidos, pesquise três alternativas comparáveis e escreva duas razões pelas quais seu público poderia escolher sua oferta. Defina uma conversa ou teste de venda para validar a hipótese.",
-        "book_prompt": "Qual oferta você está precificando? Quais custos entram no cálculo? Qual faixa de preço você considera inicialmente, por quê e como pretende testá-la? ____",
-        "lesson": "Formar preço é combinar o custo para entregar, o valor percebido, as referências do mercado e os limites do negócio. Uma pessoa que faz camisetas sob encomenda pode somar tecido, impressão, embalagem e tempo de trabalho, observar preços de alternativas comparáveis e testar se o valor cabe ao público. O preço observado em concorrentes não prova que seja adequado ao seu caso. Na prática, monte uma primeira faixa de preço, registre as premissas e converse com potenciais clientes sobre interesse e condições de compra.",
-        "number": 2,
-        "outcome": "Construir uma faixa inicial de preço para uma oferta, explicitando custos considerados, referência de mercado, valor percebido e hipótese a validar.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um preço inicial mais responsável combina custos, valor, mercado e limites, deixando as premissas abertas à validação.",
-          "options": [
-            "Copiar automaticamente o menor preço encontrado",
-            "Considerar custos, valor para o cliente, alternativas do mercado e limites do negócio",
-            "Escolher o maior preço possível sem conversar com clientes",
-            "Definir o preço apenas pelo tempo gasto, ignorando outros gastos"
-          ],
-          "question": "Qual prática é mais adequada para iniciar a formação de preço de um serviço de manutenção de computadores?"
-        },
-        "title": "Formação de preço: cobrar com critério"
-      },
-      {
-        "activity": "Para uma oferta, anote preço, custos variáveis por unidade e despesas fixas do período. Subtraia os custos variáveis do preço e divida as despesas fixas pela contribuição estimada. Se os dados forem incertos, registre uma faixa e as perguntas para verificá-los.",
-        "book_prompt": "Qual é o preço estimado, o custo variável por unidade, a contribuição aproximada e o volume necessário para cobrir suas despesas fixas? Quais dados precisam de validação? ____",
-        "lesson": "A margem de contribuição é o que sobra de cada venda depois dos custos variáveis para ajudar a pagar despesas fixas e, depois, gerar resultado. O ponto de equilíbrio é o volume em que essa contribuição cobre as despesas fixas, sem sobra nem falta. Uma artesã que vende cadernos pode observar quanto cada unidade contribui e quantas precisa vender para cobrir aluguel e ferramentas. Na prática, estime a contribuição por unidade, liste as despesas fixas e faça uma conta simples, deixando claro o que ainda é hipótese.",
-        "number": 3,
-        "outcome": "Calcular uma estimativa de margem de contribuição unitária e relacioná-la ao volume necessário para cobrir despesas fixas.",
-        "quiz": {
-          "answer_index": 0,
-          "explanation": "A margem de contribuição unitária é preço menos custo variável: R$ 50 − R$ 30 = R$ 20.",
-          "options": [
-            "R$ 20",
-            "R$ 30",
-            "R$ 50",
-            "R$ 80"
-          ],
-          "question": "Se uma unidade é vendida por R$ 50 e tem R$ 30 de custos variáveis, qual é sua margem de contribuição unitária antes das despesas fixas?"
-        },
-        "title": "Margem e ponto de equilíbrio"
-      },
-      {
-        "activity": "Crie uma tabela para as próximas quatro semanas com saldo inicial, entradas e saídas por data. Inclua pelo menos uma venda a prazo ou pagamento parcelado, se fizer sentido para o projeto, e destaque semanas de maior aperto.",
-        "book_prompt": "Em quais datas você espera entradas e saídas nos próximos 30 dias? Qual saldo mínimo deseja preservar e que ação tomará se uma entrada atrasar? ____",
-        "lesson": "Fluxo de caixa registra quando o dinheiro entra e quando sai, não apenas quando uma venda ou compra é combinada. Uma fotógrafa pode fechar um evento em abril, receber parte antes e o restante depois, enquanto paga transporte e edição em datas diferentes. O saldo depende dessas datas. Na prática, faça uma projeção semanal ou mensal com saldo inicial, entradas previstas, saídas previstas e saldo final. Separe o que já aconteceu do que é previsão e atualize o registro quando houver confirmação.",
-        "number": 4,
-        "outcome": "Montar e atualizar um fluxo de caixa simples, distinguindo saldo, entradas, saídas e datas reais ou previstas.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "O fluxo de caixa acompanha movimentos financeiros por data; o recebimento parcelado entra conforme cada parcela for recebida.",
-          "options": [
-            "Porque o preço da venda muda a cada parcela",
-            "Porque o caixa acompanha o momento em que o dinheiro efetivamente entra",
-            "Porque parcelas nunca são consideradas receita",
-            "Porque despesas fixas deixam de existir quando há parcelamento"
-          ],
-          "question": "Por que uma venda parcelada deve aparecer em datas diferentes no fluxo de caixa?"
-        },
-        "title": "Fluxo de caixa: acompanhar o tempo"
-      },
-      {
-        "activity": "Desenhe o ciclo de uma venda: quando compra ou produz, quando vende, quando recebe e quando paga cada compromisso. Identifique o maior intervalo e liste duas formas realistas de reduzi-lo ou atravessá-lo, avaliando custos e riscos.",
-        "book_prompt": "Qual intervalo entre pagar e receber pode pressionar seu projeto? De quanto recurso você estima precisar nesse período e quais alternativas pretende avaliar? ____",
-        "lesson": "Capital de giro é o recurso necessário para manter a operação enquanto o negócio paga seus compromissos e espera receber vendas. Uma pequena loja de produtos naturais pode comprar estoque hoje, vender ao longo do mês e receber parte no cartão depois; nesse intervalo, precisa de dinheiro para funcionar. Na prática, observe o intervalo entre pagar fornecedores e receber clientes, estime gastos essenciais de um ciclo e planeje uma reserva ou alternativa segura. Não trate crédito disponível como dinheiro garantido ou gratuito.",
-        "number": 5,
-        "outcome": "Estimar a necessidade de recursos entre pagamentos e recebimentos e propor uma ação de proteção para o ciclo operacional.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Quando pagamentos acontecem antes dos recebimentos e o estoque fica parado, o negócio precisa sustentar mais tempo de operação.",
-          "options": [
-            "Receber dos clientes antes de pagar fornecedores, sem outros compromissos",
-            "Pagar fornecedores antes de receber vendas e manter estoque por mais tempo",
-            "Reduzir o prazo entre venda e recebimento",
-            "Registrar entradas e saídas na mesma data apenas para simplificar"
-          ],
-          "question": "Qual situação pode aumentar a necessidade de capital de giro?"
-        },
-        "title": "Capital de giro: sustentar a operação"
-      },
-      {
-        "activity": "Faça uma tabela com três cenários para o próximo período. Varie volume de vendas, preço ou gasto principal, mantendo o restante explícito. Calcule o saldo estimado e escreva o que faria em cada cenário.",
-        "book_prompt": "Quais são suas premissas no cenário-base, no cauteloso e no favorável? Que sinal acompanhará e qual decisão cada cenário acionará? ____",
-        "lesson": "Orçamento é uma previsão organizada de entradas e saídas para um período. Cenários ajudam a comparar hipóteses, como vendas abaixo, próximas ou acima do esperado, sem confundir previsão com certeza. Uma profissional que oferece aulas de reforço pode testar diferentes números de alunos, horários e custos de divulgação. Na prática, monte um cenário-base e pelo menos dois alternativos, alterando poucas premissas por vez. Para cada cenário, escreva um gatilho de acompanhamento e uma decisão possível, como reduzir uma compra ou testar outro canal.",
-        "number": 6,
-        "outcome": "Construir cenários comparáveis, identificar premissas críticas e relacionar cada hipótese a um sinal e a uma decisão.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "O cenário cauteloso não garante um resultado; ele ajuda a explorar impactos e preparar respostas para uma hipótese menos favorável.",
-          "options": [
-            "Garantir que o resultado acontecerá exatamente como previsto",
-            "Explorar como uma hipótese menos favorável afetaria caixa e decisões",
-            "Substituir registros reais depois que o negócio começar",
-            "Escolher automaticamente o maior gasto possível"
-          ],
-          "question": "Qual é uma boa finalidade de criar um cenário cauteloso no orçamento?"
-        },
-        "title": "Orçamento e cenários: decidir antes"
-      },
-      {
-        "activity": "Crie um painel em papel ou planilha com até cinco indicadores. Para cada um, escreva fórmula ou definição, fonte, responsável, frequência e ação associada quando sair da faixa esperada.",
-        "book_prompt": "Quais até cinco indicadores você acompanhará, com que frequência, de onde virão os dados e que decisão cada um pode apoiar? ____",
-        "lesson": "Um painel financeiro reúne poucos indicadores úteis para acompanhar e decidir, em vez de acumular números sem ação. Um pequeno negócio de alimentação pode acompanhar vendas recebidas, margem estimada, saldo de caixa, contas a pagar e pedidos em aberto. Cada indicador precisa de definição, fonte, frequência e limite de atenção. Na prática, escolha até cinco indicadores, registre-os em uma página e combine uma rotina semanal curta. Se um número mudar, pergunte qual decisão ele orienta e qual informação ainda falta antes de agir.",
-        "number": 7,
-        "outcome": "Selecionar indicadores financeiros relevantes, definir sua periodicidade e usar um limite ou pergunta de decisão para cada um.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um painel útil é seletivo, tem definição e rotina de atualização e conecta mudanças a decisões possíveis.",
-          "options": [
-            "Todos os números disponíveis, sem periodicidade nem responsável",
-            "Poucos indicadores definidos, atualizados em rotina e ligados a ações possíveis",
-            "Apenas curtidas nas redes sociais, sem relação com recursos",
-            "Um único número escolhido porque parece alto"
-          ],
-          "question": "Qual conjunto representa melhor um painel financeiro orientado à decisão?"
-        },
-        "title": "Painel financeiro para decisão"
-      }
-    ],
     "objective": "Ajudar a criar, estruturar e validar projetos com soluções financeiras práticas, acessíveis e progressivas, usando registros e hipóteses verificáveis para tomar decisões mais conscientes sobre preço, operação, recursos e próximos passos.",
     "summary": "Curso prático e progressivo para quem está tirando uma ideia do papel ou estruturando um pequeno negócio. Ao longo de sete módulos, a pessoa aprende a organizar gastos, formar preços, entender margem e equilíbrio, acompanhar o caixa, planejar capital de giro, testar cenários e criar uma rotina simples de decisão financeira.",
-    "title": "Finanças para Empreendedores"
+    "title": "Finanças para Empreendedores",
+    "module_files": [
+      "cursos/curso-08/modulo-01.json",
+      "cursos/curso-08/modulo-02.json",
+      "cursos/curso-08/modulo-03.json",
+      "cursos/curso-08/modulo-04.json",
+      "cursos/curso-08/modulo-05.json",
+      "cursos/curso-08/modulo-06.json",
+      "cursos/curso-08/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-09",
@@ -1219,144 +211,18 @@
       ],
       "title": "Dossiê de prontidão responsável"
     },
-    "modules": [
-      {
-        "activity": "Faça uma tabela simples com as colunas: pergunta, por que importa, fonte oficial ou profissional a consultar, resposta encontrada, data e próximo passo. Preencha três linhas usando seu projeto.",
-        "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
-        "lesson": "Formalização é escolher, com informação suficiente, como o negócio será reconhecido e operado. A resposta depende da atividade, do local, da fase do projeto e de outras características; não há um caminho universal. Por exemplo, uma pessoa que vende bolos sob encomenda pode comparar perguntas sobre endereço, atividade permitida, emissão de documentos e exigências locais antes de decidir. Na prática, registre o que já sabe, liste dúvidas e consulte portais oficiais, atendimento público e profissionais habilitados, guardando links e datas das respostas.",
-        "number": 1,
-        "outcome": "Elaborar um mapa inicial com pelo menos cinco perguntas de formalização, fonte oficial ou apoio a consultar, data da consulta e hipótese ainda não confirmada.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "As regras variam; perguntas registradas e fontes atualizadas ajudam a investigar sem transformar hipótese em certeza.",
-          "options": [
-            "Escolher automaticamente a mesma categoria usada por outro negócio parecido.",
-            "Listar perguntas sobre atividade e local, consultar fontes oficiais e registrar o que ainda não foi confirmado.",
-            "Adiar qualquer pesquisa até o negócio ter vendas constantes.",
-            "Seguir uma recomendação antiga sem verificar sua data ou aplicabilidade."
-          ],
-          "question": "Ao iniciar a investigação sobre formalização, qual é a atitude mais adequada?"
-        },
-        "title": "Mapeie seu caminho de formalização"
-      },
-      {
-        "activity": "Desenhe uma checklist com oito itens possíveis para seu projeto. Marque cada um como “confirmar”, “em andamento” ou “não aplicável por enquanto”, indicando a fonte que validará a marcação.",
-        "book_prompt": "Checklist do meu contexto: atividade e local; item a verificar; órgão ou fonte; documento ou condição; prazo; custo informado; status; próxima ação.",
-        "lesson": "Obrigações e licenças formam uma lista dependente da atividade, do endereço, da estrutura e do momento. Uma cozinha que prepara refeições para entrega pode ter perguntas diferentes de uma pessoa que presta design remotamente. Em vez de presumir exigências, separe itens a verificar: cadastro, uso do local, segurança, saúde, meio ambiente, publicidade e registros operacionais, quando pertinentes. Para cada item, anote órgão responsável, condição, prazo, custo informado, evidência necessária e status. Confirme tudo em fontes oficiais ou com profissional habilitado.",
-        "number": 2,
-        "outcome": "Construir uma checklist priorizada, distinguindo itens confirmados, pendentes e não aplicáveis com justificativa provisória.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Esses campos permitem verificar contexto, atualidade e próximos passos, sem tratar uma lista como universal.",
-          "options": [
-            "Somente o nome da licença, sem indicar quem confirma a exigência.",
-            "Apenas uma estimativa de custo baseada em outro município.",
-            "Item, órgão ou fonte, condição aplicável, status, data da verificação e próxima ação.",
-            "Uma lista fixa que será usada igualmente por toda atividade e cidade."
-          ],
-          "question": "Qual registro torna uma checklist de licenças mais confiável?"
-        },
-        "title": "Monte sua lista de obrigações e licenças"
-      },
-      {
-        "activity": "Pegue um acordo real ou fictício de seu projeto, sem dados sensíveis. Sublinhe escopo, responsabilidades, prazos, pagamento, alterações e encerramento; transforme cada lacuna em uma pergunta.",
-        "book_prompt": "Antes de combinar: o que será entregue; por quem; até quando; como será aprovado; o que muda preço ou prazo; como registrar alterações; qual ponto exige revisão especializada.",
-        "lesson": "Um contrato básico ajuda a tornar combinados verificáveis: escopo, responsabilidades, prazos, entregas, valores, mudanças, encerramento e forma de registrar dúvidas. Uma fotógrafa que combina imagens para o catálogo de uma loja pode precisar esclarecer quantidade, formato, datas, revisões, pagamento e autorização de uso. Antes de assinar, compare o texto com o que foi conversado, destaque termos desconhecidos e registre pontos a revisar. Este exercício não substitui análise jurídica; em situações relevantes, consulte profissional habilitado e não presuma que um modelo serve para todo caso.",
-        "number": 3,
-        "outcome": "Identificar no mínimo seis elementos de um contrato e produzir uma lista de pontos a confirmar antes de aceitar o documento.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A revisão deve comparar o texto com o acordo concreto e esclarecer responsabilidades e condições; dúvidas relevantes podem exigir apoio especializado.",
-          "options": [
-            "Se o texto é longo o bastante para parecer completo.",
-            "Se escopo, responsabilidades, prazos, entregas e mudanças correspondem ao combinado.",
-            "Se outra empresa assinou um documento parecido.",
-            "Se todos os termos difíceis podem ser ignorados antes do pagamento."
-          ],
-          "question": "Ao revisar um contrato de prestação de serviço, o que deve ser verificado primeiro?"
-        },
-        "title": "Leia contratos com atenção"
-      },
-      {
-        "activity": "Liste três tipos de dados e três ativos criativos do projeto. Para cada um, anote finalidade, quem precisa acessar, onde ficará, qual autorização ou regra precisa ser confirmada e uma proteção simples.",
-        "book_prompt": "Mapa de cuidado: dado ou ativo; origem; finalidade; quem acessa; onde é guardado; prazo ou permissão a confirmar; risco percebido; proteção adotada.",
-        "lesson": "Dados são informações sobre pessoas ou operações; propriedade intelectual envolve criações, marcas, textos, imagens, códigos e outros ativos, conforme o caso. Uma pequena loja virtual que coleta nome, endereço e preferências precisa saber por que coleta, quem acessa, por quanto tempo guarda e como corrige ou elimina informações quando aplicável. Também deve registrar a origem e as permissões de imagens e fontes. Na prática, reduza a coleta ao necessário, proteja acessos, organize autorizações e confirme responsabilidades em fontes oficiais ou com especialistas.",
-        "number": 4,
-        "outcome": "Criar um inventário inicial de dados e ativos, com finalidade, acesso, retenção ou permissão a confirmar e medida de proteção.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Finalidade, minimização, acesso controlado e permissões verificadas reduzem riscos, sem presumir que todo uso seja permitido.",
-          "options": [
-            "Coletar o máximo possível para usar em qualquer campanha futura.",
-            "Copiar imagens encontradas na internet porque estão visíveis.",
-            "Definir finalidade, limitar acesso, registrar permissões e revisar retenção e origem.",
-            "Compartilhar senhas com toda a equipe para facilitar o trabalho."
-          ],
-          "question": "Qual prática demonstra cuidado responsável com dados e criações?"
-        },
-        "title": "Proteja dados e criações"
-      },
-      {
-        "activity": "Escolha uma operação recorrente. Crie uma planilha ou formulário com solicitação, responsável, aprovação, data, valor ou condição, evidência e conclusão; teste o fluxo em um caso simulado.",
-        "book_prompt": "Meu controle mínimo: operação; quem solicita; quem autoriza; registro obrigatório; evidência guardada; frequência de conferência; exceção que precisa de revisão.",
-        "lesson": "Controles são rotinas que tornam decisões e movimentações rastreáveis. Um pequeno ateliê que recebe encomendas pode manter registro de pedido, aprovação do cliente, pagamento, entrega, devolução e acesso aos arquivos. Isso não exige sistema caro: uma planilha protegida, pastas nomeadas e uma rotina semanal podem ser um começo. Defina quem pode autorizar compras, descontos, pagamentos e alterações; registre a data e a evidência. Ajuste o controle ao tamanho e ao risco do negócio, confirmando obrigações específicas com fontes oficiais ou profissionais.",
-        "number": 5,
-        "outcome": "Implementar um fluxo simples de registro e autorização para uma operação do projeto, com responsáveis e evidências identificáveis.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Um registro claro e uma autorização definida aumentam rastreabilidade com baixo custo, sem exigir uma ferramenta específica.",
-          "options": [
-            "Deixar qualquer pessoa aprovar pagamentos, sem registro, para ganhar velocidade.",
-            "Registrar pedido, responsável, autorização, data e evidência em uma ferramenta acessível.",
-            "Guardar somente mensagens soltas, sem critério de organização.",
-            "Comprar um sistema complexo antes de entender o fluxo de trabalho."
-          ],
-          "question": "Qual é um controle proporcional para uma pequena operação?"
-        },
-        "title": "Crie controles simples"
-      },
-      {
-        "activity": "Faça uma matriz de baixo custo com quatro linhas: evento, impacto, sinal de alerta, prevenção, resposta nas primeiras 24 horas, responsável e contato de apoio.",
-        "book_prompt": "Meu mapa de riscos: evento possível; impacto; sinal de alerta; prevenção; resposta imediata; responsável; apoio necessário; data de revisão.",
-        "lesson": "Risco é uma possibilidade que pode afetar objetivos; contingência é uma resposta preparada para um evento. Uma pessoa que vende produtos artesanais pode enfrentar atraso de fornecedor, falha de pagamento ou perda de arquivo. Em vez de tentar prever tudo, liste eventos plausíveis, impacto, sinais de alerta, prevenção, resposta e responsável. Use linguagem de possibilidade, não de certeza, e revise o mapa quando a operação mudar. Para perdas relevantes, segurança ou obrigações específicas, procure orientação adequada e mantenha contatos e documentos acessíveis.",
-        "number": 6,
-        "outcome": "Produzir um mapa com pelo menos quatro riscos plausíveis, sinais, prevenção, resposta, responsável e momento de revisão.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "O plano conecta possibilidade a sinais e ações concretas, permitindo revisar responsabilidades e respostas sem afirmar que o evento ocorrerá.",
-          "options": [
-            "Uma lista de medos sem responsáveis ou ações.",
-            "Uma promessa de que nenhum problema acontecerá.",
-            "Evento plausível, impacto, sinal, prevenção, resposta e responsável definidos.",
-            "Somente um seguro, sem considerar comunicação ou continuidade."
-          ],
-          "question": "Qual conjunto descreve melhor um plano de contingência útil?"
-        },
-        "title": "Antecipe riscos e respostas"
-      },
-      {
-        "activity": "Monte uma página de briefing: contexto, objetivo, fatos confirmados, hipóteses, documentos, cinco perguntas, urgência, orçamento possível e decisão que dependerá da consulta.",
-        "book_prompt": "Minha consulta produtiva: limite que reconheci; especialista ou órgão a procurar; contexto; fatos; hipóteses; documentos; perguntas prioritárias; orientação recebida; próximo passo e data.",
-        "lesson": "Buscar apoio especializado é reconhecer quando uma dúvida ultrapassa sua segurança, envolve impacto relevante ou exige interpretação técnica. Uma artesã que pretende vender para empresas pode reunir atividade, local, contrato proposto, prazos, valores, dúvidas e documentos antes de conversar com profissional habilitado. Uma consulta produtiva não pede certeza genérica: apresenta fatos, separa fatos de hipóteses e pergunta por opções, riscos, custos, próximos passos e fontes. Compare credenciais, escopo e orçamento conforme sua realidade, sem substituir orientação por conteúdo informal.",
-        "number": 7,
-        "outcome": "Preparar um briefing de consulta com contexto, documentos, perguntas prioritárias, decisões pendentes e critério para registrar a orientação recebida.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Contexto organizado e perguntas específicas ajudam o profissional a avaliar o caso e deixam claros limites e próximos passos.",
-          "options": [
-            "Levar apenas a pergunta “o que devo fazer?” sem contexto.",
-            "Apresentar fatos, hipóteses separadas, documentos, perguntas prioritárias e decisão pendente.",
-            "Escolher a resposta mais barata encontrada em uma postagem antiga.",
-            "Pedir garantia de resultado antes de explicar a situação."
-          ],
-          "question": "O que mais ajuda a tornar uma consulta especializada produtiva?"
-        },
-        "title": "Prepare uma consulta especializada"
-      }
-    ],
     "objective": "Ajudar o aluno a mapear caminhos de formalização, obrigações, contratos, cuidados com dados e propriedade intelectual, controles, riscos e apoio especializado, produzindo materiais simples para validar e estruturar seu projeto sem substituir orientação jurídica, tributária ou contábil de profissionais habilitados e fontes oficiais.",
     "summary": "Um curso prático e progressivo para quem está tirando uma ideia do papel ou estruturando um pequeno negócio. Você aprenderá a organizar perguntas, listas de verificação, registros e decisões responsáveis, reconhecendo que regras e necessidades variam conforme atividade, município, estado e momento.",
-    "title": "Formalização, Riscos e Governança"
+    "title": "Formalização, Riscos e Governança",
+    "module_files": [
+      "cursos/curso-09/modulo-01.json",
+      "cursos/curso-09/modulo-02.json",
+      "cursos/curso-09/modulo-03.json",
+      "cursos/curso-09/modulo-04.json",
+      "cursos/curso-09/modulo-05.json",
+      "cursos/curso-09/modulo-06.json",
+      "cursos/curso-09/modulo-07.json"
+    ]
   },
   {
     "course_id": "curso-10",
@@ -1370,143 +236,17 @@
       ],
       "title": "Desafio aplicado: crescimento responsável do seu projeto"
     },
-    "modules": [
-      {
-        "activity": "Converse com três pessoas do público, registre respostas sem tentar convencer e escolha um teste de baixo custo para sete dias.",
-        "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
-        "lesson": "Crescer começa por entender demanda, capacidade e limites, não por comprar ferramentas. Hipótese é uma ideia ainda não verificada; evidência é um sinal observado, como pedidos ou conversas registradas. Exemplo: uma confeiteira percebe interesse em bolos para pequenas celebrações, mas nota que sua cozinha já está no limite. Na prática, separe fatos de suposições, escolha uma ação pequena e observe um sinal de aprendizado antes de ampliar a oferta.",
-        "number": 1,
-        "outcome": "Distinguir fatos, evidências, hipóteses, recursos e limites e definir uma ação de sete dias com sinal observável.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Crescimento responsável combina evidências, capacidade real e teste pequeno.",
-          "options": [
-            "Comprar ferramentas antes de confirmar demanda.",
-            "Separar fatos de hipóteses, testar uma ação pequena e observar um sinal definido.",
-            "Aceitar todos os pedidos mesmo sem capacidade.",
-            "Imitar outra empresa que cresceu."
-          ],
-          "question": "Qual atitude demonstra melhor prontidão responsável para crescer?"
-        },
-        "title": "Prontidão para crescer"
-      },
-      {
-        "activity": "Escolha uma tarefa repetitiva, compare duas soluções acessíveis e registre vantagens, limites e tempo de aprendizado.",
-        "book_prompt": "Qual tarefa quero melhorar? Que solução simples posso testar? Quanto custa em dinheiro e tempo? Quem usará? Como exporto dados? Que evidência indicará ajuda?",
-        "lesson": "Uma ferramenta deve reduzir esforço ou melhorar uma decisão, não criar uma coleção difícil de manter. Considere tarefa, frequência, volume, custo, acesso e possibilidade de exportar dados. Exemplo: quem faz marmitas pode começar com formulário e planilha para pedidos, em vez de contratar sistema completo. Na prática, descreva o problema, teste uma opção por alguns dias e compare tempo economizado, erros e facilidade antes de adotar algo permanentemente.",
-        "number": 2,
-        "outcome": "Selecionar ferramenta justificando tarefa, proporcionalidade, custo, facilidade e possibilidade de revisão.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "A ferramenta deve atender necessidade real sem aumentar desnecessariamente custo ou complexidade.",
-          "options": [
-            "Ter o maior número de funções.",
-            "Ser a mais comentada nas redes.",
-            "Resolver uma tarefa concreta de modo proporcional ao negócio.",
-            "Exigir mudança completa imediata."
-          ],
-          "question": "Qual é o melhor primeiro critério para escolher uma ferramenta?"
-        },
-        "title": "Ferramentas digitais proporcionais"
-      },
-      {
-        "activity": "Use IA para um rascunho de baixo risco, remova dados sensíveis, compare a resposta com suas informações e marque correções.",
-        "book_prompt": "Em qual tarefa a IA será apoio? Que dados retiro? O que verifico? Quem revisa? Que limite impede uso automático?",
-        "lesson": "A inteligência artificial pode organizar ideias, criar rascunhos ou comparar alternativas, mas não substitui julgamento e revisão. Supervisão é conferir o resultado; privacidade é não inserir dados pessoais ou confidenciais sem necessidade; verificação é checar fatos, cálculos e tom. Exemplo: uma loja de costura pode pedir descrições de serviços, revisar medidas e preços e adaptar a linguagem. Na prática, use dados fictícios ou mínimos, peça tarefa delimitada e mantenha a decisão final com você.",
-        "number": 3,
-        "outcome": "Usar IA em tarefa delimitada, com dados minimizados, revisão humana e verificação antes do uso.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Essa prática reduz exposição de dados e mantém responsabilidade humana.",
-          "options": [
-            "Enviar dados completos e publicar sem leitura.",
-            "Usar dados mínimos ou fictícios, delimitar a tarefa e conferir o resultado.",
-            "Aceitar a resposta porque parece bem escrita.",
-            "Deixar a IA decidir preços sozinha."
-          ],
-          "question": "Qual prática combina supervisão, privacidade e verificação?"
-        },
-        "title": "IA como apoio prático"
-      },
-      {
-        "activity": "Desenhe entrada, passos, revisão e saída de uma tarefa. Teste poucos casos e escreva instruções para interromper e executar manualmente.",
-        "book_prompt": "Qual tarefa é estável? O que automatizo? Onde reviso? Que exceções existem? Como retorno ao manual?",
-        "lesson": "Automatizar é deixar uma ferramenta executar uma sequência com pouca intervenção. Funciona melhor quando a tarefa é estável, repetitiva e fácil de conferir. Exemplo: um ateliê pode enviar confirmação automática de pedido por formulário, mantendo aprovação manual de prazo e preço. Na prática, desenhe o fluxo, defina o que ocorre quando falta informação, teste poucos casos e registre como voltar ao processo manual. A revisão protege contra erros e a reversibilidade evita dependência de uma automação inadequada.",
-        "number": 4,
-        "outcome": "Mapear tarefa estável e propor automação com revisão, tratamento de exceções e retorno manual.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "A primeira automação deve ser previsível, revisável e reversível.",
-          "options": [
-            "Decisão nova a cada atendimento.",
-            "Tarefa repetitiva, estável, de baixo risco e conferível.",
-            "Atividade sem instruções ou responsável.",
-            "Processo impossível de interromper."
-          ],
-          "question": "Qual tarefa é melhor candidata à primeira automação?"
-        },
-        "title": "Automação simples"
-      },
-      {
-        "activity": "Faça roteiro de uma página para atividade recorrente, teste com alguém e revise os pontos de dúvida.",
-        "book_prompt": "O que precisa ser repetido? Quais etapas? Como reconheço qualidade? Quem faz cada parte? Que exceções registro?",
-        "lesson": "Replicar não é apenas fazer mais: é tornar o jeito de fazer compreensível para outra pessoa ou para o futuro. Documentação útil registra sequência, critérios de qualidade, materiais, responsáveis e exceções. Exemplo: uma cozinheira que vende geleias pode criar ficha de ingredientes, etapas e padrão de embalagem, sem presumir que todo lote será idêntico. Na prática, documente enquanto executa, peça a alguém para seguir o roteiro e atualize o que causar dúvida ou diferença.",
-        "number": 5,
-        "outcome": "Criar e testar procedimento com etapas, critérios de qualidade, responsabilidades e exceções.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "Replicação depende de um modo de fazer compreensível, executável e revisável.",
-          "options": [
-            "Lista de metas de vendas.",
-            "Texto longo sem responsável ou qualidade.",
-            "Etapas claras, padrão de qualidade, responsáveis e exceções.",
-            "Instruções somente na memória da fundadora."
-          ],
-          "question": "O que torna documentação útil para replicar uma operação?"
-        },
-        "title": "Replicação da operação"
-      },
-      {
-        "activity": "Crie matriz para uma parceria possível: benefício, recurso, dependência, risco, combinado e condição para continuar; proponha piloto.",
-        "book_prompt": "Que problema a expansão resolve? Que dependência cria? O que cada parte entrega? Quais riscos, combinados e sinais de revisão existem?",
-        "lesson": "Uma parceria pode ampliar alcance, capacidade ou aprendizado, mas também cria dependências e riscos. Antes de avançar, esclareça o problema resolvido, o que cada parte oferece, como decisões serão tomadas e o que acontece se alguém sair. Exemplo: uma artesã pode avaliar uma loja local para expor produtos, verificando espaço, reposição, pagamentos e cuidado com peças. Na prática, comece com piloto limitado, registre combinados e observe custos, qualidade, autonomia e conflitos antes de expandir.",
-        "number": 6,
-        "outcome": "Avaliar parceria por benefícios, dependências, custos, riscos, combinados e critérios de revisão.",
-        "quiz": {
-          "answer_index": 1,
-          "explanation": "Piloto, combinados e revisão permitem aprender antes de ampliar compromissos.",
-          "options": [
-            "Assumir compromisso indefinido.",
-            "Fazer piloto limitado, registrar combinados e definir sinais de revisão.",
-            "Expandir para vários parceiros antes de testar.",
-            "Ignorar dependências por causa da visibilidade."
-          ],
-          "question": "Qual é forma prudente de começar uma parceria?"
-        },
-        "title": "Parcerias e expansão"
-      },
-      {
-        "activity": "Divida 90 dias em três ciclos de 30. Para cada ciclo, escolha experimento, recursos, sinal e data de revisão; retire o que exceder sua capacidade.",
-        "book_prompt": "Qual prioridade? Que experimento testa qual hipótese? Que recursos e limites existem? Quem age? Que sinais indicam continuar, ajustar ou pausar? Quando reviso?",
-        "lesson": "Um plano de 90 dias transforma intenção em experimentos priorizados, sem fingir que o futuro é certo. Escolha ações ligadas a uma hipótese, estime recursos e defina sinais para continuar, ajustar ou pausar. Exemplo: uma professora de reforço pode testar oficina para pequeno grupo e registrar inscrições, presença, dúvidas e esforço de preparação. Na prática, organize o plano por semanas, inclua responsáveis e limites, reserve revisões e trate resultados como aprendizado, não como promessa.",
-        "number": 7,
-        "outcome": "Montar plano de 90 dias com prioridades, experimentos, recursos, responsáveis, sinais e revisões.",
-        "quiz": {
-          "answer_index": 2,
-          "explanation": "O plano orienta ação e aprendizado com limites e revisão baseada em sinais.",
-          "options": [
-            "Muitas ações sem responsáveis.",
-            "Promessa de resultado garantido.",
-            "Prioridades, experimentos, recursos, sinais e revisões.",
-            "Compra antecipada de todas as ferramentas."
-          ],
-          "question": "O que não pode faltar em um plano de crescimento de 90 dias?"
-        },
-        "title": "Plano de crescimento de 90 dias"
-      }
-    ],
     "objective": "Ajudar a criar, estruturar e validar projetos com soluções práticas e progressivas, escolhendo ferramentas proporcionais, testando hipóteses, documentando processos e planejando o crescimento sem ignorar limites, privacidade, qualidade e riscos.",
     "summary": "Curso prático para transformar uma ideia em um pequeno negócio mais organizado, usando tecnologia e inteligência artificial com crescimento gradual, acessível e responsável.",
-    "title": "Tecnologia, IA e Crescimento Sustentável"
+    "title": "Tecnologia, IA e Crescimento Sustentável",
+    "module_files": [
+      "cursos/curso-10/modulo-01.json",
+      "cursos/curso-10/modulo-02.json",
+      "cursos/curso-10/modulo-03.json",
+      "cursos/curso-10/modulo-04.json",
+      "cursos/curso-10/modulo-05.json",
+      "cursos/curso-10/modulo-06.json",
+      "cursos/curso-10/modulo-07.json"
+    ]
   }
 ]

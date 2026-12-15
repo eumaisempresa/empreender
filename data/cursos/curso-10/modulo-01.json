@@ -1,0 +1,19 @@
+{
+  "activity": "Converse com três pessoas do público, registre respostas sem tentar convencer e escolha um teste de baixo custo para sete dias.",
+  "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
+  "lesson": "Crescer começa por entender demanda, capacidade e limites, não por comprar ferramentas. Hipótese é uma ideia ainda não verificada; evidência é um sinal observado, como pedidos ou conversas registradas. Exemplo: uma confeiteira percebe interesse em bolos para pequenas celebrações, mas nota que sua cozinha já está no limite. Na prática, separe fatos de suposições, escolha uma ação pequena e observe um sinal de aprendizado antes de ampliar a oferta.",
+  "number": 1,
+  "outcome": "Distinguir fatos, evidências, hipóteses, recursos e limites e definir uma ação de sete dias com sinal observável.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Crescimento responsável combina evidências, capacidade real e teste pequeno.",
+    "options": [
+      "Comprar ferramentas antes de confirmar demanda.",
+      "Separar fatos de hipóteses, testar uma ação pequena e observar um sinal definido.",
+      "Aceitar todos os pedidos mesmo sem capacidade.",
+      "Imitar outra empresa que cresceu."
+    ],
+    "question": "Qual atitude demonstra melhor prontidão responsável para crescer?"
+  },
+  "title": "Prontidão para crescer"
+}

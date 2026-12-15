@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha três alternativas que o público já usa. Monte uma tabela simples com facilidade, limitações e aspecto que sua proposta pretende testar. Apresente uma versão piloto da diferença a dois ou três clientes e registre reações e pedidos de mudança.",
+  "book_prompt": "A alternativa que meu público usa hoje é ____. Minha diferença proposta é ____. Ela pode ser observada ou comparada por meio de ____. Ainda é hipótese porque ____. ",
+  "lesson": "Diferenciação é explicar por que sua alternativa pode ser adequada para aquele público e situação. Não exige dizer que você é o melhor nem atacar concorrentes. Pode estar na conveniência, no cuidado, na adaptação, na transparência, no preço coerente ou em uma combinação difícil de encontrar. Uma pequena papelaria de bairro pode montar kits escolares por faixa de orçamento e permitir substituições, em vez de prometer economia para todos. Compare alternativas reais: o que o cliente faz hoje, o que funciona e o que falta? Depois teste uma diferença específica em pequena escala.",
+  "number": 3,
+  "outcome": "Comparar uma alternativa existente com a própria solução e comunicar uma diferença verificável, sem promessas vazias.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "A opção 2 descreve uma diferença concreta e trata sua valorização como hipótese verificável, sem garantia de resultado.",
+    "options": [
+      "Prometer que nenhum concorrente conseguirá entregar algo parecido.",
+      "Dizer que o produto é o melhor para todas as pessoas.",
+      "Explicar que a solução oferece montagem de kits conforme o orçamento, e testar se essa flexibilidade é valorizada pelo público escolhido.",
+      "Usar palavras como premium e exclusivo sem explicar a diferença prática."
+    ],
+    "question": "Qual é uma forma responsável de apresentar diferenciação?"
+  },
+  "title": "Diferenciação"
+}

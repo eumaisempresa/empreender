@@ -1,0 +1,19 @@
+{
+  "activity": "Monte uma página de briefing: contexto, objetivo, fatos confirmados, hipóteses, documentos, cinco perguntas, urgência, orçamento possível e decisão que dependerá da consulta.",
+  "book_prompt": "Minha consulta produtiva: limite que reconheci; especialista ou órgão a procurar; contexto; fatos; hipóteses; documentos; perguntas prioritárias; orientação recebida; próximo passo e data.",
+  "lesson": "Buscar apoio especializado é reconhecer quando uma dúvida ultrapassa sua segurança, envolve impacto relevante ou exige interpretação técnica. Uma artesã que pretende vender para empresas pode reunir atividade, local, contrato proposto, prazos, valores, dúvidas e documentos antes de conversar com profissional habilitado. Uma consulta produtiva não pede certeza genérica: apresenta fatos, separa fatos de hipóteses e pergunta por opções, riscos, custos, próximos passos e fontes. Compare credenciais, escopo e orçamento conforme sua realidade, sem substituir orientação por conteúdo informal.",
+  "number": 7,
+  "outcome": "Preparar um briefing de consulta com contexto, documentos, perguntas prioritárias, decisões pendentes e critério para registrar a orientação recebida.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Contexto organizado e perguntas específicas ajudam o profissional a avaliar o caso e deixam claros limites e próximos passos.",
+    "options": [
+      "Levar apenas a pergunta “o que devo fazer?” sem contexto.",
+      "Apresentar fatos, hipóteses separadas, documentos, perguntas prioritárias e decisão pendente.",
+      "Escolher a resposta mais barata encontrada em uma postagem antiga.",
+      "Pedir garantia de resultado antes de explicar a situação."
+    ],
+    "question": "O que mais ajuda a tornar uma consulta especializada produtiva?"
+  },
+  "title": "Prepare uma consulta especializada"
+}

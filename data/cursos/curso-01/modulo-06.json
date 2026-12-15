@@ -1,0 +1,19 @@
+{
+  "activity": "Monte uma tabela simples com duas ou três oportunidades nas linhas e três a cinco critérios nas colunas. Use uma escala curta, escreva uma justificativa para cada pontuação e registre qual informação poderia mudar sua escolha.",
+  "book_prompt": "Quais oportunidades estou comparando? Quais critérios explícitos usarei, por que eles importam, que pontuação provisória cada opção recebe e o que pode mudar minha decisão? ____.",
+  "lesson": "Quando existem várias oportunidades, critérios simples ajudam a escolher sem depender apenas de entusiasmo. Você pode comparar relevância do problema, acesso ao público, recursos necessários, facilidade de testar e aprendizado esperado. Defina o que cada critério significa antes de pontuar, usando uma escala curta, como de 1 a 3, e registre dúvidas. Exemplo: uma pessoa que faz doces pode comparar encomendas para festas e kits para cafés de empresas, considerando acesso aos clientes, tempo de produção e possibilidade de testar com poucos pedidos. A pontuação apoia a decisão, mas não garante resultado.",
+  "number": 6,
+  "outcome": "Ao final, o aluno compara pelo menos duas oportunidades usando critérios definidos previamente e justifica uma escolha provisória.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Critérios explícitos e justificativas tornam a comparação compreensível e revisável; a decisão continua aberta a novas evidências.",
+    "options": [
+      "Escolher a ideia que parece mais elegante, sem registrar razões.",
+      "Usar critérios definidos antes, comparar as opções, justificar as pontuações e manter a decisão como provisória.",
+      "Escolher sempre a opção que exige mais investimento.",
+      "Somar opiniões de pessoas diferentes sem explicar o que está sendo comparado."
+    ],
+    "question": "Qual é uma forma mais cuidadosa de escolher entre oportunidades?"
+  },
+  "title": "Critérios para escolher"
+}

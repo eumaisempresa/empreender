@@ -4,13 +4,17 @@ Trilha educacional estática, aberta e prática para pessoas que estão tirando 
 
 ## Abrir o portal
 
-A página precisa ser servida por HTTP para carregar o arquivo de cursos. Com Python 3 instalado, na pasta do projeto execute:
+A página precisa ser servida por HTTP para carregar o manifesto e os arquivos dos módulos. Com Python 3 instalado, na pasta do projeto execute:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000`. O ponto de entrada é `index.html`; o conteúdo curricular está em `data/cursos.json`.
+Abra `http://localhost:8000`. O ponto de entrada é `index.html`; `data/cursos.json` contém os dados gerais dos cursos e aponta para os módulos em `data/cursos/curso-XX/modulo-YY.json`.
+
+### Corrigir o conteúdo de um módulo
+
+Edite somente o JSON do módulo desejado, por exemplo `data/cursos/curso-01/modulo-01.json`. Os módulos ficam em arquivos independentes, organizados por curso e numerados de 01 a 07. Cada arquivo reúne título, resultado esperado, microaula, atividade, campo do Book e teste. Mantenha o número do módulo e a estrutura dos campos; os testes de integridade verificam os dez cursos, os sete módulos e as quatro alternativas de cada teste.
 
 ## Como funciona para o aluno
 
@@ -49,7 +53,7 @@ node --test tests/test_progress.js
 node --check app.js
 ```
 
-Os testes conferem quantidade e estrutura dos cursos, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, a regra funcional de liberação do certificado e ausência de chamadas a backend.
+Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 arquivos de módulo, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, a regra funcional de liberação do certificado e ausência de chamadas a backend.
 
 ## Publicação
 

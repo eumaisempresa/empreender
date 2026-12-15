@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma tabela com três cenários para o próximo período. Varie volume de vendas, preço ou gasto principal, mantendo o restante explícito. Calcule o saldo estimado e escreva o que faria em cada cenário.",
+  "book_prompt": "Quais são suas premissas no cenário-base, no cauteloso e no favorável? Que sinal acompanhará e qual decisão cada cenário acionará? ____",
+  "lesson": "Orçamento é uma previsão organizada de entradas e saídas para um período. Cenários ajudam a comparar hipóteses, como vendas abaixo, próximas ou acima do esperado, sem confundir previsão com certeza. Uma profissional que oferece aulas de reforço pode testar diferentes números de alunos, horários e custos de divulgação. Na prática, monte um cenário-base e pelo menos dois alternativos, alterando poucas premissas por vez. Para cada cenário, escreva um gatilho de acompanhamento e uma decisão possível, como reduzir uma compra ou testar outro canal.",
+  "number": 6,
+  "outcome": "Construir cenários comparáveis, identificar premissas críticas e relacionar cada hipótese a um sinal e a uma decisão.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "O cenário cauteloso não garante um resultado; ele ajuda a explorar impactos e preparar respostas para uma hipótese menos favorável.",
+    "options": [
+      "Garantir que o resultado acontecerá exatamente como previsto",
+      "Explorar como uma hipótese menos favorável afetaria caixa e decisões",
+      "Substituir registros reais depois que o negócio começar",
+      "Escolher automaticamente o maior gasto possível"
+    ],
+    "question": "Qual é uma boa finalidade de criar um cenário cauteloso no orçamento?"
+  },
+  "title": "Orçamento e cenários: decidir antes"
+}

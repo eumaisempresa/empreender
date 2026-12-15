@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma observação curta, presencial ou remota, de uma tarefa relacionada ao problema. Anote horário, local ou canal, sequência de ações, objetos usados, interrupções e restrições. Depois, destaque em outra cor suas interpretações e perguntas em aberto.",
+  "book_prompt": "O que observei sobre pessoas, tarefas, ambiente e restrições? Quais registros são descrições diretas, quais são interpretações e quais perguntas ficaram em aberto? ____.",
+  "lesson": "Observar contexto é olhar para pessoas, tarefas, ambientes e restrições antes de tirar conclusões. Registre ações e falas com precisão, sem transformar uma impressão em fato. Exemplo: ao acompanhar uma pequena banca de frutas, você pode notar em que horários há fila, como os clientes escolhem, onde deixam sacolas e o que fazem quando um item está em falta. Observe sem atrapalhar, peça autorização quando necessário e preserve a privacidade. A prática é buscar padrões em mais de uma situação, reconhecendo também exceções.",
+  "number": 4,
+  "outcome": "Ao final, o aluno realiza e registra uma observação contextual com ações, falas, ambiente, restrições e distinção entre descrição e interpretação.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Um registro separado de descrição e interpretação reduz conclusões precipitadas e preserva detalhes importantes do contexto.",
+    "options": [
+      "Anotar apenas a impressão geral depois de sair do local.",
+      "Registrar ações e falas relevantes, o contexto e as restrições, separando observação de interpretação.",
+      "Escolher somente os fatos que confirmam a ideia inicial.",
+      "Interromper a pessoa várias vezes para sugerir a solução durante a tarefa."
+    ],
+    "question": "Qual prática torna uma observação mais útil para entender um contexto?"
+  },
+  "title": "Observação do contexto"
+}

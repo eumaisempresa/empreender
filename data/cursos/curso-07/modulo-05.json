@@ -1,0 +1,19 @@
+{
+  "activity": "Para uma oferta real, escreva três sinais de qualidade e experiência que o cliente possa reconhecer. Em uma entrega, explique-os e faça uma pergunta de retorno, como “o que ficou claro ou faltou?”. Registre a resposta.",
+  "book_prompt": "Como o cliente reconhecerá uma boa entrega? Quais três sinais são observáveis? Que pergunta curta você fará para aprender com a experiência?",
+  "lesson": "Qualidade é o conjunto de características que faz uma entrega atender ao uso e às expectativas combinadas. Experiência inclui como a pessoa é atendida, informada e apoiada, não apenas o produto final. Uma profissional que oferece manutenção de computadores pode definir como boa entrega: diagnóstico explicado, orçamento confirmado, serviço realizado, equipamento testado e orientação de uso. Escolha poucos sinais observáveis e comunique-os antes, quando possível. Após a entrega, peça um retorno específico e use-o para investigar ajustes, sem tratar toda opinião como prova isolada.",
+  "number": 5,
+  "outcome": "Definir critérios observáveis para uma boa entrega e coletar um retorno relacionado a esses critérios.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Itens conferíveis conectam a ideia de qualidade a comportamentos e resultados que podem ser observados.",
+    "options": [
+      "Prometer que o cliente ficará sempre encantado",
+      "Definir que o pedido será conferido, embalado e entregue conforme o combinado",
+      "Dizer que qualidade depende apenas do esforço de quem trabalha",
+      "Usar somente uma avaliação geral, sem perguntar sobre a entrega"
+    ],
+    "question": "Qual exemplo melhor transforma qualidade em algo observável?"
+  },
+  "title": "Defina uma boa entrega"
+}

@@ -598,10 +598,22 @@
 
   window.addEventListener('hashchange', render);
   fetch('./data/cursos.json')
-    .then((response) => { if (!response.ok) throw new Error('Não foi possível carregar os cursos.'); return response.json(); })
-    .then((data) => {
-      if (!Array.isArray(data) || data.length !== 10) throw new Error('A trilha precisa conter os 10 cursos previstos.');
-      courses = data;
+    .then((response) => { if (!response.ok) throw new Error('Não foi possível carregar o manifesto dos cursos.'); return response.json(); })
+    .then(async (manifest) => {
+      if (!Array.isArray(manifest) || manifest.length !== 10) throw new Error('A trilha precisa conter os 10 cursos previstos.');
+      courses = await Promise.all(manifest.map(async (course) => {
+        if (!Array.isArray(course.module_files) || course.module_files.length !== 7) {
+          throw new Error(`${course.course_id} precisa apontar para os sete arquivos de módulo.`);
+        }
+        const modules = await Promise.all(course.module_files.map(async (file, index) => {
+          const response = await fetch(`./data/${file}`);
+          if (!response.ok) throw new Error(`Não foi possível carregar ${course.course_id}, módulo ${index + 1}.`);
+          const module = await response.json();
+          if (module.number !== index + 1) throw new Error(`A ordem dos arquivos de ${course.course_id} está inconsistente.`);
+          return module;
+        }));
+        return { ...course, modules };
+      }));
       render();
     })
     .catch((error) => {

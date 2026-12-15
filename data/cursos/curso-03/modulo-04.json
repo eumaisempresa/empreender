@@ -1,0 +1,19 @@
+{
+  "activity": "Converse com três possíveis clientes sobre onde procuram soluções semelhantes. Desenhe a jornada em cinco passos e escolha um canal inicial para testar. Faça um convite claro, registre dúvidas recebidas e anote quanto tempo o atendimento exigiu.",
+  "book_prompt": "Meu canal inicial para alcançar clientes será ____. O atendimento e a entrega acontecerão por ____. Vou aprender perguntando ____. Sinal de que o canal merece novo teste: ____.",
+  "lesson": "Canais são os caminhos para alcançar, vender, entregar e ouvir clientes; relacionamento é a maneira de atender e aprender ao longo do contato. Um pequeno negócio de conserto de bicicletas pode receber pedidos por mensagem, combinar orçamento presencial e enviar uma orientação de manutenção após o serviço. Escolha canais compatíveis com os hábitos do público e com sua capacidade de resposta. Não é necessário estar em todos os lugares. Mapeie a jornada: como a pessoa descobre, pergunta, compra, recebe e retorna? Defina uma pergunta simples para coletar aprendizado em cada etapa.",
+  "number": 4,
+  "outcome": "Desenhar uma jornada básica do cliente, indicando canais de descoberta, atendimento, entrega e aprendizagem.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A opção 1 relaciona hábitos do público, capacidade real de atendimento e coleta de aprendizado após a entrega.",
+    "options": [
+      "Abrir perfis em todas as redes e publicar sem observar respostas.",
+      "Usar o canal em que o público já busca o serviço, combinar um atendimento possível para o negócio e perguntar após a entrega o que funcionou ou faltou.",
+      "Escolher o canal mais popular, mesmo que o público não o utilize.",
+      "Evitar perguntas aos clientes para não receber críticas."
+    ],
+    "question": "Qual escolha combina canal, relacionamento e aprendizagem de forma coerente?"
+  },
+  "title": "Canais e relacionamento"
+}

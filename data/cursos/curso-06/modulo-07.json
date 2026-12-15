@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha três clientes ou pessoas que testaram sua solução. Pergunte o que ajudou, o que faltou e qual próximo uso poderia ser útil. A partir das respostas, implemente uma melhoria pequena e escreva um convite opcional para indicação.",
+  "book_prompt": "O motivo real para alguém continuar comigo pode ser ____; feedback que preciso buscar: ____; melhoria escolhida: ____; momento adequado para pedir indicação: ____; convite opcional: ____.",
+  "lesson": "Retenção acontece quando a pessoa encontra motivos reais para continuar; indicação acontece quando ela percebe valor suficiente para recomendar. Esses motivos podem incluir entrega consistente, comunicação clara, melhoria após feedback e solução de problemas. Uma pequena gráfica pode perguntar, depois de entregar um pedido, se o material atendeu ao uso previsto e o que poderia melhorar na próxima vez. Só peça indicação quando houver sinais de satisfação e explique que a recomendação é opcional. Construa confiança com cuidado, não com pressão.",
+  "number": 7,
+  "outcome": "Definir uma ação de melhoria para aumentar a continuidade e um pedido de indicação coerente com a experiência entregue.",
+  "quiz": {
+    "answer_index": 0,
+    "explanation": "Continuidade e recomendação devem nascer de valor percebido, melhoria e liberdade de escolha, não de pressão ou garantias.",
+    "options": [
+      "Entregar com consistência, aprender com feedback e pedir indicação apenas de modo opcional",
+      "Pedir que toda pessoa indique alguém antes de receber a entrega",
+      "Oferecer uma promessa de resultado garantido para gerar recomendações",
+      "Enviar mensagens repetidas até a pessoa aceitar indicar"
+    ],
+    "question": "Qual prática favorece retenção e indicação de forma ética?"
+  },
+  "title": "Retenção e indicação"
+}

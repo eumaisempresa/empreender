@@ -1,0 +1,19 @@
+{
+  "activity": "Pegue um acordo real ou fictício de seu projeto, sem dados sensíveis. Sublinhe escopo, responsabilidades, prazos, pagamento, alterações e encerramento; transforme cada lacuna em uma pergunta.",
+  "book_prompt": "Antes de combinar: o que será entregue; por quem; até quando; como será aprovado; o que muda preço ou prazo; como registrar alterações; qual ponto exige revisão especializada.",
+  "lesson": "Um contrato básico ajuda a tornar combinados verificáveis: escopo, responsabilidades, prazos, entregas, valores, mudanças, encerramento e forma de registrar dúvidas. Uma fotógrafa que combina imagens para o catálogo de uma loja pode precisar esclarecer quantidade, formato, datas, revisões, pagamento e autorização de uso. Antes de assinar, compare o texto com o que foi conversado, destaque termos desconhecidos e registre pontos a revisar. Este exercício não substitui análise jurídica; em situações relevantes, consulte profissional habilitado e não presuma que um modelo serve para todo caso.",
+  "number": 3,
+  "outcome": "Identificar no mínimo seis elementos de um contrato e produzir uma lista de pontos a confirmar antes de aceitar o documento.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A revisão deve comparar o texto com o acordo concreto e esclarecer responsabilidades e condições; dúvidas relevantes podem exigir apoio especializado.",
+    "options": [
+      "Se o texto é longo o bastante para parecer completo.",
+      "Se escopo, responsabilidades, prazos, entregas e mudanças correspondem ao combinado.",
+      "Se outra empresa assinou um documento parecido.",
+      "Se todos os termos difíceis podem ser ignorados antes do pagamento."
+    ],
+    "question": "Ao revisar um contrato de prestação de serviço, o que deve ser verificado primeiro?"
+  },
+  "title": "Leia contratos com atenção"
+}

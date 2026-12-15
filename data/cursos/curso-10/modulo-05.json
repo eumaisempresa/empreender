@@ -1,0 +1,19 @@
+{
+  "activity": "Faça roteiro de uma página para atividade recorrente, teste com alguém e revise os pontos de dúvida.",
+  "book_prompt": "O que precisa ser repetido? Quais etapas? Como reconheço qualidade? Quem faz cada parte? Que exceções registro?",
+  "lesson": "Replicar não é apenas fazer mais: é tornar o jeito de fazer compreensível para outra pessoa ou para o futuro. Documentação útil registra sequência, critérios de qualidade, materiais, responsáveis e exceções. Exemplo: uma cozinheira que vende geleias pode criar ficha de ingredientes, etapas e padrão de embalagem, sem presumir que todo lote será idêntico. Na prática, documente enquanto executa, peça a alguém para seguir o roteiro e atualize o que causar dúvida ou diferença.",
+  "number": 5,
+  "outcome": "Criar e testar procedimento com etapas, critérios de qualidade, responsabilidades e exceções.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Replicação depende de um modo de fazer compreensível, executável e revisável.",
+    "options": [
+      "Lista de metas de vendas.",
+      "Texto longo sem responsável ou qualidade.",
+      "Etapas claras, padrão de qualidade, responsáveis e exceções.",
+      "Instruções somente na memória da fundadora."
+    ],
+    "question": "O que torna documentação útil para replicar uma operação?"
+  },
+  "title": "Replicação da operação"
+}

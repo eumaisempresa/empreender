@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma tabela simples com as colunas: pergunta, por que importa, fonte oficial ou profissional a consultar, resposta encontrada, data e próximo passo. Preencha três linhas usando seu projeto.",
+  "book_prompt": "Meu ponto de partida: ideia; público; estágio; fatos e evidências atuais; recursos; limites; hipóteses; ação de 7 dias; sinal observável de aprendizado.",
+  "lesson": "Formalização é escolher, com informação suficiente, como o negócio será reconhecido e operado. A resposta depende da atividade, do local, da fase do projeto e de outras características; não há um caminho universal. Por exemplo, uma pessoa que vende bolos sob encomenda pode comparar perguntas sobre endereço, atividade permitida, emissão de documentos e exigências locais antes de decidir. Na prática, registre o que já sabe, liste dúvidas e consulte portais oficiais, atendimento público e profissionais habilitados, guardando links e datas das respostas.",
+  "number": 1,
+  "outcome": "Elaborar um mapa inicial com pelo menos cinco perguntas de formalização, fonte oficial ou apoio a consultar, data da consulta e hipótese ainda não confirmada.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "As regras variam; perguntas registradas e fontes atualizadas ajudam a investigar sem transformar hipótese em certeza.",
+    "options": [
+      "Escolher automaticamente a mesma categoria usada por outro negócio parecido.",
+      "Listar perguntas sobre atividade e local, consultar fontes oficiais e registrar o que ainda não foi confirmado.",
+      "Adiar qualquer pesquisa até o negócio ter vendas constantes.",
+      "Seguir uma recomendação antiga sem verificar sua data ou aplicabilidade."
+    ],
+    "question": "Ao iniciar a investigação sobre formalização, qual é a atitude mais adequada?"
+  },
+  "title": "Mapeie seu caminho de formalização"
+}
