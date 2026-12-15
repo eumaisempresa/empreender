@@ -132,9 +132,15 @@ class StaticApplicationTests(unittest.TestCase):
     def test_footer_has_ecosystem_link_and_institutional_signature(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn('https://www.eumaisempresa.com.br', html)
+        self.assertIn('https://eumaisempresa.github.io/empreender/', html)
+        self.assertIn('https://eumaisempresa.github.io/negocio/', html)
+        self.assertIn('https://eumaisempresa.github.io/gestor/', html)
+        self.assertIn('>EU+ Empreender<', html)
+        self.assertIn('>EU+ Negócio<', html)
+        self.assertIn('>EU+ Gestor<', html)
         self.assertIn('EU+ Empresa', html)
         self.assertIn('Bruno Vieira', html)
-        self.assertIn('CRA: número a preencher', html)
+        self.assertIn('CRA: __________________', html)
 
     def test_pages_workflow_runs_integrity_checks(self):
         workflow = (ROOT / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
