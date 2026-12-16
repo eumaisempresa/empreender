@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU+ · Teste isolado da ponte MultiFront</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#5c6873;--line:#d9e1e8;--accent:#146c94;--ok:#126b45;--bad:#a12b2b;--bg:#f4f7f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.2rem 0 .4rem}h2{font-size:1.15rem;margin:0 0 .7rem}p{margin:.35rem 0;color:var(--muted)}.notice{border-left:4px solid #d88b25;background:#fff8e9;padding:12px 14px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 2px 8px #182b3a0b}.wide{grid-column:1/-1}label{display:block;font-weight:650;margin:.6rem 0 .25rem}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;border:1px solid #b7c4ce;border-radius:6px;padding:8px;background:#fff}textarea{min-height:125px;resize:vertical}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{border:0;border-radius:6px;background:var(--accent);color:#fff;padding:9px 13px;cursor:pointer}button.secondary{background:#516272}button.warn{background:#8f4b1e}button:disabled{opacity:.55;cursor:wait}.status{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;color:var(--muted);min-height:2.2em}.ok{color:var(--ok)}.bad{color:var(--bad)}code{font-size:.88em;overflow-wrap:anywhere}.meta{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;font-size:.92rem}.meta dt{font-weight:700}.meta dd{margin:0;overflow-wrap:anywhere}.log{max-height:330px;overflow:auto;background:#101820;color:#d7e3ea;border-radius:7px;padding:10px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}.small{font-size:.88rem}.private-help{font-size:.82rem;color:#6c7780}.pill{display:inline-block;border-radius:99px;background:#e8f1f6;padding:2px 8px;font-size:.8rem;color:#185273}
+</style>
+</head>
+<body>
+<main>
+  <p class="pill">ARTEFATO TEMPORÁRIO · TESTE ISOLADO · NÃO É A INTERFACE DA TRILHA</p>
+  <h1>Diagnóstico do iframe Apps Script</h1>
+  <p>Esta página usa somente a ponte real apontada para a planilha vazia. Entradas sensíveis ficam no navegador e nunca são exibidas no log ou nos resultados.</p>
+  <div class="notice"><strong>Escopo:</strong> nenhum arquivo de interface existente foi substituído. Remova esta pasta após os testes.</div>
+
+  <section class="panel wide" aria-labelledby="topologia-title">
+    <h2 id="topologia-title">Handshake, origem verdadeira e topologia da fonte</h2>
+    <dl class="meta">
+      <dt>URL do iframe</dt><dd><code id="bridge-url"></code></dd>
+      <dt>Origem configurada</dt><dd><code id="configured-origin"></code></dd>
+      <dt>Origem observada no ready</dt><dd><code id="observed-origin">ainda não observada</code></dd>
+      <dt>Fonte do ready</dt><dd id="observed-source">ainda não observada</dd>
+      <dt>Topologia</dt><dd id="observed-topology">ainda não observada</dd>
+    </dl>
+    <div class="row"><button id="prepare-forged" class="secondary" type="button">Preparar iframe de teste de origem/fonte</button><button id="run-forged" class="warn" type="button" disabled>Testar fonte/origem forjada</button></div>
+    <p id="forge-status" class="status" role="status">O teste forjado deve ser rejeitado pelo backend/ponte; ele não altera nenhuma regra de segurança.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel"><h2>Parâmetros de acesso temporário</h2>
+      <label for="email">E-mail de teste (não é mostrado)</label><input id="email" type="email" autocomplete="off" placeholder="teste@example.com">
+      <label for="code">Código de 6 dígitos (não é mostrado)</label><input id="code" inputmode="numeric" maxlength="6" autocomplete="off">
+      <div class="row"><button type="button" data-action="request">mfRequestCourseAccessCode</button><button type="button" data-action="verify">mfVerifyCourseAccessCode</button></div>
+      <p class="private-help">O código chega somente ao e-mail informado pelo operador.</p>
+    </section>
+    <section class="panel"><h2>Cadastro e retomada</h2>
+      <label for="access-token">Passe de acesso (não é mostrado)</label><input id="access-token" type="password" autocomplete="off">
+      <label for="first-name">Primeiro nome (não é mostrado)</label><input id="first-name" autocomplete="off">
+      <label for="current-role">Cargo atual (não é mostrado)</label><input id="current-role" autocomplete="off">
+      <label for="desired-role">Cargo desejado (não é mostrado)</label><input id="desired-role" autocomplete="off">
+      <label for="whatsapp">WhatsApp opcional (não é mostrado)</label><input id="whatsapp" autocomplete="off">
+      <div class="row"><button type="button" data-action="register">mfRegisterAccount</button><button type="button" data-action="resume">mfResumeAccount</button></div>
+    </section>
+    <section class="panel"><h2>Estado de aprendizagem</h2>
+      <label for="session-token">Token de sessão (não é mostrado)</label><input id="session-token" type="password" autocomplete="off">
+      <label for="revision">expectedRevision</label><input id="revision" type="number" min="0" step="1" value="0">
+      <label for="learning-state">state JSON (conteúdo não é mostrado)</label><textarea id="learning-state">{"modules":{},"books":{},"assessments":{},"certificates":{},"profile":{},"journey":{}}</textarea>
+      <div class="row"><button type="button" data-action="consent-learning">mfConsentLearning</button><button type="button" data-action="save-learning">mfSaveLearningState</button><button type="button" data-action="get-learning">mfGetLearningState</button></div>
+    </section>
+    <section class="panel"><h2>Resultado saneado</h2><p>Somente campos técnicos não privados são exibidos.</p><pre id="result" class="log" aria-live="polite">Nenhuma chamada executada.</pre></section>
+    <section class="panel wide"><h2>Registro técnico</h2><div id="log" class="log" aria-live="polite">Aguardando mensagens ready…</div></section>
+  </div>
+</main>
+<script src="./euplus-course-client-staging-20261216.js"></script>
+<script>
+(function(){'use strict';
+  const BRIDGE_URL='https://script.google.com/macros/s/AKfycbw_obMfZzzAlfLxopYcRtnXOhH2x27L1-KyW-rkkWx9RZX7E_Nd7A3QbWLpKGqeNhuaqA/exec?bridge=mf';
+  const BRIDGE_ORIGIN='https://script.google.com';
+  const FRONT='empreender';
+  const CHANNEL='euplus-course-v1';
+  const $=id=>document.getElementById(id);
+  const client=EUPlusCourseClient.createClient({enabled:true,bridgeUrl:BRIDGE_URL,bridgeOrigin:BRIDGE_ORIGIN,frontId:FRONT,consent:true,sessionToken:''});
+  let probeFrame=null;
+  $('bridge-url').textContent=BRIDGE_URL;
+  $('configured-origin').textContent=BRIDGE_ORIGIN;
+  function log(message){const line=new Date().toISOString()+' · '+message;const box=$('log');box.textContent=(box.textContent==='Aguardando mensagens ready…'?'':box.textContent+'\n')+line;box.scrollTop=box.scrollHeight;}
+  function topology(event){if(!event.source)return 'sem fonte';if(event.source===window)return 'janela principal (inesperado para ready)';if(probeFrame&&event.source===probeFrame.contentWindow)return 'iframe de teste direto';return 'janela descendente; identidade não exposta';}
+  function sourceKind(event){if(!event.source)return 'ausente';if(probeFrame&&event.source===probeFrame.contentWindow)return 'probe';return 'iframe/descendente';}
+  window.addEventListener('message',function(event){const data=event&&event.data;if(!data||data.channel!==CHANNEL)return;if(data.type==='ready'){ $('observed-origin').textContent=String(event.origin);$('observed-source').textContent=sourceKind(event);$('observed-topology').textContent=topology(event);log('ready recebido · origem='+event.origin+' · fonte='+sourceKind(event)+' · topologia='+topology(event));}else if(data.type==='response'){log('response recebido · requestId presente · ok='+String(data.ok===true));}},true);
+  const safeKeys=new Set(['accepted','valid','saved','found','conflict','consented','category','version','frontId','courseId','revision','deleted','expiresAt','updatedAt','counts','deletedStudents','deletedProgress','deletedLearningContent','deletedConsents','revokedCertificates','deletedSessions']);
+  function sanitize(value){if(value===null||typeof value==='boolean'||typeof value==='number')return value;if(Array.isArray(value))return '[lista omitida]';if(typeof value==='string')return '[texto omitido]';if(value&&typeof value==='object'){const out={};Object.keys(value).forEach(k=>{if(safeKeys.has(k))out[k]=k==='counts'?sanitize(value[k]):sanitize(value[k]);});return out;}return '[omitido]';}
+  function showResult(label,result){$('result').textContent=label+'\n'+JSON.stringify(sanitize(result),null,2);}
+  function showFailure(label){$('result').textContent=label+'\n'+JSON.stringify({ok:false,error:'falha saneada; detalhes privados/sensíveis omitidos'},null,2);}
+  function val(id){return $(id).value.trim();}
+  async function run(label,fn){const buttons=[...document.querySelectorAll('button[data-action]')];buttons.forEach(b=>b.disabled=true);$('result').textContent=label+'\nexecutando…';try{const result=await fn();showResult(label,result);log(label+' concluído · resultado saneado');}catch(_){showFailure(label);log(label+' falhou · erro saneado');}finally{buttons.forEach(b=>b.disabled=false);}}
+  document.querySelector('[data-action="request"]').onclick=()=>run('mfRequestCourseAccessCode',()=>client.requestCourseAccessCode(val('email')));
+  document.querySelector('[data-action="verify"]').onclick=()=>run('mfVerifyCourseAccessCode',()=>client.verifyCourseAccessCode(val('email'),val('code')));
+  document.querySelector('[data-action="register"]').onclick=()=>run('mfRegisterAccount',async()=>{const result=await client.registerAccount(val('access-token'),{firstName:val('first-name'),currentRole:val('current-role'),desiredRole:val('desired-role'),email:val('email'),whatsapp:val('whatsapp')},true);if(result&&result.sessionToken)client.setSessionToken(result.sessionToken,result.state);return result;});
+  document.querySelector('[data-action="resume"]').onclick=()=>run('mfResumeAccount',async()=>{const result=await client.resumeAccount(val('access-token'));if(result&&result.sessionToken)client.setSessionToken(result.sessionToken,result.state);return result;});
+  document.querySelector('[data-action="consent-learning"]').onclick=()=>run('mfConsentLearning',()=>{client.setSessionToken(val('session-token'));return client.consentLearning();});
+  document.querySelector('[data-action="save-learning"]').onclick=()=>run('mfSaveLearningState',()=>{let state;try{state=JSON.parse(val('learning-state'));}catch(_){throw new Error('json');}client.setSessionToken(val('session-token'));return client.saveLearningState(state,Number(val('revision')||0));});
+  document.querySelector('[data-action="get-learning"]').onclick=()=>run('mfGetLearningState',()=>{client.setSessionToken(val('session-token'));return client.getLearningState();});
+  $('prepare-forged').onclick=function(){if(probeFrame)return;probeFrame=document.createElement('iframe');probeFrame.title='probe de segurança';probeFrame.hidden=true;probeFrame.src=BRIDGE_URL;document.body.appendChild(probeFrame);$('run-forged').disabled=false;$('forge-status').textContent='Probe criado. O próximo botão envia de um iframe que não é o topo; nenhuma resposta válida deve ser aceita.';log('probe preparado; aguardando ready e teste de fonte forjada');};
+  $('run-forged').onclick=function(){if(!probeFrame){return;}const index=Array.prototype.indexOf.call(window.frames,probeFrame.contentWindow);const payload={channel:CHANNEL,type:'request',requestId:'probe-forged-source',action:'mfGetLearningState',payload:{sessionToken:'',frontId:FRONT}};const srcdoc='<!doctype html><script>parent.frames['+index+'].postMessage('+JSON.stringify(payload)+','+JSON.stringify(BRIDGE_ORIGIN)+');<\\/script>';const decoy=document.createElement('iframe');decoy.hidden=true;decoy.srcdoc=srcdoc;document.body.appendChild(decoy);$('forge-status').textContent='Mensagem enviada por fonte não-topo com targetOrigin exato; espere ausência de response.';log('teste forjado enviado · fonte=iframe decoy · targetOrigin='+BRIDGE_ORIGIN);setTimeout(()=>decoy.remove(),1500);};
+}());
+</script>
+</body>
+</html>
