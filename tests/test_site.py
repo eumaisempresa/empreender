@@ -90,8 +90,8 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js"', html)
-        self.assertIn('href="styles.css"', html)
+        self.assertIn('src="app.js?v=20261216d"', html)
+        self.assertIn('href="styles.css?v=20261216d"', html)
         self.assertIn('id="app"', html)
 
     def test_no_backend_or_registration_is_wired_and_storage_key_is_unchanged(self):
@@ -110,7 +110,7 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('passedModules === modules.length', progress)
         self.assertIn('completedBooks === modules.length', progress)
         self.assertIn('&& assessment', progress)
-        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js"'))
+        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261216d"'))
 
     def test_mini_prova_requires_written_submission_justification_and_rubric(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')

@@ -5,7 +5,9 @@
   const app = document.getElementById('app');
   const saveStatus = document.getElementById('save-status');
   let courses = [];
-  let state = loadState();
+  let accessMode = 'locked';
+  let accountIdentity = null;
+  let state = emptyState();
   const BOOK_MIN_CHARS = EUPlusProgress.BOOK_MIN_CHARS;
   const ASSESSMENT_MIN_CHARS = EUPlusProgress.ASSESSMENT_MIN_CHARS;
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS;
@@ -16,23 +18,53 @@
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
   }
 
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      return saved && typeof saved === 'object' ? { ...emptyState(), ...saved } : emptyState();
-    } catch (error) {
-      return emptyState();
+  function persist(message) {
+    recordCompletionDates();
+    if (accessMode === 'account') {
+      // Progresso de conta só é persistido pelo servidor após consentimento e confirmação.
+      // A chave histórica local não é associada a uma identidade verificada: não ler nem gravar nela.
+      saveStatus.textContent = message || 'Andamento atualizado nesta sessão; aguardando confirmação da conta.';
+    } else {
+      saveStatus.textContent = accessMode === 'temporary' ? 'Andamento disponível apenas nesta sessão; cadastre-se para salvar na conta.' : 'Valide seu e-mail para acessar a trilha.';
     }
+    dispatchLearningChange('persist');
   }
 
-  function persist(message = 'Alterações salvas neste navegador.') {
+
+  const LEARNING_SECTIONS = ['modules', 'books', 'assessments', 'certificates', 'profile', 'journey'];
+
+  function cloneLearningState(value) { return JSON.parse(JSON.stringify(value)); }
+  function isLearningSection(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
+  function validateLearningState(snapshot) {
+    return snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)
+      && LEARNING_SECTIONS.every((section) => Object.prototype.hasOwnProperty.call(snapshot, section) && isLearningSection(snapshot[section]));
+  }
+  // Shared/legacy localStorage copies are never attributable to a verified identity.
+
+  function dispatchLearningChange(source, requiresConsent = false) {
+    window.dispatchEvent(new CustomEvent('euplus:learning-change', {
+      detail: { source, requiresConsent }
+    }));
+  }
+
+  function getLearningState() {
+    return cloneLearningState(state);
+  }
+
+  function replaceLearningState(snapshot, isCurrent) {
+    if (typeof isCurrent === 'function' && !isCurrent()) return false;
+    if (!validateLearningState(snapshot)) return false;
+    let nextState;
     try {
-      recordCompletionDates();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      saveStatus.textContent = message;
+      nextState = cloneLearningState(snapshot);
     } catch (error) {
-      saveStatus.textContent = 'O navegador não conseguiu salvar os dados. Baixe uma cópia antes de sair desta página.';
+      saveStatus.textContent = 'O navegador não conseguiu restaurar os dados. O estado atual foi preservado.';
+      return false;
     }
+    if (typeof isCurrent === 'function' && !isCurrent()) return false;
+    state = nextState;
+    render();
+    return true;
   }
 
   function el(tag, className, text) {
@@ -78,10 +110,9 @@
     section.setAttribute('aria-label', 'Contribuição voluntária e compartilhamento');
     section.appendChild(el('p', 'contribution-message', CONTRIBUTION_MESSAGE));
     const actions = el('div', 'contribution-actions');
-    const contribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
-    contribute.target = '_blank';
-    contribute.rel = 'noopener noreferrer';
-    const note = el('p', 'contribution-link-note', 'Contribuição opcional; não altera conclusão, avanço ou liberação do certificado.');
+    const contribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
+    contribute.disabled = true;
+    const note = el('p', 'contribution-link-note', 'Link de contribuição voluntária pendente; contribuir não é requisito para avançar ou receber o certificado.');
     note.id = 'contribution-link-note';
     contribute.setAttribute('aria-describedby', note.id);
     const status = el('p', 'status-line');
@@ -342,7 +373,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `Salvo automaticamente neste navegador. Para contar como atividade concluída, registre ao menos ${BOOK_MIN_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `No acesso temporário, a resposta fica só nesta sessão; para retomar depois, crie uma conta e aceite salvar o progresso. Para contar como atividade concluída, registre ao menos ${BOOK_MIN_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -490,7 +521,7 @@
   function renderBook(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
-    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Os campos ficam neste navegador; use “Imprimir / salvar em PDF” para guardar ou levar uma cópia.'));
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. No acesso temporário, elas ficam só nesta sessão; com conta e consentimento, são salvas na conta. Você também pode imprimir ou salvar em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -591,7 +622,7 @@
     panel.appendChild(rubric);
     const assessmentComplete = courseProgress(course).assessment;
     status.textContent = assessmentComplete
-      ? 'Mini-prova concluída neste navegador com entrega, justificativa e critérios registrados.'
+      ? 'Mini-prova concluída com entrega, justificativa e critérios registrados.'
       : `Para concluir, registre uma entrega com pelo menos ${ASSESSMENT_MIN_CHARS} caracteres, uma justificativa com ${ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres e marque os critérios atendidos.`;
     finish = actionButton(assessmentComplete ? 'Atualizar conclusão' : 'Concluir mini-prova', 'button button-primary', () => {
       const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
@@ -636,7 +667,7 @@
     heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Registro de conclusão de aprendizagem'), el('p', '', `O registro de ${course.title} é liberado após os sete testes, sete Books com evidência escrita mínima e a mini-prova aplicada concluída.`));
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 registros do Book com pelo menos ${BOOK_MIN_CHARS} caracteres.`), el('p', '', `Mini-prova escrita: ${progress.assessment ? 'concluída' : `pendente (entrega ${ASSESSMENT_MIN_CHARS}+ caracteres, justificativa ${ASSESSMENT_JUSTIFICATION_MIN_CHARS}+ caracteres e critérios marcados)`}.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos neste navegador. Informe o nome para preparar o registro de aprendizagem.' : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova aplicada.');
+    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos nesta trilha. Informe o nome para preparar o registro de aprendizagem.' : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova aplicada.');
     req.appendChild(status);
     wrap.append(heading, req);
     if (progress.complete) {
@@ -698,11 +729,10 @@
         learning.appendChild(list);
         learning.appendChild(el('p', 'learning-contribution-message', CONTRIBUTION_MESSAGE));
         const learningActions = el('div', 'contribution-actions');
-        const learningContribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
-        learningContribute.target = '_blank';
-        learningContribute.rel = 'noopener noreferrer';
+        const learningContribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
+        learningContribute.disabled = true;
         learningActions.append(learningContribute, actionButton('Compartilhar esta trilha', 'button button-primary', () => shareCurrentTrail()));
-        learning.appendChild(learningActions);
+        learning.append(learningActions, el('p', 'contribution-link-note', 'Link de contribuição voluntária ainda não informado. A contribuição não é requisito.'));
         paper.after(learning);
       }
       const show = actionButton('Preparar certificado', 'button button-primary', () => {
@@ -726,7 +756,7 @@
         certStatus.textContent = 'O nome foi alterado. Prepare novamente o registro atualizado.';
         persist();
       });
-      form.append(label, input, el('p', 'field-help', `O nome fica neste navegador. Carga horária estimada: ${Number(course.estimated_workload_hours) || 7} horas, considerando uma hora por módulo.`), el('div', 'actions-row no-print'));
+      form.append(label, input, el('p', 'field-help', `No acesso temporário, o nome fica só nesta sessão; com conta, fica salvo conforme seu consentimento. Carga horária estimada: ${Number(course.estimated_workload_hours) || 7} horas, considerando uma hora por módulo.`), el('div', 'actions-row no-print'));
         form.querySelector('.actions-row').append(show, print);
         form.appendChild(certStatus);
         wrap.append(form, paper);
@@ -798,7 +828,18 @@
   }
 
   function render() {
-    if (!courses.length) return;
+    if (accessMode === 'locked') {
+      const page = el('section', 'loading-panel');
+      page.append(el('p', 'eyebrow', document.title.split('—')[0].trim().toUpperCase()), el('h1', '', 'Confirme seu e-mail para acessar'), el('p', '', 'A trilha só será liberada depois da validação do código temporário enviado ao seu e-mail. Não haverá cobranças.'));
+      setMain(page);
+      return;
+    }
+    if (!courses.length) {
+      const page = el('section', 'loading-panel');
+      page.append(el('p', 'eyebrow', 'EU+'), el('h1', '', 'Preparando sua trilha'), el('p', '', 'Os cursos e materiais estão sendo carregados.'));
+      setMain(page);
+      return;
+    }
     document.querySelectorAll('[data-nav]').forEach((item) => {
       const current = item.dataset.nav === (location.hash.startsWith('#volume') ? 'volume' : 'trilha');
       if (current) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
@@ -833,7 +874,21 @@
     else renderNotFound();
   }
 
-  document.getElementById('export-backup').addEventListener('click', () => {
+  const exportButton = document.getElementById('export-backup');
+  const clearButton = document.getElementById('clear-data');
+  function clearLearningState(reason) {
+    state = emptyState();
+    if (reason) saveStatus.textContent = reason;
+    render();
+    dispatchLearningChange('identity-clear', true);
+    return true;
+  }
+  function updateAccountControls() {
+    exportButton.hidden = accessMode !== 'account';
+    clearButton.hidden = accessMode !== 'account';
+    saveStatus.textContent = accessMode === 'account' ? 'Seu andamento é associado à conta EU+ após o consentimento.' : accessMode === 'temporary' ? 'Andamento disponível apenas nesta sessão; não é salvo.' : 'Valide seu e-mail para acessar a trilha.';
+  }
+  exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Empreender', state }, null, 2)], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -844,19 +899,45 @@
     saveStatus.textContent = 'Cópia do progresso baixada para este dispositivo.';
   });
 
-  document.getElementById('clear-data').addEventListener('click', () => {
-    if (!window.confirm('Apagar o progresso, as respostas dos Books e as informações salvas neste navegador? Esta ação não pode ser desfeita.')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    state = emptyState();
-    saveStatus.textContent = 'Seus dados locais foram apagados.';
-    render();
+  clearButton.addEventListener('click', () => {
+    if (!window.confirm('Apagar o andamento desta sessão? Isso não apaga os dados da sua conta EU+ nem cópias legadas deste navegador.')) return;
+    // O estado de conta não é mantido em localStorage; apenas descarte a sessão em memória.
+    clearLearningState('Seus dados locais foram apagados.');
+    dispatchLearningChange('clear-data', true);
   });
 
   window.addEventListener('hashchange', () => {
-    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = 'Seu progresso fica salvo neste navegador.';
+    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível apenas nesta sessão.';
     render();
   });
-  fetch('./data/cursos.json')
+  let curriculumLoading = false;
+  let curriculumLoaded = false;
+  function syncCourseList() {
+    return courses.map((course) => ({
+      course_id: course.course_id,
+      modules: (Array.isArray(course.modules) ? course.modules : []).map((module) => ({ number: module.number, leadership_profile_tool: module.leadership_profile_tool === true })),
+      final_assessment: { rubric: Array.isArray(course.final_assessment && course.final_assessment.rubric) ? course.final_assessment.rubric.map(() => true) : [] }
+    }));
+  }
+  function normalizeLegacyState(legacy) {
+    const normalized = {};
+    LEARNING_SECTIONS.forEach((section) => { normalized[section] = cloneLearningState(legacy[section] || {}); });
+    return normalized;
+  }
+  window.EUPlusFrontStagingBridge = {
+    getCourses: function () { return syncCourseList(); },
+    getProgress: function (course) { return window.EUPlusCourseSyncProgress.deriveCourseMarkers(course, state, 'empreender'); },
+    getLearningState: getLearningState,
+    clearLearningState: clearLearningState,
+    replaceLearningState: replaceLearningState,
+    getMode: function () { return accessMode; },
+    normalizeLegacy: normalizeLegacyState
+  };
+  function loadCurriculum() {
+    if (accessMode === 'locked' || curriculumLoading) return;
+    if (curriculumLoaded) { render(); return; }
+    curriculumLoading = true;
+    fetch('./data/cursos.json')
     .then((response) => { if (!response.ok) throw new Error('Não foi possível carregar o manifesto dos cursos.'); return response.json(); })
     .then(async (manifest) => {
       if (!Array.isArray(manifest) || manifest.length !== 10) throw new Error('A trilha precisa conter os 10 cursos previstos.');
@@ -873,21 +954,39 @@
         }));
         return { ...course, modules };
       }));
+      curriculumLoaded = true;
       render();
-      const syncCourses = courses.map((course) => ({
-        course_id: course.course_id,
-        modules: (Array.isArray(course.modules) ? course.modules : []).map((module) => ({ number: module.number, leadership_profile_tool: module.leadership_profile_tool === true })),
-        final_assessment: { rubric: Array.isArray(course.final_assessment && course.final_assessment.rubric) ? course.final_assessment.rubric.map(() => true) : [] }
-      }));
-      window.EUPlusFrontStagingBridge = {
-        getCourses: function () { return syncCourses; },
-        getProgress: function (course) { return window.EUPlusCourseSyncProgress.deriveCourseMarkers(course, state, 'empreender'); }
-      };
-      window.dispatchEvent(new CustomEvent('euplus:front-ready'));
     })
     .catch((error) => {
+      curriculumLoading = false;
       const panel = el('section', 'loading-panel');
       panel.append(el('p', 'eyebrow', 'EU+ EMPREENDER'), el('h1', '', 'Não foi possível abrir os cursos'), el('p', '', `${error.message} Se você abriu o arquivo diretamente, inicie um servidor local conforme as instruções do README.`), link('Recarregar', '#trilha'));
       setMain(panel);
     });
+  }
+  window.addEventListener('euplus:access-mode-changed', (event) => {
+    const detail = event.detail || {};
+    if (detail.frontId && detail.frontId !== 'empreender') return;
+    const nextMode = detail.mode === 'account' || detail.mode === 'temporary' ? detail.mode : 'locked';
+    const nextIdentity = typeof detail.identityKey === 'string' ? detail.identityKey : '';
+    if (accessMode === 'account' && nextMode !== 'account') {
+      clearLearningState('A sessão da conta foi encerrada; o estado local foi limpo.');
+      accountIdentity = null;
+    } else if (nextMode === 'account' && accountIdentity && nextIdentity && accountIdentity !== nextIdentity) {
+      clearLearningState('A conta ativa mudou; o estado anterior foi removido.');
+    }
+    if (nextMode === 'account') accountIdentity = nextIdentity || accountIdentity;
+    accessMode = nextMode;
+    updateAccountControls();
+    // clearLearningState() may render while the previous mode is still active.
+    // Render again after committing the new mode so logout/expiration cannot leave
+    // a previously visible Book (or any other learning screen) in the main area.
+    render();
+    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Andamento local pronto; sincronização da conta pendente.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Andamento disponível apenas nesta sessão; não é salvo.';
+    loadCurriculum();
+  });
+  updateAccountControls();
+  render();
+  window.dispatchEvent(new CustomEvent('euplus:front-ready'));
 })();
