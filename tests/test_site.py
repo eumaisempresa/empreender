@@ -90,8 +90,8 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261216d"', html)
-        self.assertIn('href="styles.css?v=20261216d"', html)
+        self.assertIn('src="app.js?v=20261216e"', html)
+        self.assertIn('href="styles.css?v=20261216e"', html)
         self.assertIn('id="app"', html)
 
     def test_no_backend_or_registration_is_wired_and_storage_key_is_unchanged(self):
@@ -110,7 +110,7 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('passedModules === modules.length', progress)
         self.assertIn('completedBooks === modules.length', progress)
         self.assertIn('&& assessment', progress)
-        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261216d"'))
+        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261216e"'))
 
     def test_mini_prova_requires_written_submission_justification_and_rubric(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -132,11 +132,11 @@ class StaticApplicationTests(unittest.TestCase):
     def test_footer_has_ecosystem_link_and_institutional_signature(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn('https://www.eumaisempresa.com.br', html)
-        self.assertIn('https://eumaisempresa.github.io/empreender/', html)
-        self.assertIn('https://eumaisempresa.github.io/negocio/', html)
-        self.assertIn('https://eumaisempresa.github.io/gestor/', html)
-        self.assertIn('https://eumaisempresa.github.io/vida/', html)
-        self.assertIn('https://eumaisempresa.github.io/missao/', html)
+        self.assertIn('https://trilhas.eumaisempresa.com.br/empreender/', html)
+        self.assertIn('https://trilhas.eumaisempresa.com.br/negocio/', html)
+        self.assertIn('https://trilhas.eumaisempresa.com.br/gestor/', html)
+        self.assertIn('https://trilhas.eumaisempresa.com.br/vida/', html)
+        self.assertIn('https://trilhas.eumaisempresa.com.br/missao/', html)
         self.assertIn('>EU+ Empreender<', html)
         self.assertIn('>EU+ Negócio<', html)
         self.assertIn('>EU+ Gestor<', html)
