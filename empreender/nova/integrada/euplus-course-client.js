@@ -238,7 +238,6 @@
       return sessionToken;
     }
     function clearSession() {
-      requireOptIn();
       sessionGeneration += 1;
       transport.cancelPending(new Error('Sessão encerrada.'));
       sessionToken = '';

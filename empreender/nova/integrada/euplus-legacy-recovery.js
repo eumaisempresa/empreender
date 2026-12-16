@@ -129,7 +129,8 @@
     $('[data-replace]').addEventListener('click', () => { warning.hidden = false; confirmReplace.hidden = false; });
     confirmReplace.addEventListener('click', () => { try { recovery.replace(); status.textContent = 'Estado substituído somente na sessão temporária; a cópia original foi preservada.'; } catch (error) { status.textContent = error.message; } });
     const eventTarget = opts.eventTarget || (typeof window !== 'undefined' ? window : null);
-    if (eventTarget && eventTarget.addEventListener) eventTarget.addEventListener('euplus:access-mode-changed', (event) => { const detail = event && event.detail || {}; if (!detail.frontId || detail.frontId === front) { resetUI(false); hideForMode(); } });
+    const mountedFront = recovery.front;
+    if (eventTarget && eventTarget.addEventListener) eventTarget.addEventListener('euplus:access-mode-changed', (event) => { const detail = event && event.detail || {}; if (!detail.frontId || detail.frontId === mountedFront) { resetUI(false); hideForMode(); } });
     hideForMode();
     return { recovery, root, setMode };
   }
