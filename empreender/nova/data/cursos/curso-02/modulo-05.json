@@ -1,0 +1,19 @@
+{
+  "activity": "Pergunte a três pessoas como resolvem hoje o problema relacionado à sua ideia. Liste cada solução, o benefício percebido, o esforço, o custo conhecido ou estimado e o motivo de continuar usando-a. Classifique as alternativas e marque o que é observação e o que é hipótese.",
+  "book_prompt": "Quais são minhas soluções concorrentes diretas, indiretas e improvisadas? O que cada alternativa faz bem? O que parece limitar sua escolha? Que evidência sustenta cada classificação? ____",
+  "lesson": "Concorrentes diretos oferecem algo parecido para uma necessidade semelhante; indiretos resolvem a mesma necessidade por outro caminho; substitutos improvisados podem ser planilhas, favores, adaptações ou simplesmente adiar a tarefa. Uma pequena lavanderia pode competir diretamente com outra lavanderia, indiretamente com serviços de passadoria e com máquinas compartilhadas, e com o hábito de lavar em casa ou pedir ajuda a alguém. O ponto não é copiar ofertas, mas entender escolhas, forças e limites. Observe o que as pessoas fazem hoje antes de concluir que uma alternativa é fraca.",
+  "number": 5,
+  "outcome": "Classificar pelo menos quatro alternativas do cliente como direta, indireta ou improvisada, justificando cada classificação com uma evidência.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Substitutos improvisados são práticas ou recursos adaptados pelo cliente para lidar com a necessidade, mesmo sem serem soluções formais.",
+    "options": [
+      "Outra empresa que oferece o mesmo serviço com uma marca diferente",
+      "Uma ferramenta ou gambiarra adaptada pela pessoa para resolver sua tarefa",
+      "Um fornecedor de matéria-prima usado diretamente pelo negócio",
+      "Um anúncio ainda não visto por nenhum cliente potencial"
+    ],
+    "question": "Qual exemplo é um substituto improvisado?"
+  },
+  "title": "Alternativas à solução"
+}

@@ -1,0 +1,19 @@
+{
+  "activity": "Peça a alguém para representar três objeções comuns ao seu projeto. Responda usando: acolhimento, pergunta de exploração, confirmação e alternativa possível. Anote o que pode ser ajustado e qual limite não deve ser ultrapassado.",
+  "book_prompt": "A objeção mais provável é ____; preciso descobrir se ela se refere a ____; minha pergunta de exploração será ____; posso ajustar ____; não posso prometer ____.",
+  "lesson": "Objeção é uma dúvida, preocupação ou limite que precisa ser compreendido; não é automaticamente uma rejeição. Explore com uma pergunta, escute e confirme o ponto antes de responder. Uma fotógrafa pode ouvir “está acima do que planejei” e perguntar qual faixa e quais partes são prioritárias, sem desvalorizar seu trabalho. Negociar com transparência significa ajustar escopo, prazo ou forma de pagamento apenas quando possível, deixando claro o que muda. Não prometa exceções que seu negócio não consegue sustentar.",
+  "number": 5,
+  "outcome": "Responder a uma objeção identificando sua causa e registrar uma alternativa negociada sem ocultar limites.",
+  "quiz": {
+    "answer_index": 0,
+    "explanation": "A pergunta explora a causa da preocupação e cria espaço para ajustar o que for viável sem prometer o impossível.",
+    "options": [
+      "Entendo. O que pesa mais para você: o investimento total, o prazo ou algum item da entrega?",
+      "Posso fazer qualquer coisa pelo menor preço, sem mudar nada no escopo.",
+      "Esse é o preço e não há necessidade de explicar o que está incluído.",
+      "Se você não aceitar agora, perderá uma oportunidade garantida."
+    ],
+    "question": "Qual resposta inicia uma negociação transparente diante de uma preocupação com preço?"
+  },
+  "title": "Objeções e negociação"
+}

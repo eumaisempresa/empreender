@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma tabela para a próxima semana com demandas, horas ou recursos necessários e capacidade disponível. Identifique o maior descompasso, escolha um ajuste reversível e registre o que mudou e o que aconteceu.",
+  "book_prompt": "Qual demanda está pressionando a capacidade? Quais recursos são o limite agora? Que ajuste pequeno você testará, por quanto tempo e qual sinal observará?",
+  "lesson": "Capacidade é o que o negócio consegue realizar com os recursos disponíveis em um período, como tempo, pessoas, espaço e materiais. Quando a demanda supera essa capacidade, surgem atrasos, cansaço e queda de qualidade. Uma fotógrafa autônoma pode comparar ensaios confirmados, horas disponíveis, edição e deslocamento antes de aceitar novos trabalhos. Anote a demanda prevista, os recursos críticos e um limite prudente. Se aparecer um descompasso, teste uma mudança pequena: ajustar prazo, reduzir escopo, agrupar tarefas ou buscar apoio. Revise o efeito e aprenda.",
+  "number": 7,
+  "outcome": "Comparar demanda prevista e capacidade disponível, escolhendo um ajuste pequeno e observável para testar.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A comparação explicita o descompasso e permite testar uma resposta proporcional, aprendendo antes de fazer mudanças maiores.",
+    "options": [
+      "Aceitar tudo e compensar com esforço indefinido",
+      "Comparar demanda e recursos, escolher um ajuste pequeno e observar o efeito",
+      "Recusar todos os próximos pedidos sem analisar prazos ou escopo",
+      "Aumentar tarefas simultâneas para parecer mais rápido"
+    ],
+    "question": "Diante de uma demanda maior que a capacidade disponível, qual é uma resposta inicial adequada?"
+  },
+  "title": "Equilibre capacidade e melhoria"
+}

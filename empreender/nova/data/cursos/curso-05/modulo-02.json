@@ -1,0 +1,19 @@
+{
+  "activity": "Peça a duas pessoas que leiam sua mensagem por alguns segundos e respondam: o que você oferece, para quem e qual benefício entendeu? Ajuste os trechos que causarem interpretações diferentes.",
+  "book_prompt": "Minha mensagem principal: ____; Problema ou desejo que reconheço: ____; Benefício que entrego: ____; Evidência ou demonstração disponível: ____; Tom que quero transmitir: ____.",
+  "lesson": "Uma mensagem clara conecta problema, solução e motivo para considerar o negócio. Marca não é somente nome, logo ou estética: é também a impressão construída pela experiência e pela comunicação coerente. Imagine uma pessoa que faz ajustes de roupas em casa. Em vez de “serviços de costura”, pode explicar: “Ajustes rápidos para roupas que precisam vestir melhor, com orçamento antes do serviço”. Na prática, escreva uma mensagem principal em linguagem cotidiana, acrescente uma prova disponível e revise se o tom combina com a experiência entregue.",
+  "number": 2,
+  "outcome": "Criar uma mensagem principal que explique público, benefício e forma de entrega sem exageros.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Clareza surge quando a pessoa entende sua necessidade, o benefício oferecido e como a solução é entregue.",
+    "options": [
+      "Usar adjetivos positivos para tornar a mensagem mais atraente ao público.",
+      "Contar a história pessoal de quem empreende sem explicar o benefício.",
+      "Conectar uma necessidade do público ao benefício oferecido e à forma de entrega.",
+      "Prometer o melhor resultado para qualquer pessoa sem explicar condições."
+    ],
+    "question": "O que torna uma mensagem de valor mais clara para um pequeno negócio?"
+  },
+  "title": "Mensagem e marca: explicar o valor"
+}

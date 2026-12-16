@@ -1,0 +1,19 @@
+{
+  "activity": "Crie cinco perguntas sobre uma experiência recente do cliente, começando por “conte sobre a última vez...”. Realize duas conversas de até 20 minutos, peça exemplos e não apresente sua proposta antes do final. Depois, destaque três fatos, duas citações curtas e duas dúvidas restantes.",
+  "book_prompt": "Quem entrevistei, quando e em que contexto? Quais três fatos apareceram? Que fala ou exemplo me surpreendeu? Que pergunta fiz de modo neutro? O que ainda não sei? ____",
+  "lesson": "Entrevistas de descoberta buscam aprender sobre experiências reais, não confirmar uma ideia nem convencer alguém. Uma boa conversa começa com contexto e episódios recentes, usa perguntas abertas e pede exemplos. Uma pessoa que vende bolos por encomenda pode perguntar a clientes como escolheram um bolo na última comemoração, o que compararam e onde tiveram dificuldade, sem apresentar seu novo cardápio como resposta. Evite elogios que direcionem, perguntas com “não é verdade?” e promessas. Ao terminar, agradeça, registre frases e fatos, e marque o que permanece incerto.",
+  "number": 3,
+  "outcome": "Planejar e conduzir uma entrevista com perguntas abertas, distinguindo relato do entrevistado de interpretação própria.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Perguntas abertas sobre experiências reais favorecem relatos, em vez de conduzir a pessoa para uma resposta desejada.",
+    "options": [
+      "Descrever a solução antes de fazer qualquer pergunta",
+      "Usar perguntas abertas sobre um episódio recente e pedir exemplos",
+      "Perguntar apenas se a pessoa gostou da ideia",
+      "Oferecer uma resposta e pedir que a pessoa escolha entre duas opções"
+    ],
+    "question": "Qual prática reduz a indução em uma entrevista de descoberta?"
+  },
+  "title": "Conversas que descobrem"
+}

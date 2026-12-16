@@ -1,0 +1,19 @@
+{
+  "activity": "Revise os registros de um experimento e escreva uma decisão em três partes: evidências observadas, interpretação cautelosa e próximo passo com prazo. Compartilhe com alguém de confiança para verificar se a justificativa está clara.",
+  "book_prompt": "Com base nas evidências, decido continuar, ajustar ou interromper o quê? O que aprendi, o que ainda não sei e qual próximo passo farei até quando?",
+  "lesson": "Depois do teste, escolha entre continuar, ajustar ou interromper a próxima ação, sem tratar um resultado isolado como sentença definitiva. Uma pessoa que vende marmitas pode continuar se pedidos repetidos confirmarem a necessidade; ajustar se o público demonstrar interesse, mas pedir outro tamanho ou horário; ou interromper aquele caminho se ninguém realizar a ação combinada após revisar o teste e seus limites. Registre o que aprendeu, o que permanece incerto e qual será o próximo experimento. Interromper uma abordagem não invalida a pessoa nem impede uma nova hipótese.",
+  "number": 7,
+  "outcome": "Produzir uma decisão justificada por evidências, distinguindo o que foi aprendido, o que permanece incerto e o próximo passo entre continuar, ajustar ou interromper.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Uma decisão responsável conecta os registros à interpretação, reconhece incertezas e define uma ação seguinte.",
+    "options": [
+      "Continuar automaticamente, independentemente dos resultados observados no teste",
+      "Escolher continuar, ajustar ou interromper com evidências, incertezas e próximo passo",
+      "Descartar registros porque o primeiro teste foi pequeno",
+      "Concluir que uma resposta representa todo o mercado"
+    ],
+    "question": "Qual é uma boa decisão após um primeiro teste?"
+  },
+  "title": "Decisão baseada em evidências"
+}

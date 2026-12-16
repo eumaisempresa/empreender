@@ -1,0 +1,19 @@
+{
+  "activity": "Crie duas ofertas simples para a mesma solução, por exemplo avulsa e pacote. Descreva entrega, preço experimental e condição de teste. Apresente-as a cinco pessoas do público e registre qual escolheriam, por quê e se avançariam para uma compra real.",
+  "book_prompt": "A fonte de receita que vou testar é ____. O cliente recebe ____. Minha hipótese de preço ou formato é ____. Vou observar como sinal: interesse, decisão de compra, pagamento ou outro indicador: ____.",
+  "lesson": "Fonte de receita é o modo como o negócio recebe valor, como venda unitária, pacote, assinatura, comissão ou serviço sob medida. A escolha deve combinar o que o cliente considera valioso com o que o negócio consegue entregar. Uma profissional que faz aulas de reforço pode testar aula avulsa e um pacote de quatro encontros, sem concluir ainda qual formato funcionará melhor. Liste custos e limites antes de definir preço. Trate preço e formato como hipóteses: explique o que está incluído, teste com poucas pessoas e observe interesse, dúvidas e pagamentos efetivamente realizados.",
+  "number": 5,
+  "outcome": "Propor uma ou mais fontes de receita e definir uma hipótese de preço ou formato para testar com clareza sobre o que é entregue.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "A opção 2 explicita a oferta, mantém preço e formato como teste e define um sinal observável, sem garantir receita.",
+    "options": [
+      "Definir o maior preço possível para a oferta e tratá-lo como decisão definitiva desde o início.",
+      "Copiar o preço de um concorrente próximo, sem investigar diferenças na entrega ou no público.",
+      "Descrever a entrega, propor preço e formato experimentais e indicar qual comportamento será observado.",
+      "Escolher uma assinatura para a oferta, supondo que ela sempre garanta receita recorrente ao negócio."
+    ],
+    "question": "O que caracteriza uma hipótese de receita bem formulada?"
+  },
+  "title": "Fontes de receita"
+}

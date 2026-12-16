@@ -1,0 +1,31 @@
+{
+  "activity": "Liste três tipos de dados e três ativos criativos do projeto. Para cada um, anote finalidade, quem precisa acessar, onde ficará, qual autorização ou regra precisa ser confirmada e uma proteção simples.",
+  "book_prompt": "Mapa de cuidado: dado ou ativo; origem; finalidade; quem acessa; onde é guardado; prazo ou permissão a confirmar; risco percebido; proteção adotada.",
+  "lesson": "Dados são informações sobre pessoas ou operações; propriedade intelectual envolve criações, marcas, textos, imagens, códigos e outros ativos, conforme o caso. Uma pequena loja virtual que coleta nome, endereço e preferências precisa saber por que coleta, quem acessa, por quanto tempo guarda e como corrige ou elimina informações quando aplicável. Também deve registrar a origem e as permissões de imagens e fontes. Na prática, reduza a coleta ao necessário, proteja acessos, organize autorizações e confirme responsabilidades em fontes oficiais ou com especialistas.",
+  "number": 4,
+  "outcome": "Criar um inventário inicial de dados e ativos, com finalidade, acesso, retenção ou permissão a confirmar e medida de proteção.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Finalidade, minimização, acesso controlado e permissões verificadas reduzem riscos, sem presumir que todo uso seja permitido.",
+    "options": [
+      "Coletar o máximo possível para usar em qualquer campanha futura.",
+      "Copiar imagens encontradas na internet porque estão visíveis.",
+      "Definir finalidade, limitar acesso, registrar permissões e revisar retenção e origem.",
+      "Compartilhar senhas com toda a equipe para facilitar o trabalho."
+    ],
+    "question": "Qual prática demonstra cuidado responsável com dados e criações?"
+  },
+  "title": "Proteja dados e criações",
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
+}

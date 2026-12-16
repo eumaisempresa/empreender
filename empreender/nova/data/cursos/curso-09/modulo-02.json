@@ -1,0 +1,31 @@
+{
+  "activity": "Desenhe uma checklist com oito itens possíveis para seu projeto. Marque cada um como “confirmar”, “em andamento” ou “não aplicável por enquanto”, indicando a fonte que validará a marcação.",
+  "book_prompt": "Checklist do meu contexto: atividade e local; item a verificar; órgão ou fonte; documento ou condição; prazo; custo informado; status; próxima ação.",
+  "lesson": "Obrigações e licenças formam uma lista dependente da atividade, do endereço, da estrutura e do momento. Uma cozinha que prepara refeições para entrega pode ter perguntas diferentes de uma pessoa que presta design remotamente. Em vez de presumir exigências, separe itens a verificar: cadastro, uso do local, segurança, saúde, meio ambiente, publicidade e registros operacionais, quando pertinentes. Para cada item, anote órgão responsável, condição, prazo, custo informado, evidência necessária e status. Confirme tudo em fontes oficiais ou com profissional habilitado.",
+  "number": 2,
+  "outcome": "Construir uma checklist priorizada, distinguindo itens confirmados, pendentes e não aplicáveis com justificativa provisória.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Esses campos permitem verificar contexto, atualidade e próximos passos, sem tratar uma lista como universal.",
+    "options": [
+      "Somente o nome da licença, sem indicar quem confirma a exigência.",
+      "Apenas uma estimativa de custo baseada em outro município.",
+      "Item, órgão ou fonte, condição aplicável, status, data da verificação e próxima ação.",
+      "Uma lista fixa que será usada igualmente por toda atividade e cidade."
+    ],
+    "question": "Qual registro torna uma checklist de licenças mais confiável?"
+  },
+  "title": "Monte sua lista de obrigações e licenças",
+  "references": [
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
+}

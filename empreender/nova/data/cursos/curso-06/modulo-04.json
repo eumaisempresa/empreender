@@ -1,0 +1,19 @@
+{
+  "activity": "Crie uma proposta de uma página para uma solução sua. Inclua: problema ou objetivo do cliente, entrega, escopo e exclusões, prazo, investimento, forma de decisão e canal para dúvidas. Peça a alguém que identifique qualquer trecho confuso.",
+  "book_prompt": "A necessidade que minha proposta atende é ____; a entrega inclui ____; não inclui ____; prazo: ____; investimento: ____; próximo passo: ____; dúvida que preciso esclarecer: ____.",
+  "lesson": "Uma proposta clara conecta a necessidade entendida à solução, ao escopo, ao valor e aos próximos passos. Valor não é apenas preço: é a utilidade percebida naquela situação, explicada sem exagero. Por exemplo, uma designer que cria cardápios para um restaurante pequeno pode apresentar o que será entregue, quantas revisões estão incluídas, prazo, investimento e como começar. Use linguagem acessível, destaque o que fica de fora e convide a pessoa a tirar dúvidas antes de decidir.",
+  "number": 4,
+  "outcome": "Montar uma proposta breve que relacione necessidade, entrega, limites, investimento e próximo passo.",
+  "quiz": {
+    "answer_index": 0,
+    "explanation": "A conexão entre necessidade, entrega e limites ajuda o cliente a avaliar utilidade e decidir com clareza.",
+    "options": [
+      "Ligar a entrega à necessidade e informar escopo, limites e próximo passo.",
+      "Listar características da oferta sem explicar sua utilidade para o cliente.",
+      "Ocultar itens não incluídos para reduzir perguntas antes da decisão.",
+      "Mostrar somente o preço e deixar o restante para depois."
+    ],
+    "question": "Qual item torna uma proposta mais conectada ao valor para o cliente?"
+  },
+  "title": "Proposta que conecta valor"
+}

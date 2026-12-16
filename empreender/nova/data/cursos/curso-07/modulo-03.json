@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha uma tarefa com erros ou diferenças frequentes. Faça uma lista de até oito itens indispensáveis, teste-a em duas execuções e marque quais itens ajudaram ou precisam de outra redação.",
+  "book_prompt": "Qual tarefa precisa de um padrão mínimo? Quais itens não podem ser esquecidos? Como você saberá se o padrão reduziu dúvidas, erros ou variação?",
+  "lesson": "Um padrão de execução é um acordo simples sobre como realizar uma tarefa, mantendo espaço para julgamento quando a situação mudar. Ele ajuda a reduzir erros e variação, não a controlar cada movimento. Em uma pequena loja on-line, o padrão de envio pode incluir conferir produto e quantidade, proteger a embalagem, inserir identificação do pedido e registrar a postagem. Escreva apenas o que é importante para a qualidade e a segurança da entrega. Depois, revise o padrão quando surgir um erro ou uma melhoria comprovada.",
+  "number": 3,
+  "outcome": "Criar um padrão curto para uma tarefa e usá-lo como lista de conferência durante uma execução.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "O padrão deve registrar o mínimo relevante, ser compreensível e melhorar quando a experiência revelar uma necessidade.",
+    "options": [
+      "Um documento longo que descreve todas as situações imagináveis",
+      "Uma lista curta do indispensável, testada e revisada com base na prática",
+      "Uma instrução fixa que nunca deve mudar, mesmo após novos problemas",
+      "Uma preferência pessoal que não precisa ser compartilhada com ninguém"
+    ],
+    "question": "O que caracteriza um bom padrão de execução para uma tarefa repetida?"
+  },
+  "title": "Registre o jeito combinado"
+}

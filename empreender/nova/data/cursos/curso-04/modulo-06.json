@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha um experimento em andamento e monte uma planilha simples com data, ação esperada, ação observada, quantidade e observações de contexto. Revise ao final do período definido.",
+  "book_prompt": "Qual comportamento está ligado à minha hipótese? Como vou contar ou descrever esse comportamento, em qual período e quais limitações podem afetar a leitura?",
+  "lesson": "Métrica de validação é uma medida ligada ao comportamento relevante para a hipótese, não apenas um número chamativo. Para uma pequena banca de produtos de higiene reutilizáveis, visualizações podem indicar alcance, mas pedidos de informação, respostas completas ou encomendas podem ensinar mais sobre intenção de uso. Defina o que contará, em qual período e como interpretará o resultado. Registre também contexto e limitações: poucos contatos, canal novo ou mensagem confusa podem afetar a leitura. Métricas apoiam decisões; não transformam automaticamente um resultado em verdade geral.",
+  "number": 6,
+  "outcome": "Selecionar uma métrica comportamental relacionada à hipótese, definir sua forma de registro e interpretar o resultado considerando contexto e limitações.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A ação combinada, como pedir ou reservar, é um comportamento diretamente relacionado à hipótese de interesse, embora ainda precise de contexto.",
+    "options": [
+      "Quantidade de cores escolhidas para o logotipo da marca",
+      "Número de pessoas que fizeram a ação combinada, como pedir",
+      "Quantidade de horas gastas planejando a ideia do negócio",
+      "Número de seguidores sem registrar nenhuma ação posterior"
+    ],
+    "question": "Qual medida tende a estar mais próxima de uma hipótese sobre intenção de compra?"
+  },
+  "title": "Métricas de validação"
+}

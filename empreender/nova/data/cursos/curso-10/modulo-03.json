@@ -1,0 +1,36 @@
+{
+  "activity": "Use IA para um rascunho de baixo risco, remova dados sensíveis, compare a resposta com suas informações e marque correções.",
+  "book_prompt": "Em qual tarefa a IA será apoio? Que dados retiro? O que verifico? Quem revisa? Que limite impede uso automático?",
+  "lesson": "A inteligência artificial pode organizar ideias, criar rascunhos ou comparar alternativas, mas não substitui julgamento e revisão. Supervisão é conferir o resultado; privacidade é não inserir dados pessoais ou confidenciais sem necessidade; verificação é checar fatos, cálculos e tom. Exemplo: uma loja de costura pode pedir descrições de serviços, revisar medidas e preços e adaptar a linguagem. Na prática, use dados fictícios ou mínimos, peça tarefa delimitada e mantenha a decisão final com você.",
+  "number": 3,
+  "outcome": "Usar IA em tarefa delimitada, com dados minimizados, revisão humana e verificação antes do uso.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Essa prática reduz exposição de dados e mantém responsabilidade humana.",
+    "options": [
+      "Enviar dados completos e publicar o resultado sem revisão.",
+      "Usar dados mínimos, delimitar a tarefa e conferir o resultado.",
+      "Aceitar a resposta porque parece clara e bem escrita.",
+      "Deixar a IA decidir preços e prioridades sem supervisão."
+    ],
+    "question": "Qual prática combina supervisão, privacidade e verificação?"
+  },
+  "title": "IA como apoio prático",
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
+}

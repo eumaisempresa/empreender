@@ -1,0 +1,19 @@
+{
+  "activity": "Escreva duas versões da proposta de valor. Mostre-as a três pessoas do público e pergunte qual necessidade e resultado elas identificaram. Revise a frase com base no que foi compreendido, não apenas no que você pretendia dizer.",
+  "book_prompt": "Minha proposta de valor: para [público] que [necessidade ou situação], ofereço [solução], para possibilitar [resultado]. O que já sei e o que ainda preciso testar?",
+  "lesson": "Proposta de valor é uma frase clara que conecta uma necessidade relevante, um resultado desejado e a solução oferecida. Ela não é apenas o nome do produto nem uma promessa de sucesso. Uma pequena oficina de costura pode oferecer ajustes de roupas com retirada e devolução combinadas, ajudando pessoas com pouco tempo a vestir peças que já possuem. Para praticar, complete: “Para [público] que enfrenta [necessidade], ofereço [solução], para possibilitar [resultado]”. Em seguida, peça a alguém do público que repita com suas palavras o que entendeu.",
+  "number": 2,
+  "outcome": "Formular uma proposta de valor que relacione público, necessidade, solução e resultado desejado sem prometer o que ainda não foi validado.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "A opção 2 conecta público, necessidade, solução e resultado, além de indicar que preferências ainda são hipóteses a testar.",
+    "options": [
+      "Um aplicativo inovador para qualquer pessoa, com promessa ampla e nenhuma necessidade definida.",
+      "Bolos muito saborosos, considerados os melhores da cidade, sem explicar público ou necessidade atendida.",
+      "Para famílias que buscam lanche da tarde, ofereço kits de bolo caseiro e testarei sabores e tamanhos.",
+      "Vendo bolos porque acredito que ninguém recusará sobremesa, sem explicar valor ou hipótese."
+    ],
+    "question": "Qual frase apresenta uma proposta de valor mais completa e testável?"
+  },
+  "title": "Proposta de valor"
+}

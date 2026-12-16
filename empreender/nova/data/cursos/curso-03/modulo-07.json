@@ -1,0 +1,19 @@
+{
+  "activity": "Use uma folha dividida nos blocos do curso e preencha cada um com frases curtas. Marque fatos, hipóteses e dúvidas com símbolos diferentes. Peça a alguém que explique o modelo com suas palavras e revise um ponto que ficou incoerente ou incompreensível.",
+  "book_prompt": "Meu modelo em uma página: público e problema ____; proposta de valor ____; diferenciação ____; canais e relacionamento ____; receitas ____; recursos, parceiros e custos ____. Hipótese prioritária e próximo teste: ____.",
+  "lesson": "Um modelo de negócio em uma página reúne escolhas conectadas e hipóteses que ainda precisam de evidência. Inclua público e problema, proposta de valor, diferenciação, canais e relacionamento, receitas, recursos, parceiros e custos. O objetivo não é produzir um plano perfeito, mas tornar o raciocínio visível para escolher o próximo teste. Por exemplo, uma pessoa que vende refeições congeladas pode ligar um público específico a um cardápio piloto, um canal de encomendas, um formato de pagamento e uma capacidade semanal realista. Revise contradições e destaque qual hipótese é mais arriscada.",
+  "number": 7,
+  "outcome": "Preencher uma visão de uma página do modelo de negócio, conectando escolhas e priorizando uma hipótese para o próximo teste.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "A opção 2 mostra que o modelo serve para tornar escolhas e hipóteses visíveis e orientar testes, não para garantir resultados.",
+    "options": [
+      "Garantir lucro futuro antes de qualquer teste, usando o modelo como prova de viabilidade do negócio.",
+      "Substituir conversas e observações com clientes por um modelo preenchido e aparentemente completo.",
+      "Organizar escolhas e hipóteses conectadas, identificar contradições e orientar o próximo aprendizado.",
+      "Registrar somente o produto no modelo, deixando canais, custos e demais elementos para depois."
+    ],
+    "question": "Qual é a finalidade principal de um modelo de negócio em uma página no início de um projeto?"
+  },
+  "title": "Modelo de negócio em uma página"
+}

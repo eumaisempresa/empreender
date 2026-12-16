@@ -1,0 +1,19 @@
+{
+  "activity": "Prepare cinco perguntas abertas e converse com duas pessoas que possam enfrentar o problema. Peça autorização para anotar, agradeça o tempo e faça um resumo sem identificar dados desnecessários.",
+  "book_prompt": "O que a pessoa disse? O que ela fez? Que necessidade ou barreira apareceu? O que é observação e o que é minha interpretação?",
+  "lesson": "Testar com clientes exige curiosidade, respeito e registro fiel. Uma pequena confeiteira pode convidar pessoas a provar uma opção de bolo em uma conversa curta, explicando que está aprendendo e que não há obrigação de comprar. Faça perguntas abertas sobre a situação atual, peça autorização para anotar e observe ações além de opiniões. Não pressione, não conduza respostas e proteja dados pessoais desnecessários. Ao final, separe frases, comportamentos e interpretações. A comparação entre relatos ajuda a perceber padrões, sem transformar uma conversa em certeza sobre todo o público.",
+  "number": 4,
+  "outcome": "Conduzir uma interação de teste com consentimento, perguntas abertas e registro separado de falas, comportamentos e interpretações.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Consentimento, perguntas abertas e separação entre observação e interpretação tornam o teste mais respeitoso e útil.",
+    "options": [
+      "Pressionar a pessoa para comprar, pois isso gera uma resposta clara",
+      "Fazer perguntas abertas, pedir consentimento e registrar falas e comportamentos separadamente",
+      "Explicar a resposta desejada antes de perguntar",
+      "Anotar apenas elogios para proteger a ideia"
+    ],
+    "question": "Qual conduta é mais adequada em um teste com clientes?"
+  },
+  "title": "Teste com clientes"
+}

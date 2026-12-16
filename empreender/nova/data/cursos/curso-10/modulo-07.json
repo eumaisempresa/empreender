@@ -1,0 +1,36 @@
+{
+  "activity": "Divida 90 dias em três ciclos de 30. Para cada ciclo, escolha experimento, recursos, sinal e data de revisão; retire o que exceder sua capacidade.",
+  "book_prompt": "Qual prioridade? Que experimento testa qual hipótese? Que recursos e limites existem? Quem age? Que sinais indicam continuar, ajustar ou pausar? Quando reviso?",
+  "lesson": "Um plano de 90 dias transforma intenção em experimentos priorizados, sem fingir que o futuro é certo. Escolha ações ligadas a uma hipótese, estime recursos e defina sinais para continuar, ajustar ou pausar. Exemplo: uma professora de reforço pode testar oficina para pequeno grupo e registrar inscrições, presença, dúvidas e esforço de preparação. Na prática, organize o plano por semanas, inclua responsáveis e limites, reserve revisões e trate resultados como aprendizado, não como promessa.",
+  "number": 7,
+  "outcome": "Montar plano de 90 dias com prioridades, experimentos, recursos, responsáveis, sinais e revisões.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "O plano orienta ação e aprendizado com limites e revisão baseada em sinais.",
+    "options": [
+      "Listar muitas ações sem responsáveis, sinais ou datas de revisão.",
+      "Prometer resultados garantidos sem testar hipóteses ou limites.",
+      "Definir prioridades, experimentos, recursos, sinais e revisões periódicas.",
+      "Comprar todas as ferramentas antes de validar necessidades e capacidade."
+    ],
+    "question": "O que não pode faltar em um plano de crescimento de 90 dias?"
+  },
+  "title": "Plano de crescimento de 90 dias",
+  "references": [
+    {
+      "label": "MCTI — Plano Brasileiro de Inteligência Artificial",
+      "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial",
+      "description": "Plano brasileiro de IA 2024–2028, com eixos de inovação, governança, segurança e direitos."
+    },
+    {
+      "label": "ANPD — Guia de segurança para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Guia orientativo com medidas e práticas de segurança da informação para agentes pequenos."
+    },
+    {
+      "label": "Planalto — Lei Geral de Proteção de Dados (Lei nº 13.709/2018)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "description": "Texto legal oficial da LGPD, incluindo princípios e obrigações aplicáveis ao tratamento de dados."
+    }
+  ]
+}

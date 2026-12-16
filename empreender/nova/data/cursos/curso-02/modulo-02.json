@@ -1,0 +1,19 @@
+{
+  "activity": "Escolha uma pessoa próxima do público que imagina atender. Peça que conte a última vez em que realizou a tarefa relacionada ao problema. Anote sequência, local, tempo aproximado, ferramentas usadas, dificuldades e desfecho; não proponha sua solução durante o relato.",
+  "book_prompt": "Que tarefa meu cliente tenta realizar? Em qual situação ela acontece? O que costuma dificultar? Que resultado a pessoa considera bom o bastante? Quais partes são fatos relatados e quais são minhas interpretações? ____",
+  "lesson": "A tarefa do cliente é o que a pessoa tenta realizar, resolver ou avançar em uma situação concreta; não é apenas uma característica demográfica. O contexto inclui tempo, lugar, recursos, restrições e emoções que influenciam a escolha. Uma costureira autônoma, por exemplo, pode tentar enviar orçamentos rapidamente entre atendimentos, usando apenas o celular e internet instável. Em vez de perguntar somente o que ela gostaria de comprar, observe como faz hoje, o que dificulta o processo e qual resultado considera suficiente. Registre fatos separados das suas interpretações.",
+  "number": 2,
+  "outcome": "Formular uma tarefa do cliente como ação e contexto, identificando ao menos uma restrição e um resultado desejado.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "Pedir o relato de um episódio real ajuda a compreender a tarefa, a situação e o comportamento sem sugerir uma resposta.",
+    "options": [
+      "Você compraria minha solução se ela fosse realmente barata?",
+      "Qual é sua idade e qual é sua profissão atual?",
+      "Conte como resolveu isso na última vez, passo a passo",
+      "Você concorda que esse problema é urgente para você?"
+    ],
+    "question": "Qual pergunta explora melhor a tarefa e o contexto do cliente?"
+  },
+  "title": "Tarefas no contexto real"
+}

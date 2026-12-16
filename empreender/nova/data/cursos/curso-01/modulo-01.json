@@ -1,0 +1,19 @@
+{
+  "activity": "Em uma folha, preencha os campos do rascunho e escolha uma ação que caiba nos próximos sete dias, como conversar com três pessoas do público imaginado, observar uma rotina ou preparar uma pequena amostra. Defina antecipadamente o que contará como aprendizado observável.",
+  "book_prompt": "Raio-X inicial do empreendimento — ideia: ____; público: ____; estágio atual: ____; fatos e evidências já observados: ____; recursos disponíveis: ____; limites: ____; hipóteses principais: ____; decisão provisória: ____; próximo passo em 7 dias: ____; sinal observável de aprendizado: ____.",
+  "lesson": "Todo projeto começa com uma fotografia honesta do momento atual. Registre o que você imagina, para quem seria, em que estágio está e quais fatos já observou. Diferencie evidência de opinião: uma conversa registrada é evidência; dizer que muitas pessoas comprariam é uma hipótese. Anote também recursos e limites, pois eles orientam escolhas possíveis. Exemplo: quem pensa em vender marmitas pode listar equipamentos disponíveis, tempo para cozinhar e o que ouviu de potenciais clientes. Termine com uma ação de sete dias e um sinal observável de aprendizado.",
+  "number": 1,
+  "outcome": "Ao final, o aluno produz um ponto de partida preenchido, distinguindo fatos, recursos, limites e hipóteses, com uma ação de sete dias e um sinal observável de aprendizado.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "A conversa registrada descreve algo observado. As demais alternativas apresentam previsões, opiniões ou afirmações ainda não verificadas.",
+    "options": [
+      "“Muitas pessoas vão comprar” é uma previsão, não uma evidência.",
+      "“Conversei com quatro pessoas; duas relataram dificuldade com marmitas no horário” é uma evidência registrada.",
+      "“O preço será aceito” é uma hipótese ainda não verificada.",
+      "“Meu produto será o melhor” é uma opinião, não uma observação."
+    ],
+    "question": "Qual registro separa melhor uma hipótese de uma evidência no ponto de partida?"
+  },
+  "title": "Meu ponto de partida"
+}

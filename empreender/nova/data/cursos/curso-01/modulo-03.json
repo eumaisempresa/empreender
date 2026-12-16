@@ -1,0 +1,19 @@
+{
+  "activity": "Pegue um problema descrito no módulo anterior e desenhe três colunas: situação ou possível causa, consequência percebida e solução aparente. Preencha com base no que sabe e marque com ‘a confirmar’ tudo que ainda não foi observado.",
+  "book_prompt": "Na situação escolhida, qual pode ser a causa ou dificuldade central, qual é o sintoma ou consequência e qual solução aparente alguém sugeriria? O que ainda precisa ser confirmado? ____.",
+  "lesson": "A dor é a dificuldade vivida; o sintoma é um sinal ou consequência; a solução aparente é uma resposta que alguém já imagina. Separar os três evita tratar apenas a superfície. Exemplo: em uma pequena feira, o sintoma pode ser o cliente desistir da compra; a dor pode ser não conseguir comparar preços com rapidez; uma solução aparente seria criar um cartaz. Pergunte ‘o que acontece antes?’ e ‘o que a pessoa tenta fazer?’. Trate cada resposta como hipótese até observar ou conversar com pessoas.",
+  "number": 3,
+  "outcome": "Ao final, o aluno classifica uma situação em causa possível, consequência observada e solução aparente, indicando o que ainda precisa investigar.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "O formulário é uma resposta possível. A necessidade e as situações vividas descrevem a dor ou seus sinais, não uma solução já escolhida.",
+    "options": [
+      "A cliente perde o evento porque o ajuste da roupa não fica pronto.",
+      "A cliente precisa acompanhar um prazo seguro para receber o ajuste.",
+      "Criar um formulário on-line para solicitar e acompanhar ajustes.",
+      "A cliente procura costureira e pergunta se o prazo combinado será cumprido."
+    ],
+    "question": "Em um serviço de costura, qual opção é mais provavelmente uma solução aparente, e não a dor em si?"
+  },
+  "title": "Dor versus sintoma"
+}

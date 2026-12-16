@@ -1,0 +1,19 @@
+{
+  "activity": "Em uma folha, desenhe o caminho de uma pessoa desde o primeiro contato até o acompanhamento após a entrega. Para cada etapa, anote uma ação sua, uma dúvida provável do cliente e um registro simples que possa fazer sem custo.",
+  "book_prompt": "Meu ponto de partida comercial: negócio: ____; público: ____; jornada atual: ____; evidência observada: ____; fato confirmado: ____; decisão tomada: ____; recurso disponível: ____; limite atual: ____; próximo passo em 7 dias: ____; sinal de avanço: ____.",
+  "lesson": "A jornada comercial é o caminho entre uma pessoa descobrir sua solução e decidir continuar com você. Ela pode incluir descoberta, conversa, diagnóstico, proposta, decisão, entrega e acompanhamento. Não é uma escada igual para todos: alguém pode precisar de mais tempo ou voltar a uma etapa. Por exemplo, uma costureira que oferece ajustes pode registrar como clientes chegam, que perguntas fazem, quando aprovam o serviço e como recebem o retorno. Desenhe esse caminho com palavras simples e escolha um ponto para observar nesta semana.",
+  "number": 1,
+  "outcome": "Descrever as principais etapas da própria jornada comercial e indicar um sinal observável para acompanhar em cada etapa.",
+  "quiz": {
+    "answer_index": 0,
+    "explanation": "Mapear etapas e sinais observáveis permite aprender onde as pessoas avançam, param ou precisam de mais clareza.",
+    "options": [
+      "Registrar etapas, dúvidas e sinais observáveis do contato até o acompanhamento",
+      "Oferecer desconto em todas as etapas, mesmo sem conhecer a necessidade",
+      "Pular o diagnóstico para chegar rapidamente ao preço",
+      "Usar exatamente o mesmo roteiro para qualquer pessoa"
+    ],
+    "question": "Qual prática ajuda mais a entender a jornada comercial de um pequeno negócio?"
+  },
+  "title": "Jornada comercial"
+}

@@ -1,0 +1,19 @@
+{
+  "activity": "Liste cinco perguntas recebidas ou observadas em conversas. Escolha uma, crie um conteúdo de até um minuto ou uma página e peça a alguém do público para apontar a parte mais útil e a parte confusa.",
+  "book_prompt": "Dúvida que vou responder: ____; Para quem o conteúdo é útil: ____; Formato escolhido: ____; Próximo passo sugerido: ____; Retorno recebido: ____.",
+  "lesson": "Conteúdo útil responde dúvidas, reduz inseguranças ou ajuda alguém a dar um próximo passo antes de comprar. Ele não precisa ser sofisticado nem diário. Uma pequena profissional de alimentação pode publicar uma lista simples de cuidados para transportar marmitas, explicando o que consegue oferecer e onde sua orientação termina. O conceito central é utilidade para um público específico. Na prática, escolha uma dúvida real, produza uma resposta curta em texto, áudio ou vídeo e convide as pessoas a dizerem se aquilo ajudou ou que dúvida ficou.",
+  "number": 3,
+  "outcome": "Produzir uma peça de conteúdo que responda a uma dúvida real do público e indique um próximo passo adequado.",
+  "quiz": {
+    "answer_index": 2,
+    "explanation": "A utilidade começa por uma necessidade concreta do público e pode ser aprimorada com retorno observado.",
+    "options": [
+      "Escolher um formato da moda, mesmo sem saber se o público o utiliza.",
+      "Publicar somente ofertas, pois todo conteúdo deve vender imediatamente.",
+      "Responder uma dúvida real de um público definido e observar a reação.",
+      "Repetir conteúdos de outras marcas sem adaptar ao próprio contexto."
+    ],
+    "question": "Qual é o melhor ponto de partida para criar conteúdo útil?"
+  },
+  "title": "Conteúdo útil antes da venda"
+}

@@ -1,0 +1,19 @@
+{
+  "activity": "Faça uma tabela com três canais possíveis. Para cada um, registre onde o público o utiliza, qual objetivo atende, quanto tempo exige e como você observará sinais de interesse. Escolha os dois mais viáveis.",
+  "book_prompt": "Canal principal: ____; Canal de apoio: ____; Público usa esses canais para: ____; Objetivo de cada canal: ____; Capacidade semanal disponível: ____; Sinal a observar: ____.",
+  "lesson": "Canal é o meio pelo qual a mensagem chega às pessoas, como conversa presencial, WhatsApp, rede social, e-mail, parceria local ou página própria. A melhor escolha depende de onde o público busca informação, do objetivo e da capacidade de manter o canal. Uma pequena loja de conserto de bicicletas pode priorizar indicação de clientes, WhatsApp e parceria com um condomínio, em vez de tentar estar em todas as redes. Na prática, selecione um canal principal e um de apoio, defina sua finalidade e teste por um período curto.",
+  "number": 4,
+  "outcome": "Justificar a escolha de até dois canais relacionando público, objetivo e capacidade de manutenção.",
+  "quiz": {
+    "answer_index": 1,
+    "explanation": "Um canal é adequado quando há compatibilidade entre público, finalidade e recursos disponíveis para mantê-lo.",
+    "options": [
+      "Seguir a quantidade de canais usada por outras empresas do mesmo setor.",
+      "Combinar hábitos do público, objetivo do negócio e capacidade real de manutenção.",
+      "Prometer que um canal escolhido sempre gera vendas rápidas para o negócio.",
+      "Escolher uma ferramenta preferida sem relacioná-la ao público ou ao objetivo."
+    ],
+    "question": "Qual critério é mais adequado para escolher um canal de marketing?"
+  },
+  "title": "Escolha de canais: foco possível"
+}
