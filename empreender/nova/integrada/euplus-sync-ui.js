@@ -65,6 +65,22 @@
     function optOut() { generation += 1; activeIdentity = null; optedIn = false; conflict = null; if (timer) { clearTimeout(timer); timer = null; } if (client && typeof client.setOptIn === 'function' && client.isOptedIn && client.isOptedIn()) client.setOptIn(false); }
     function enqueue(fn) { var run = queue.then(fn, fn); queue = run.catch(function () {}); return run; }
     function conflictError(message, state, rev) { return Object.assign(new Error(message), { conflict: true, state: clone(state || {}), revision: rev }); }
+    function currentGeneration(g) { return !closed && g === generation && optedIn; }
+    function guardedReplaceState(state, g) {
+      if (!currentGeneration(g) || typeof o.replaceState !== 'function') return Promise.resolve({ stale: true });
+      var result;
+      try {
+        // The adapter contract must check this guard immediately before mutating state.
+        result = o.replaceState(clone(state), function () { return currentGeneration(g); });
+      } catch (error) {
+        return Promise.reject(error);
+      }
+      return Promise.resolve(result).then(function (ok) {
+        if (!currentGeneration(g)) return { stale: true };
+        if (ok === false) throw new Error('O andamento remoto não foi aplicado.');
+        return { applied: true };
+      });
+    }
     function saveSnapshot(snapshot, expected) {
       requireOptIn(); var sent = clone(snapshot), g = generation;
       return Promise.resolve(client.saveLearningState(sent, expected)).then(function (result) {
@@ -87,8 +103,8 @@
         revision = found ? (remote.revision || 0) : 0;
         if (found && !hasGenuineLearningState(local)) {
           if (typeof o.replaceState !== 'function') return Promise.reject(new Error('Restauração local indisponível.'));
-          return Promise.resolve(o.replaceState(remoteState)).then(function (ok) {
-            if (ok === false) throw new Error('O andamento remoto não foi aplicado.');
+          return guardedReplaceState(remoteState, g).then(function (result) {
+            if (result.stale) return result;
             return { restored: true, saved: true, revision: revision, courses: getCourses().length };
           });
         }
@@ -105,7 +121,8 @@
       if (choice === 'remote') {
         if (!same(current, c.localState)) return Promise.reject(new Error('O andamento local mudou; escolha novamente.'));
         if (typeof o.replaceState !== 'function') return Promise.reject(new Error('Restauração local indisponível.'));
-        return Promise.resolve(o.replaceState(c.remoteState)).then(function (ok) { if (ok === false) throw new Error('O andamento remoto não foi aplicado.'); conflict = null; return { choice: 'remote' }; });
+        var g = generation;
+        return guardedReplaceState(c.remoteState, g).then(function (result) { if (result.stale) return result; conflict = null; return { choice: 'remote' }; });
       }
       if (choice !== 'local') return Promise.reject(new Error('Escolha local ou remoto.'));
       return enqueue(function () { return saveSnapshot(localState(), c.remoteRevision).then(function (result) { conflict = null; return { choice: 'local', revision: result.revision }; }); });
@@ -217,7 +234,8 @@
       if (!validEmail(email)) return say('Confira o endereço de e-mail.', true);
       if (!client || !client.isEnabled) return say('Acesso não configurado nesta cópia.', true);
       say('Enviando o código…');
-      client.requestCourseAccessCode(email).then(function () { verifiedEmail = email; verifyForm.hidden = false; sendForm.hidden = true; say('Código enviado. Digite o código recebido para liberar o acesso.'); }).catch(function (e) { say('Não foi possível enviar o código: ' + errorText(e), true); });
+      var operationEpoch = accessEpoch;
+      client.requestCourseAccessCode(email).then(function () { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; verifiedEmail = email; verifyForm.hidden = false; sendForm.hidden = true; say('Código enviado. Digite o código recebido para liberar o acesso.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Não foi possível enviar o código: ' + errorText(e), true); });
     });
     verifyForm.addEventListener('submit', function (event) {
       event.preventDefault(); var code = text(verifyForm.elements.code.value, 12).replace(/\s/g, '');
@@ -243,16 +261,16 @@
         if (!validAccessOperation(operationEpoch)) return;
         activateAccount(r, true);
         if (!registerForm.elements.materialsOptIn.checked) return;
-        return client.setContactMaterialsConsent(true).then(function () { say('Conta criada. Preferência registrada; envios ainda não estão configurados.'); }).catch(function (e) { say('Conta criada; não foi possível registrar a preferência: ' + errorText(e), true); });
-      }).catch(function (e) { say('Não foi possível concluir o cadastro: ' + errorText(e), true); });
+        return client.setContactMaterialsConsent(true).then(function () { if (validAccessOperation(operationEpoch)) say('Conta criada. Preferência registrada; envios ainda não estão configurados.'); }).catch(function (e) { if (validAccessOperation(operationEpoch)) say('Conta criada; não foi possível registrar a preferência: ' + errorText(e), true); });
+      }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Não foi possível concluir o cadastro: ' + errorText(e), true); });
     });
     panel.querySelector('[data-action="resume"]').addEventListener('click', resumeAccount);
-    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var consent = panel.querySelector('[data-news]').checked; say('Salvando sua preferência…'); client.setContactMaterialsConsent(consent).then(function () { say(consent ? 'Autorização registrada; envios ainda não estão configurados.' : 'Autorização removida.'); }).catch(function (e) { say('Preferência não salva: ' + errorText(e), true); }); });
+    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var consent = panel.querySelector('[data-news]').checked, operationEpoch = accessEpoch; say('Salvando sua preferência…'); client.setContactMaterialsConsent(consent).then(function () { if (validAccessOperation(operationEpoch)) say(consent ? 'Autorização registrada; envios ainda não estão configurados.' : 'Autorização removida.'); }).catch(function (e) { if (validAccessOperation(operationEpoch)) say('Preferência não salva: ' + errorText(e), true); }); });
     panel.querySelector('[data-action="logout"]').addEventListener('click', function () {
       invalidateAccess('Você saiu da conta. Informe o e-mail para receber um novo código.');
     });
-    panel.querySelector('[data-action="keep-local"]').addEventListener('click', function () { say('Salvando andamento deste dispositivo…'); coordinator.resolveConflict('local').then(function () { conflictBox.hidden = true; say('Andamento deste dispositivo salvo na conta.'); }).catch(function (e) { say('Não foi possível salvar: ' + errorText(e), true); }); });
-    panel.querySelector('[data-action="keep-remote"]').addEventListener('click', function () { say('Aplicando andamento da conta…'); coordinator.resolveConflict('remote').then(function () { conflictBox.hidden = true; say('Andamento da conta aplicado.'); }).catch(function (e) { say('Não foi possível aplicar: ' + errorText(e), true); }); });
+    panel.querySelector('[data-action="keep-local"]').addEventListener('click', function () { var operationEpoch = accessEpoch; say('Salvando andamento deste dispositivo…'); coordinator.resolveConflict('local').then(function () { if (!validAccessOperation(operationEpoch)) return; conflictBox.hidden = true; say('Andamento deste dispositivo salvo na conta.'); }).catch(function (e) { if (validAccessOperation(operationEpoch)) say('Não foi possível salvar: ' + errorText(e), true); }); });
+    panel.querySelector('[data-action="keep-remote"]').addEventListener('click', function () { var operationEpoch = accessEpoch; say('Aplicando andamento da conta…'); coordinator.resolveConflict('remote').then(function () { if (!validAccessOperation(operationEpoch)) return; conflictBox.hidden = true; say('Andamento da conta aplicado.'); }).catch(function (e) { if (validAccessOperation(operationEpoch)) say('Não foi possível aplicar: ' + errorText(e), true); }); });
     o.onSaved = function () { say('Andamento salvo na conta.'); };
     function onAccessActivity() { checkAccessDeadline(); }
     if (activeWindow) { activeWindow.addEventListener('visibilitychange', onAccessActivity); activeWindow.addEventListener('focus', onAccessActivity); }

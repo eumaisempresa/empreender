@@ -51,7 +51,8 @@
     return cloneLearningState(state);
   }
 
-  function replaceLearningState(snapshot) {
+  function replaceLearningState(snapshot, isCurrent) {
+    if (typeof isCurrent === 'function' && !isCurrent()) return false;
     if (!validateLearningState(snapshot)) return false;
     let nextState;
     try {
@@ -60,6 +61,7 @@
       saveStatus.textContent = 'O navegador não conseguiu restaurar os dados. O estado atual foi preservado.';
       return false;
     }
+    if (typeof isCurrent === 'function' && !isCurrent()) return false;
     state = nextState;
     render();
     return true;
@@ -976,6 +978,10 @@
     if (nextMode === 'account') accountIdentity = nextIdentity || accountIdentity;
     accessMode = nextMode;
     updateAccountControls();
+    // clearLearningState() may render while the previous mode is still active.
+    // Render again after committing the new mode so logout/expiration cannot leave
+    // a previously visible Book (or any other learning screen) in the main area.
+    render();
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Andamento local pronto; sincronização da conta pendente.';
     if (accessMode === 'temporary') saveStatus.textContent = 'Andamento disponível apenas nesta sessão; não é salvo.';
     loadCurriculum();

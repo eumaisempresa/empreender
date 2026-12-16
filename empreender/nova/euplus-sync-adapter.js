@@ -15,7 +15,7 @@
       eventTarget: root,
       getMode: function () { return { mode: bridge.getMode() }; },
       getState: function () { return bridge.getLearningState(); },
-      replaceState: function (value) { return bridge.replaceLearningState(value); },
+      replaceState: function (value, isCurrent) { return bridge.replaceLearningState(value, isCurrent); },
       normalizeLegacy: function (value) { return bridge.normalizeLegacy(value); }
     });
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false });
@@ -27,7 +27,7 @@
       getCourses: function () { return bridge.getCourses(); },
       getState: function () { return bridge.getLearningState(); },
       clearState: function () { return bridge.clearLearningState ? bridge.clearLearningState() : false; },
-      replaceState: function (value) { return bridge.replaceLearningState(value); },
+      replaceState: function (value, isCurrent) { return bridge.replaceLearningState(value, isCurrent); },
       getProgress: function (course) { return bridge.getProgress(course); },
       eventTarget: root,
       storage: root.EUPlusIsolatedStorage
