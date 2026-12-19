@@ -165,7 +165,7 @@
     root.appendChild(panel);
     panel.querySelector('#euplus-sync-title').textContent = text(o.title || 'Acesso e andamento opcional', 120);
     var sendForm = panel.querySelector('[data-send]'), verifyForm = panel.querySelector('[data-verify]'), registerForm = panel.querySelector('[data-register]'), optionsBox = panel.querySelector('[data-options]'), temporaryReentry = panel.querySelector('[data-temporary-reentry]'), flow = panel.querySelector('[data-access-flow]'), accountBox = panel.querySelector('[data-account]'), status = panel.querySelector('[data-status]'), conflictBox = panel.querySelector('.euplus-conflict'), emailInput = sendForm.elements.email, accessToken = '', verifiedEmail = '', temporaryMode = false, registerOriginTemporary = false;
-    var entryChoices = panel.querySelector('[data-entry-choices]'), verifyEmailInput = verifyForm.elements.email, resumeIntent = false;
+    var entryChoices = panel.querySelector('[data-entry-choices]'), verifyEmailInput = verifyForm.elements.email, resumeIntent = false, guestResumeIntent = false;
     var accessDeadline = 0, accessTimer = null, accessEpoch = 0, destroyed = false;
     var MAX_TIMEOUT = 2147483647;
     var activeWindow = (o.window && o.window.addEventListener) ? o.window : (doc && doc.defaultView && doc.defaultView.addEventListener ? doc.defaultView : (typeof window !== 'undefined' ? window : null));
@@ -175,7 +175,7 @@
       if (accessTimer !== null) { clearTimeout(accessTimer); accessTimer = null; }
     }
     function restoreAccessForm() {
-      flow.hidden = false; sendForm.hidden = false; entryChoices.hidden = false; verifyForm.hidden = true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = true; accountBox.hidden = true; conflictBox.hidden = true; temporaryMode = false; registerOriginTemporary = false; resumeIntent = false; verifiedEmail = '';
+      flow.hidden = false; sendForm.hidden = false; entryChoices.hidden = false; verifyForm.hidden = true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = true; accountBox.hidden = true; conflictBox.hidden = true; temporaryMode = false; registerOriginTemporary = false; resumeIntent = false; guestResumeIntent = false; verifiedEmail = '';
       if (verifyForm.reset) verifyForm.reset();
       if (registerForm.reset) registerForm.reset();
       panel.querySelector('[data-badge]').hidden = true;
@@ -239,19 +239,23 @@
       Promise.resolve(client.getContactMaterialsConsent()).then(function (r) { if (validAccessOperation(operationEpoch)) panel.querySelector('[data-news]').checked = obj(r).consented === true; }).catch(function () { if (validAccessOperation(operationEpoch)) panel.querySelector('[data-news]').checked = false; });
       coordinator.syncAll().then(function (r) { if (!validAccessOperation(operationEpoch)) return; if (r && r.saved) say(isNew ? 'Cadastro criado e andamento sincronizado.' : 'Cadastro retomado e andamento sincronizado.'); }).catch(function (e) { if (!validAccessOperation(operationEpoch)) return; if (e && e.conflict) { conflictBox.hidden = false; say('Há versões diferentes. Escolha qual manter.', true); } else say('Cadastro ativo; sincronização não confirmada: ' + errorText(e), true); });
     }
-    function openVerifyForm(wantsResume, initialEmail) {
-      resumeIntent = wantsResume === true;
+    function openVerifyForm(wantsResume, initialEmail, recoveringGuestPass) {
+      resumeIntent = wantsResume === true && recoveringGuestPass !== true;
+      guestResumeIntent = recoveringGuestPass === true;
       panel.querySelector('[data-action="request-account-code"]').hidden = !resumeIntent;
       panel.querySelector('[data-action="resend-guest-code"]').hidden = resumeIntent;
       flow.hidden = false; sendForm.hidden = true; entryChoices.hidden = true; verifyForm.hidden = false;
       optionsBox.hidden = true; registerForm.hidden = true; accountBox.hidden = true;
       verifyEmailInput.value = text(initialEmail || emailInput.value, 254).toLowerCase();
       verifyForm.elements.code.value = '';
-      panel.querySelector('[data-verify-intro]').textContent = resumeIntent
+      panel.querySelector('[data-verify-intro]').textContent = guestResumeIntent
+        ? 'Solicite um novo código para recuperar seu passe temporário. Se ele ainda estiver ativo, o vencimento original será mantido.'
+        : resumeIntent
         ? 'Entre com o e-mail do seu cadastro e o código de uso único que você já recebeu.'
         : 'Digite o e-mail usado para solicitar o código e o código de 6 dígitos que você já recebeu.';
       panel.querySelector('[data-verify-submit]').textContent = resumeIntent
         ? 'Validar código e retomar meu cadastro'
+        : guestResumeIntent ? 'Validar código e recuperar meu passe'
         : 'Validar e liberar acesso';
       if (verifyEmailInput.value) verifyForm.elements.code.focus(); else verifyEmailInput.focus();
     }
@@ -271,7 +275,7 @@
       say('Validando o código…');
       var operationEpoch = accessEpoch;
       var confirm = confirmReceivedCode(client, email, code, resumeIntent);
-      confirm.then(function (r) { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; var result = obj(r); if (resumeIntent) { resumeIntent = false; activateAccount(result, false); return; } if (!result.accessToken) throw new Error('O servidor não retornou a chave temporária.'); accessToken = result.accessToken; store.write({ accessToken: accessToken, expiresAt: result.expiresAt || '' }); showOptions(result); say('E-mail validado. Escolha como continuar.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Código não validado: ' + errorText(e), true); });
+      confirm.then(function (r) { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; var result = obj(r); if (resumeIntent) { resumeIntent = false; activateAccount(result, false); return; } if (!result.accessToken) throw new Error('O servidor não retornou a chave temporária.'); accessToken = result.accessToken; store.write({ accessToken: accessToken, expiresAt: result.expiresAt || '' }); if (guestResumeIntent) { guestResumeIntent = false; if (result.expiresAt) armAccessDeadline(result.expiresAt); enterTemporary(); say('Passe temporário recuperado. Válido até ' + (dateLabel(result.expiresAt) || 'o vencimento original') + '; progresso só nesta sessão.'); return; } showOptions(result); say('E-mail validado. Escolha como continuar.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) { var message = errorText(e); if (!resumeIntent && /código expirado ou inválido/i.test(message)) say('Este código de uso único já foi usado ou passou dos 10 minutos. Isso não encerra o passe de 60 dias. Solicite outro código; se seu passe ainda estiver ativo, o vencimento será mantido.', true); else say('Código não validado: ' + message, true); } });
     });
     function openRegister(fromTemporary) { registerOriginTemporary = fromTemporary === true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = false; if (verifiedEmail) registerForm.elements.email.value = verifiedEmail; registerForm.elements.firstName.focus(); }
     function resumeAccount() { openVerifyForm(true, verifiedEmail || emailInput.value); say('Solicite um novo código de login para retomar sua conta.'); }
@@ -288,7 +292,7 @@
     panel.querySelector('[data-action="temporary"]').addEventListener('click', enterTemporary);
     panel.querySelector('[data-action="register"]').addEventListener('click', function () { openRegister(false); });
     panel.querySelector('[data-action="temporary-register"]').addEventListener('click', function () { openRegister(true); });
-    panel.querySelector('[data-action="temporary-resume"]').addEventListener('click', function () { restoreAccessForm(); openVerifyForm(true, verifiedEmail || emailInput.value); });
+    panel.querySelector('[data-action="temporary-resume"]').addEventListener('click', function () { restoreAccessForm(); openVerifyForm(false, verifiedEmail || emailInput.value, true); say('Solicite um novo código para recuperar seu passe temporário.'); });
     panel.querySelector('[data-action="temporary-keep"]').addEventListener('click', function () { if (temporaryMode) say('Continuando com acesso temporário. Seu andamento permanece nesta sessão.'); });
     panel.querySelector('[data-action="cancel-register"]').addEventListener('click', function () { registerForm.hidden = true; if (registerOriginTemporary && temporaryMode) { temporaryReentry.hidden = false; } else { optionsBox.hidden = false; } registerOriginTemporary = false; });
     registerForm.addEventListener('submit', function (event) {

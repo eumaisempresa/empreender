@@ -781,6 +781,17 @@
   }
 
   function renderVolume() {
+    const missingCourses = courses.filter((course) => !course.modulesLoaded);
+    if (missingCourses.length) {
+      renderVolumeLoading();
+      if (!volumeLoadingPromise) {
+        volumeLoadingPromise = Promise.all(missingCourses.map((course) => loadCourseModules(course)))
+          .then(() => { if (accessMode !== 'locked' && location.hash.startsWith('#volume')) render(); })
+          .catch((error) => { if (accessMode !== 'locked' && location.hash.startsWith('#volume')) renderVolumeLoading(error.message); })
+          .finally(() => { volumeLoadingPromise = null; });
+      }
+      return;
+    }
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · VOLUME FINAL'), el('h1', '', 'Minha jornada empreendedora'), el('p', '', 'Os dez Books reunidos em um volume só. As respostas são puxadas dos Books de cada curso; acrescente uma síntese final para registrar como sua ideia e suas escolhas evoluíram.'));
@@ -832,6 +843,74 @@
     setMain(page);
   }
 
+  function activeCourseContentRoute(courseId) {
+    const parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
+    return parts[1] === courseId && ['curso', 'book', 'prova', 'certificado'].includes(parts[0]);
+  }
+
+  function renderCourseContentLoading(course, error) {
+    const page = el('section', 'loading-panel');
+    const failed = Boolean(error);
+    const loaded = Number(course.modulesLoadedCount) || 0;
+    page.append(
+      el('p', 'eyebrow', 'EU+ EMPREENDER'),
+      el('h1', '', failed ? 'Não foi possível carregar o curso' : `Preparando ${course.title}`),
+      Object.assign(el('p', '', failed ? `${error} Verifique sua conexão e tente novamente.` : `Acesso liberado. ${loaded} de ${course.module_files.length} módulos prontos.`), { id: 'course-loading-status' })
+    );
+    page.querySelector('#course-loading-status').setAttribute('role', 'status');
+    page.querySelector('#course-loading-status').setAttribute('aria-live', 'polite');
+    if (failed) page.appendChild(actionButton('Tentar novamente', 'button button-primary', () => {
+      course.moduleLoadError = '';
+      ensureCourseContent(course);
+    }));
+    page.appendChild(link('Voltar à trilha', '#trilha'));
+    setMain(page);
+  }
+
+  function renderVolumeLoading(error) {
+    const page = el('section', 'loading-panel');
+    const total = courses.reduce((sum, course) => sum + (course.module_files?.length || 0), 0);
+    const loaded = courses.reduce((sum, course) => sum + (course.modulesLoaded ? course.module_files.length : Number(course.modulesLoadedCount) || 0), 0);
+    page.append(
+      el('p', 'eyebrow', 'EU+ EMPREENDER · VOLUME FINAL'),
+      el('h1', '', error ? 'Não foi possível carregar o volume' : 'Preparando seu volume'),
+      Object.assign(el('p', '', error ? `${error} Verifique sua conexão e tente novamente.` : `Acesso liberado. ${loaded} de ${total} módulos prontos.`), { id: 'volume-loading-status' })
+    );
+    page.querySelector('#volume-loading-status').setAttribute('role', 'status');
+    page.querySelector('#volume-loading-status').setAttribute('aria-live', 'polite');
+    if (error) page.appendChild(actionButton('Tentar novamente', 'button button-primary', () => {
+      courses.forEach((course) => { course.moduleLoadError = ''; });
+      render();
+    }));
+    page.appendChild(link('Voltar à trilha', '#trilha'));
+    setMain(page);
+  }
+
+  function updateLoadingProgress(course) {
+    if (course.moduleLoadError) return;
+    if (activeCourseContentRoute(course.course_id)) {
+      const status = document.getElementById('course-loading-status');
+      if (status) status.textContent = `Acesso liberado. ${course.modulesLoadedCount} de ${course.module_files.length} módulos prontos.`;
+      return;
+    }
+    if (location.hash.startsWith('#volume') && !courses.some((item) => item.moduleLoadError)) {
+      const status = document.getElementById('volume-loading-status');
+      if (status) {
+        const total = courses.reduce((sum, item) => sum + (item.module_files?.length || 0), 0);
+        const loaded = courses.reduce((sum, item) => sum + (item.modulesLoaded ? item.module_files.length : Number(item.modulesLoadedCount) || 0), 0);
+        status.textContent = `Acesso liberado. ${loaded} de ${total} módulos prontos.`;
+      }
+    }
+  }
+
+  function ensureCourseContent(course) {
+    renderCourseContentLoading(course, course.moduleLoadError);
+    if (course.modulesPromise) return;
+    loadCourseModules(course)
+      .then(() => { if (accessMode !== 'locked' && activeCourseContentRoute(course.course_id)) render(); })
+      .catch((error) => { if (accessMode !== 'locked' && activeCourseContentRoute(course.course_id)) renderCourseContentLoading(course, error.message); });
+  }
+
   function render() {
     if (accessMode === 'locked') {
       const page = el('section', 'loading-panel');
@@ -841,7 +920,7 @@
     }
     if (!courses.length) {
       const page = el('section', 'loading-panel');
-      page.append(el('p', 'eyebrow', 'EU+'), el('h1', '', 'Preparando sua trilha'), el('p', '', 'Os cursos e materiais estão sendo carregados.'));
+      page.append(el('p', 'eyebrow', 'EU+'), el('h1', '', 'Acesso liberado'), el('p', '', 'Carregando o catálogo. Os módulos completos serão carregados ao abrir cada curso.'));
       setMain(page);
       return;
     }
@@ -851,6 +930,10 @@
     });
     const parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
     if (parts[0] === 'volume') { renderVolume(); return; }
+    if (parts[1] && ['curso', 'book', 'prova', 'certificado'].includes(parts[0])) {
+      const course = courseById(parts[1]);
+      if (course && !course.modulesLoaded) { ensureCourseContent(course); return; }
+    }
     if (parts[0] === 'curso' && parts[1]) {
       const course = courseById(parts[1]);
       if (!course) { renderNotFound(); return; }
@@ -917,6 +1000,7 @@
   });
   let curriculumLoading = false;
   let curriculumLoaded = false;
+  let volumeLoadingPromise = null;
   function syncCourseList() {
     return courses.map((course) => ({
       course_id: course.course_id,
@@ -938,28 +1022,56 @@
     getMode: function () { return accessMode; },
     normalizeLegacy: normalizeLegacyState
   };
+  function loadCourseModules(course) {
+    if (course.modulesLoaded) return Promise.resolve(course);
+    if (course.modulesPromise) return course.modulesPromise;
+    course.modulesLoadedCount = 0;
+    course.moduleLoadError = '';
+    course.modulesPromise = Promise.all(course.module_files.map(async (file, index) => {
+      const response = await fetch(`./data/${file}`);
+      if (!response.ok) throw new Error(`Não foi possível carregar ${course.course_id}, módulo ${index + 1}.`);
+      const module = await response.json();
+      if (module.number !== index + 1) throw new Error(`A ordem dos arquivos de ${course.course_id} está inconsistente.`);
+      course.modulesLoadedCount += 1;
+      if (accessMode !== 'locked') updateLoadingProgress(course);
+      return module;
+    }))
+    .then((modules) => {
+      course.modules = modules;
+      course.modulesLoaded = true;
+      course.moduleLoadError = '';
+      return course;
+    })
+    .catch((error) => {
+      course.moduleLoadError = error.message;
+      throw error;
+    })
+    .finally(() => { course.modulesPromise = null; });
+    return course.modulesPromise;
+  }
   function loadCurriculum() {
     if (accessMode === 'locked' || curriculumLoading) return;
     if (curriculumLoaded) { render(); return; }
     curriculumLoading = true;
     fetch('./data/cursos.json')
     .then((response) => { if (!response.ok) throw new Error('Não foi possível carregar o manifesto dos cursos.'); return response.json(); })
-    .then(async (manifest) => {
+    .then((manifest) => {
       if (!Array.isArray(manifest) || manifest.length !== 10) throw new Error('A trilha precisa conter os 10 cursos previstos.');
-      courses = await Promise.all(manifest.map(async (course) => {
+      courses = manifest.map((course) => {
         if (!Array.isArray(course.module_files) || course.module_files.length !== 7) {
           throw new Error(`${course.course_id} precisa apontar para os sete arquivos de módulo.`);
         }
-        const modules = await Promise.all(course.module_files.map(async (file, index) => {
-          const response = await fetch(`./data/${file}`);
-          if (!response.ok) throw new Error(`Não foi possível carregar ${course.course_id}, módulo ${index + 1}.`);
-          const module = await response.json();
-          if (module.number !== index + 1) throw new Error(`A ordem dos arquivos de ${course.course_id} está inconsistente.`);
-          return module;
-        }));
-        return { ...course, modules };
-      }));
+        return {
+          ...course,
+          modules: course.module_files.map((file, index) => ({ number: index + 1, title: `Módulo ${index + 1}` })),
+          modulesLoaded: false,
+          modulesLoadedCount: 0,
+          modulesPromise: null,
+          moduleLoadError: ''
+        };
+      });
       curriculumLoaded = true;
+      curriculumLoading = false;
       render();
     })
     .catch((error) => {

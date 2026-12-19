@@ -20,8 +20,8 @@ function clientStub(calls) {
     setOptIn(value) { optedIn = value; },
     isOptedIn() { return optedIn; },
     clearSession() { calls.clear += 1; },
-    requestCourseAccessCode() { calls.request += 1; return Promise.resolve({ sent: true }); },
-    verifyCourseAccessCode() { calls.verify += 1; return Promise.resolve({ accessToken: 'pass-temporary', expiresAt: future }); },
+    requestCourseAccessCode(email) { calls.request += 1; calls.lastEmail = email; return Promise.resolve({ sent: true }); },
+    verifyCourseAccessCode(email, code) { calls.verify += 1; calls.lastEmail = email; calls.lastCode = code; return Promise.resolve({ accessToken: 'pass-temporary-' + calls.verify, expiresAt: future }); },
     registerAccount() { calls.register += 1; return Promise.resolve({ accountId: 'account-new', expiresAt: future }); },
     requestEmailCode(email) { calls.accountRequest += 1; calls.lastEmail = email; return Promise.resolve({ sent: true }); },
     confirmEmailCode(email, code) { calls.accountConfirm += 1; calls.lastCode = code; return Promise.resolve({ accountId: 'account-existing', expiresAt: future }); },
@@ -80,13 +80,23 @@ test('reentrada temporária preserva progresso, exige consentimento, permite sa�
   assert.equal(panel.querySelector('[data-temporary-reentry]').hidden, false);
   panel.querySelector('[data-action=temporary-resume]').click();
   await tick();
-  panel.querySelector('[data-action=request-account-code]').click();
+  assert.equal(panel.querySelector('[data-action=request-account-code]').hidden, true, 'retomar passe guest não deve solicitar código de login');
+  assert.equal(panel.querySelector('[data-action=resend-guest-code]').hidden, false, 'retomar passe guest deve permitir novo OTP da frente');
+  const savedExpiry = mounted.access.read().expiresAt;
+  panel.querySelector('[data-action=resend-guest-code]').click();
   await tick();
+  assert.equal(calls.request, 3, 'recuperação guest solicita novo código de acesso');
+  assert.equal(calls.lastEmail, 'aluno@example.com');
   panel.querySelector('[data-verify] input[name=code]').value = '654321';
   panel.querySelector('[data-verify]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick(); await tick();
-  assert.equal(calls.accountRequest, 1);
-  assert.equal(calls.accountConfirm, 1);
+  assert.equal(calls.verify, 3, 'novo código é validado pela rota de passe guest');
+  assert.equal(calls.accountRequest, 0, 'retomada temporária não exige conta');
+  assert.equal(calls.accountConfirm, 0, 'retomada temporária não usa login de conta');
+  assert.equal(mounted.access.read().expiresAt, savedExpiry, 'a recuperação conserva o vencimento original do passe');
+  assert.equal(panel.querySelector('[data-temporary-reentry]').hidden, false, 'o acesso temporário é restaurado sem cadastro');
+  assert.match(panel.querySelector('[data-status]').textContent, /vencimento original|Válido até/);
   assert.equal(state.modules.aula.concluida, true, 'retomada mantém o estado da sessão');
+  assert.equal(calls.register, 1, 'a retomada não cria novo cadastro');
   mounted.destroy(); dom.window.close();
 });
