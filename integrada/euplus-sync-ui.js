@@ -150,6 +150,7 @@
     panel.className = 'euplus-sync-panel euplus-access-panel'; panel.setAttribute('aria-labelledby', 'euplus-sync-title');
     panel.innerHTML = '<div class="euplus-sync-head"><div><p class="euplus-eyebrow">EU+ · acesso à trilha</p><h2 id="euplus-sync-title"></h2></div><span class="euplus-account-badge" data-badge hidden></span></div>' +
       '<p class="euplus-lead">Para acessar, confirme seu e-mail com o código temporário. Não haverá cobranças.</p>' +
+      '<p class="euplus-help">O código costuma chegar rapidamente. Se não chegar em até 10 minutos, confira spam/lixo eletrônico e solicite um novo código para tentar novamente.</p>' +
       '<p class="euplus-notice">O acesso vale 60 dias após a validação. Sem cadastro, Books, respostas, textos e progresso ficam só nesta sessão; não enviamos novidades. A chave de acesso fica neste navegador pelo prazo.</p>' +
       '<div data-access-flow><form data-send><label>E-mail para receber o código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="euplus-primary">Enviar código</button></form>' +
       '<form data-verify hidden><label>Código recebido<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><button type="submit" class="euplus-primary">Validar e liberar acesso</button></form></div>' +

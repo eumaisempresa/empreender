@@ -22,7 +22,8 @@
       "cursos/curso-01/modulo-05.json",
       "cursos/curso-01/modulo-06.json",
       "cursos/curso-01/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-02",
@@ -47,7 +48,8 @@
       "cursos/curso-02/modulo-05.json",
       "cursos/curso-02/modulo-06.json",
       "cursos/curso-02/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-03",
@@ -72,7 +74,8 @@
       "cursos/curso-03/modulo-05.json",
       "cursos/curso-03/modulo-06.json",
       "cursos/curso-03/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-04",
@@ -97,7 +100,8 @@
       "cursos/curso-04/modulo-05.json",
       "cursos/curso-04/modulo-06.json",
       "cursos/curso-04/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-05",
@@ -122,7 +126,8 @@
       "cursos/curso-05/modulo-05.json",
       "cursos/curso-05/modulo-06.json",
       "cursos/curso-05/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-06",
@@ -147,7 +152,8 @@
       "cursos/curso-06/modulo-05.json",
       "cursos/curso-06/modulo-06.json",
       "cursos/curso-06/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-07",
@@ -172,7 +178,8 @@
       "cursos/curso-07/modulo-05.json",
       "cursos/curso-07/modulo-06.json",
       "cursos/curso-07/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-08",
@@ -197,7 +204,8 @@
       "cursos/curso-08/modulo-05.json",
       "cursos/curso-08/modulo-06.json",
       "cursos/curso-08/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-09",
@@ -222,7 +230,8 @@
       "cursos/curso-09/modulo-05.json",
       "cursos/curso-09/modulo-06.json",
       "cursos/curso-09/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   },
   {
     "course_id": "curso-10",
@@ -247,6 +256,7 @@
       "cursos/curso-10/modulo-05.json",
       "cursos/curso-10/modulo-06.json",
       "cursos/curso-10/modulo-07.json"
-    ]
+    ],
+    "estimated_workload_hours": 9
   }
 ]

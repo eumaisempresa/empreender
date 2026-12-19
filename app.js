@@ -13,6 +13,7 @@
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS;
 
   const CONTRIBUTION_MESSAGE = 'Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.';
+  const CONTRIBUTION_URL = 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w';
 
   function emptyState() {
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
@@ -110,9 +111,8 @@
     section.setAttribute('aria-label', 'Contribuição voluntária e compartilhamento');
     section.appendChild(el('p', 'contribution-message', CONTRIBUTION_MESSAGE));
     const actions = el('div', 'contribution-actions');
-    const contribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
-    contribute.disabled = true;
-    const note = el('p', 'contribution-link-note', 'Link de contribuição voluntária pendente; contribuir não é requisito para avançar ou receber o certificado.');
+    const contribute = link('Contribuição voluntária', CONTRIBUTION_URL, 'button button-primary');
+    const note = el('p', 'contribution-link-note', 'Contribuir é opcional; não é requisito para avançar ou receber o certificado.');
     note.id = 'contribution-link-note';
     contribute.setAttribute('aria-describedby', note.id);
     const status = el('p', 'status-line');
@@ -672,6 +672,11 @@
     wrap.append(heading, req);
     if (progress.complete) {
       const form = el('section', 'panel no-print');
+      const consentLabel = el('label', 'consent-check');
+      const consent = document.createElement('input');
+      consent.type = 'checkbox';
+      consent.required = true;
+      consentLabel.append(consent, el('span', '', 'Confirmo que quero preparar este certificado após concluir todas as atividades.'));
       const label = el('label', 'field-label', 'Nome para o certificado');
       label.htmlFor = `certificate-name-${course.course_id}`;
       const input = el('input', 'text-input');
@@ -686,7 +691,7 @@
       print.classList.add('hidden');
       function updatePaper(certificate) {
         const completedAt = certificate.completedAt || new Date().toISOString();
-        const workload = Number(course.estimated_workload_hours) || 7;
+        const workload = Number(course.estimated_workload_hours) || 9;
         const signatures = el('div', 'certificate-signatures');
         const signature = el('div', 'certificate-signature');
         const signatureImage = document.createElement('img');
@@ -729,14 +734,14 @@
         learning.appendChild(list);
         learning.appendChild(el('p', 'learning-contribution-message', CONTRIBUTION_MESSAGE));
         const learningActions = el('div', 'contribution-actions');
-        const learningContribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
-        learningContribute.disabled = true;
+        const learningContribute = link('Contribuição voluntária', CONTRIBUTION_URL, 'button button-primary');
         learningActions.append(learningContribute, actionButton('Compartilhar esta trilha', 'button button-primary', () => shareCurrentTrail()));
-        learning.append(learningActions, el('p', 'contribution-link-note', 'Link de contribuição voluntária ainda não informado. A contribuição não é requisito.'));
+        learning.append(learningActions, el('p', 'contribution-link-note', 'Contribuir é opcional; não é requisito para avançar ou receber o certificado.'));
         paper.after(learning);
       }
       const show = actionButton('Preparar certificado', 'button button-primary', () => {
         const name = input.value.trim();
+        if (!consent.checked) { certStatus.textContent = 'Marque a confirmação explícita para preparar o certificado.'; consent.focus(); return; }
         if (name.length < 3) { certStatus.textContent = 'Informe um nome com pelo menos 3 caracteres.'; input.focus(); return; }
         recordCompletionDates();
         const current = state.certificates[course.course_id] || {};
@@ -756,7 +761,7 @@
         certStatus.textContent = 'O nome foi alterado. Prepare novamente o registro atualizado.';
         persist();
       });
-      form.append(label, input, el('p', 'field-help', `No acesso temporário, o nome fica só nesta sessão; com conta, fica salvo conforme seu consentimento. Carga horária estimada: ${Number(course.estimated_workload_hours) || 7} horas, considerando uma hora por módulo.`), el('div', 'actions-row no-print'));
+      form.append(consentLabel, label, input, el('p', 'field-help', `No acesso temporário, o nome fica só nesta sessão; com conta, fica salvo conforme seu consentimento. Carga horária estimada: ${Number(course.estimated_workload_hours) || 9} horas, considerando cerca de uma hora por módulo e tempo adicional de aplicação.`), el('div', 'actions-row no-print'));
         form.querySelector('.actions-row').append(show, print);
         form.appendChild(certStatus);
         wrap.append(form, paper);
