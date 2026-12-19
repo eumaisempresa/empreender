@@ -22,7 +22,10 @@ function clientStub(overrides = {}) {
     setOptIn: (value) => { optedIn = value; },
     isOptedIn: () => optedIn,
     validateCourseAccess: async () => ({ valid: true, expiresAt: future }),
-    resumeAccount: async () => ({ accountId: 'account-test', expiresAt: future }),
+    requestCourseAccessCode: async (email) => ({ sent: true, email }),
+    verifyCourseAccessCode: async (email, code) => ({ accessToken: 'test-token', expiresAt: future }),
+    requestEmailCode: async (email) => ({ sent: true, email }),
+    confirmEmailCode: async (email, code) => ({ accountId: 'account-test', expiresAt: future }),
     getContactMaterialsConsent: async () => ({ consented: false }),
     consentLearning: async () => {},
     getLearningState: async () => ({ found: false }),
@@ -42,9 +45,22 @@ function setup(client, syncOptions = {}) {
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
 async function resume(mounted) {
+  const panel = mounted.panel;
+  const win = panel.ownerDocument.defaultView;
+  panel.querySelector('[data-send] input[name=email]').value = 'aluno@example.com';
+  panel.querySelector('[data-send]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
   await tick();
-  mounted.panel.querySelector('[data-action="resume"]').click();
+  panel.querySelector('[data-verify] input[name=code]').value = '123456';
+  panel.querySelector('[data-verify]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
   await tick();
+  panel.querySelector('[data-action=temporary]').click();
+  panel.querySelector('[data-action=temporary-resume]').click();
+  await tick();
+  panel.querySelector('[data-action=request-account-code]').click();
+  await tick();
+  panel.querySelector('[data-verify] input[name=code]').value = '654321';
+  panel.querySelector('[data-verify]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
+  await tick(); await tick();
 }
 
 test('resposta positiva do salvamento atualiza painel e faixa superior', async () => {
