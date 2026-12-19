@@ -103,6 +103,22 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertNotIn("fetch('https://", app)
         self.assertNotIn('syncenabled', app)
 
+    def test_open_access_has_no_executable_email_or_expiry_gate(self):
+        app = (ROOT / 'app.js').read_text(encoding='utf-8')
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn("let accessMode = 'temporary';", app)
+        self.assertNotIn("accessMode === 'locked'", app)
+        self.assertNotIn('Confirme seu e-mail para acessar', app)
+        self.assertIn('Conteúdo aberto diretamente, inclusive por rotas profundas.', html)
+        self.assertIn('sem código de e-mail ou passe com prazo', html)
+
+    def test_certificate_requires_explicit_consent_but_stays_blocked_without_validation_backend(self):
+        app = (ROOT / 'app.js').read_text(encoding='utf-8')
+        self.assertIn('Li e concordo com', app)
+        self.assertIn('const CERTIFICATE_VALIDATION_ENABLED = false;', app)
+        self.assertIn('A emissão está bloqueada porque o serviço de validação precisa ser ativado.', app)
+        self.assertIn('if (CERTIFICATE_VALIDATION_ENABLED && savedCertificate?.prepared', app)
+
     def test_certificate_requires_quizzes_books_and_assessment(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         progress = (ROOT / 'progress.js').read_text(encoding='utf-8')

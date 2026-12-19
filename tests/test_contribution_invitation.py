@@ -37,11 +37,11 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn("link('Contribuição voluntária', CONTRIBUTION_URL", self.app)
         self.assertIn("actionButton('Compartilhar esta trilha', 'button button-primary'", self.app)
 
-    def test_contribution_destination_is_exact_and_never_gates_completion(self):
+    def test_contribution_destination_is_authorized_and_never_gates_completion(self):
         self.assertIn('https://www.asaas.com/000/c/sn1pse2obv3fpi7w', self.app)
         self.assertNotIn('donationRequired', self.app)
         self.assertNotIn('pixKey', self.app)
-        self.assertNotIn('Link Asaas reservado para quando Bruno o fornecer.', self.app)
+        self.assertNotIn('contribute.disabled = true', self.app)
 
 
 if __name__ == '__main__':

@@ -1,11 +1,15 @@
-/* EU+ access adapter: código temporário obrigatório; cadastro opcional para salvar andamento. */
+/* EU+ access adapter: conteúdo público; integração opcional e desabilitada sem backend validado. */
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
-  var enabled = root.EUPlusMF_STAGING_ENABLED === true && root.location.origin === root.EUPlusMF_SITE_ORIGIN;
+  var enabled = false; // A integração legada por código não pode ser reativada sem uma implementação nova e validada.
   function mount() {
-    if (!rootNode || !root.EUPlusSyncUI || !root.EUPlusCourseClient || !root.EUPlusFrontStagingBridge || rootNode.dataset.mounted === 'true') return;
+    if (!rootNode || !root.EUPlusFrontStagingBridge || rootNode.dataset.mounted === 'true') return;
     rootNode.dataset.mounted = 'true';
+    if (!enabled) {
+      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Cadastro opcional</h2><p>O conteúdo já está aberto sem código de e-mail e sem passe com prazo. Neste ambiente, não há backend habilitado e validado para salvar cadastro, progresso ou trabalhos; não vamos afirmar que esses dados são sincronizados.</p><p>Você pode usar o andamento neste navegador e exportar uma cópia local. Atualizações e novidades são sempre uma escolha separada.</p></section>';
+      return;
+    }
     var bridge = root.EUPlusFrontStagingBridge;
     var legacyRoot = document.getElementById('euplus-legacy-recovery');
     if (legacyRoot && root.EUPlusLegacyRecovery) root.EUPlusLegacyRecovery.mountLegacyRecovery({
