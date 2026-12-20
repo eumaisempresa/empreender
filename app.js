@@ -13,6 +13,7 @@
   const BOOK_MIN_CHARS = EUPlusProgress.BOOK_MIN_CHARS;
   const ASSESSMENT_MIN_CHARS = EUPlusProgress.ASSESSMENT_MIN_CHARS;
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS;
+  const TRAIL_WORKLOAD_TEXT = 'Dedicação estimada: 50–60h para toda a trilha (10 cursos e 70 módulos); não há carga horária atribuída por curso.';
 
   const CONTRIBUTION_MESSAGE = 'Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.';
   const CONTRIBUTION_URL = 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w';
@@ -254,7 +255,7 @@
     const finishedCourses = courses.filter((course) => courseProgress(course).complete).length;
     const stat = el('aside', 'hero-stat');
     stat.setAttribute('aria-label', 'Resumo da jornada');
-    stat.append(el('strong', '', '10'), el('span', '', 'cursos para transformar intenção em prática'), el('small', '', `${finishedCourses} de 10 cursos com requisitos do certificado concluídos · ${totalPassed} de ${totalModules} testes aprovados`));
+    stat.append(el('strong', '', '10'), el('span', '', 'cursos para transformar intenção em prática'), el('small', '', `${finishedCourses} de 10 cursos com requisitos do certificado concluídos · ${totalPassed} de ${totalModules} testes aprovados · ${TRAIL_WORKLOAD_TEXT}`));
     inner.append(heroCopy, stat);
     hero.appendChild(inner);
     page.appendChild(hero);
@@ -375,7 +376,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica somente neste navegador; cadastro e sincronização não estão disponíveis nesta cópia. Para contar como atividade concluída, registre ao menos ${BOOK_MIN_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `A resposta fica somente neste navegador; cadastro e salvamento em conta ainda não estão disponíveis ou comprovados. Para contar como atividade concluída, registre ao menos ${BOOK_MIN_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -523,7 +524,7 @@
   function renderBook(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
-    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam somente neste navegador nesta cópia, e você pode imprimir ou salvar em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam somente neste navegador por enquanto, e você pode imprimir ou salvar em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -693,7 +694,6 @@
       print.classList.add('hidden');
       function updatePaper(certificate) {
         const completedAt = certificate.completedAt || new Date().toISOString();
-        const workload = Number(course.estimated_workload_hours) || 9;
         const signatures = el('div', 'certificate-signatures');
         const signature = el('div', 'certificate-signature');
         const signatureImage = document.createElement('img');
@@ -717,7 +717,7 @@
           el('p', 'certificate-name', certificate.name),
           el('p', 'certificate-note', 'das atividades formativas do curso'),
           el('p', 'certificate-course', course.title),
-          el('p', 'certificate-workload', `Carga horária estimada: ${workload} horas · 7 módulos`),
+          el('p', 'certificate-workload', 'A carga horária é estimada para a trilha inteira; não há carga atribuída por curso.'),
           el('p', 'certificate-date', `Data de conclusão registrada: ${new Date(completedAt).toLocaleDateString('pt-BR')}`),
           signatures,
           el('div', 'certificate-verification-reservation', 'Código de verificação: reservado para geração pelo Apps Script · Página de validação: URL do Apps Script pendente.'),
@@ -764,7 +764,7 @@
         certStatus.textContent = 'O nome foi alterado. Prepare novamente o registro atualizado.';
         persist();
       });
-      form.append(consentLabel, label, input, el('p', 'field-help', `O cadastro é opcional e não está disponível para sincronização neste ambiente; o nome não será enviado nem salvo em backend. Carga horária estimada: ${Number(course.estimated_workload_hours) || 9} horas, considerando cerca de uma hora por módulo e tempo adicional de aplicação.`), el('div', 'actions-row no-print'));
+      form.append(consentLabel, label, input, el('p', 'field-help', `O cadastro é opcional para estudar, mas necessário para solicitar o certificado; o recurso de cadastro e validação ainda não está disponível. O nome fica somente neste navegador. ${TRAIL_WORKLOAD_TEXT}`), el('div', 'actions-row no-print'));
         form.querySelector('.actions-row').append(show, print);
         form.appendChild(certStatus);
         wrap.append(form, paper);
@@ -971,7 +971,7 @@
   function updateAccountControls() {
     exportButton.hidden = false;
     clearButton.hidden = false;
-    saveStatus.textContent = accessMode === 'account' ? 'Cadastro/sincronização não confirmados neste ambiente; nada é salvo em backend.' : 'Conteúdo aberto. Andamento e trabalhos ficam apenas neste navegador.';
+    saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.' : 'Conteúdo aberto. Andamento e trabalhos ficam apenas neste navegador.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Empreender', state }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -992,7 +992,7 @@
   });
 
   window.addEventListener('hashchange', () => {
-    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível apenas nesta sessão.';
+    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão confirmados; o andamento fica neste navegador.' : 'Andamento disponível apenas nesta sessão.';
     render();
   });
   let curriculumLoading = false;
@@ -1096,7 +1096,7 @@
     // Render again after committing the new mode so logout/expiration cannot leave
     // a previously visible Book (or any other learning screen) in the main area.
     render();
-    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro/sincronização não confirmados neste ambiente; nada é salvo em backend.';
+    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.';
     if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Andamento e trabalhos ficam apenas neste navegador.';
     loadCurriculum();
   });
