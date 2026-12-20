@@ -1102,5 +1102,7 @@
   });
   updateAccountControls();
   render();
+  // O acesso aberto não precisa emitir euplus:access-mode-changed; carregue o catálogo na inicialização.
+  loadCurriculum();
   window.dispatchEvent(new CustomEvent('euplus:front-ready'));
 })();
