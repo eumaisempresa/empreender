@@ -37,8 +37,8 @@ test('JSDOM isolado reproduz que a sessão em memória some no reload', () => {
 
 test('mensagem de perda aparece antes da saída e não promete importação', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(html, /recarregar ou fechar a página pode perder respostas e progresso/i);
-  assert.match(html, /Baixar cópia.*guardar um arquivo/i);
+  assert.match(html, /Seu progresso ainda não está sendo salvo na sua conta\. Se fechar ou recarregar esta página, as respostas podem se perder\./);
+  assert.match(html, /Guarde uma cópia por PDF ou use “Baixar cópia” se esse controle aparecer/i);
   assert.match(html, /não há importação automática/i);
 });
 

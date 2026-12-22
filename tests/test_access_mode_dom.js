@@ -7,7 +7,7 @@ const { JSDOM } = require('jsdom');
 const FRONT_ID = 'empreender';
 const ROOT = path.join(__dirname, '..');
 
-function loadUi() {
+function loadUi(fetchImpl = () => new Promise(() => {})) {
   const dom = new JSDOM('<!doctype html><title>EU+</title><main id="app"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
     url: 'http://localhost/' + FRONT_ID + '/',
     runScripts: 'outside-only',
@@ -16,8 +16,8 @@ function loadUi() {
   window.confirm = () => true;
   window.scrollTo = () => {};
   window.HTMLElement.prototype.scrollIntoView = () => {};
-  // The access-mode transitions are synchronous; curriculum loading is deliberately inert here.
-  window.fetch = () => new Promise(() => {});
+  // The access-mode transitions are synchronous; callers can provide a manifest fixture when needed.
+  window.fetch = fetchImpl;
   window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(ROOT, 'integrada', 'euplus-course-progress.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8'));
@@ -40,7 +40,7 @@ test('app carregado reage a eventos DOM reais: A→B, temporário, locked/expira
   assert.equal(bridge.getMode(), 'temporary');
 
   emitUiAccessMode(window, { mode: 'account', frontId: 'outra-frente', identityKey: 'A' });
-  assert.equal(bridge.getMode(), 'locked', 'evento de outra frente não pode abrir este app');
+  assert.equal(bridge.getMode(), 'temporary', 'evento de outra frente não altera o acesso público desta trilha');
 
   emitUiAccessMode(window, { mode: 'account', frontId: FRONT_ID, identityKey: 'A' });
   assert.equal(bridge.getMode(), 'account');
@@ -55,7 +55,7 @@ test('app carregado reage a eventos DOM reais: A→B, temporário, locked/expira
   emitUiAccessMode(window, { mode: 'temporary', frontId: FRONT_ID });
   assert.equal(bridge.getMode(), 'temporary');
   assert.equal(Object.keys(bridge.getLearningState().modules).length, 0, 'entrada temporária não conserva estado de conta');
-  assert.match(window.document.getElementById('save-status').textContent, /apenas nesta sessão/);
+  assert.equal(window.document.getElementById('save-status').textContent, 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.');
 
   emitUiAccessMode(window, { mode: 'account', frontId: FRONT_ID, identityKey: 'A' });
   assert.equal(bridge.replaceLearningState(stateWithMarker('logout')), true);
@@ -84,8 +84,6 @@ test('logout/expiração bloqueia visualmente Book ativo e navegação direta', 
 });
 
 test('catálogo aparece após manifesto e carrega sob demanda só os sete módulos do curso aberto', async () => {
-  const dom = loadUi();
-  const { window } = dom;
   const moduleRequests = [];
   const pendingModules = [];
   const manifest = Array.from({ length: 10 }, (_, courseIndex) => {
@@ -100,11 +98,13 @@ test('catálogo aparece após manifesto e carrega sob demanda só os sete módul
       final_assessment: { title: 'Mini-prova', challenge: 'Desafio de teste.', rubric: ['critério 1'] }
     };
   });
-  window.fetch = (url) => {
+  const fetchImpl = (url) => {
     if (url === './data/cursos.json') return Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) });
     moduleRequests.push(url);
     return new Promise((resolve) => pendingModules.push({ url, resolve }));
   };
+  const dom = loadUi(fetchImpl);
+  const { window } = dom;
   const moduleData = (url) => {
     const number = Number(url.match(/modulo-(\d+)\.json$/)[1]);
     return {
