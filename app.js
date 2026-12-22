@@ -22,7 +22,7 @@
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
   }
 
-  const TEMPORARY_SESSION_WARNING = 'Sem conta, este andamento existe só nesta sessão: recarregar ou fechar a página pode perder respostas e progresso. Antes disso, use “Imprimir / salvar em PDF”; se aparecer “Baixar cópia”, use-o para guardar um arquivo. Não há importação automática.';
+  const TEMPORARY_SESSION_WARNING = 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.';
 
   function temporarySessionWarning() {
     return accessMode === 'temporary' ? TEMPORARY_SESSION_WARNING : '';
@@ -35,7 +35,7 @@
       // A chave histórica local não é associada a uma identidade verificada: não ler nem gravar nela.
       saveStatus.textContent = message || 'Andamento atualizado apenas neste navegador; sincronização de conta não está disponível.';
     } else {
-      saveStatus.textContent = accessMode === 'temporary' ? 'Conteúdo aberto. Andamento e trabalhos ficam apenas neste navegador; cadastro/sincronização não estão disponíveis.' : 'Conteúdo aberto. Andamento mantido neste navegador.';
+      saveStatus.textContent = accessMode === 'temporary' ? 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.' : 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.';
     }
     dispatchLearningChange('persist');
   }
@@ -1006,7 +1006,7 @@
   });
 
   window.addEventListener('hashchange', () => {
-    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão confirmados; o andamento fica neste navegador.' : 'Andamento disponível apenas nesta sessão.';
+    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão confirmados; o andamento fica neste navegador.' : 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.';
     render();
   });
   let curriculumLoading = false;
@@ -1111,7 +1111,7 @@
     // a previously visible Book (or any other learning screen) in the main area.
     render();
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Andamento e trabalhos ficam apenas neste navegador.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Nesta versão, o andamento, as respostas e os Books ficam somente na memória desta página: não são gravados em localStorage, não sincronizam com servidor e podem desaparecer ao recarregar ou fechar. Também não acompanham troca de navegador, perfil, dispositivo ou navegação privada. Use “Baixar cópia” quando disponível ou imprima/salve em PDF antes de sair.';
     loadCurriculum();
   });
   updateAccountControls();
