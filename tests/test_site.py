@@ -90,7 +90,7 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261219-c0a1277"', html)
+        self.assertIn('src="app.js?v=20261222-corrective1"', html)
         self.assertIn('src="integrada/euplus-sync-ui.js?v=20261219-c0a1277"', html)
         self.assertIn('href="styles.css?v=20261216e"', html)
         self.assertIn('id="app"', html)
@@ -127,7 +127,7 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('passedModules === modules.length', progress)
         self.assertIn('completedBooks === modules.length', progress)
         self.assertIn('&& assessment', progress)
-        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261219-c0a1277"'))
+        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261222-corrective1"'))
 
     def test_mini_prova_requires_written_submission_justification_and_rubric(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')

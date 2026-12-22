@@ -22,6 +22,12 @@
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
   }
 
+  const TEMPORARY_SESSION_WARNING = 'Sem conta, este andamento existe só nesta sessão: recarregar ou fechar a página pode perder respostas e progresso. Antes disso, use “Imprimir / salvar em PDF”; se aparecer “Baixar cópia”, use-o para guardar um arquivo. Não há importação automática.';
+
+  function temporarySessionWarning() {
+    return accessMode === 'temporary' ? TEMPORARY_SESSION_WARNING : '';
+  }
+
   function persist(message) {
     recordCompletionDates();
     if (accessMode === 'account') {
@@ -377,7 +383,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica somente neste navegador; cadastro e salvamento em conta ainda não estão disponíveis ou comprovados. Para contar como atividade concluída, registre ao menos ${BOOK_MIN_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `${temporarySessionWarning()}${temporarySessionWarning() ? ' ' : ''}Para contar como atividade concluída, registre ao menos ${BOOK_MIN_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -531,7 +537,8 @@
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
-    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. As respostas ficam somente neste navegador por enquanto, e você pode imprimir ou salvar em PDF.'));
+    const bookIntro = temporarySessionWarning();
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', `Este caderno reúne suas respostas dos sete módulos.${bookIntro ? ` ${bookIntro}` : ''}`));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -978,7 +985,7 @@
   function updateAccountControls() {
     exportButton.hidden = false;
     clearButton.hidden = false;
-    saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.' : 'Conteúdo aberto. Andamento e trabalhos ficam apenas neste navegador.';
+    saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.' : TEMPORARY_SESSION_WARNING;
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Empreender', state }, null, 2)], { type: 'application/json;charset=utf-8' });

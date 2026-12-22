@@ -15,6 +15,7 @@ function loadUi() {
   const { window } = dom;
   window.confirm = () => true;
   window.scrollTo = () => {};
+  window.HTMLElement.prototype.scrollIntoView = () => {};
   // The access-mode transitions are synchronous; curriculum loading is deliberately inert here.
   window.fetch = () => new Promise(() => {});
   window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
