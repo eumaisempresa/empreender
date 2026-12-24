@@ -84,6 +84,52 @@
   <script src="integrada/euplus-sync-ui.js?v=20261224v16" defer></script>
   <script src="integrada/euplus-legacy-recovery.js?v=20261216e" defer></script>
   <script src="euplus-sync-adapter.js?v=20261224v16" data-front-id="empreender" defer></script>
+  <script>
+    // Preflight temporário: apenas recebe a origem do sinal de prontidão da ponte.
+    (function () {
+      'use strict';
+      var values = new URLSearchParams(window.location.search).getAll('euplus_preflight');
+      if (window.location.origin !== 'https://trilhas.eumaisempresa.com.br' || window.location.pathname !== '/empreender/' || values.length !== 1 || values[0] !== 'bridge-v17-ready') return;
+      window.addEventListener('DOMContentLoaded', function () {
+        var bridgeUrl = 'https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec?bridge=mf';
+        if (window.EUPlusMF_STAGING_ENABLED !== false || window.EUPlusMF_BRIDGE_URL !== bridgeUrl) return;
+        var result = document.createElement('output');
+        result.id = 'euplus-bridge-preflight-result';
+        result.setAttribute('role', 'status');
+        result.textContent = 'Pré-verificação da ponte em andamento.';
+        document.body.prepend(result);
+        var frame = document.createElement('iframe');
+        frame.title = 'Pré-verificação da ponte EU+';
+        frame.hidden = true;
+        frame.referrerPolicy = 'no-referrer';
+        var timer;
+        function descendant(parent, candidate, depth) {
+          if (!parent || !candidate || depth > 8) return false;
+          try {
+            for (var i = 0; i < parent.length && i < 100; i += 1) {
+              var child = parent.frames[i];
+              if (child === candidate || descendant(child, candidate, depth + 1)) return true;
+            }
+          } catch (_) { return false; }
+          return false;
+        }
+        function finish(message) {
+          clearTimeout(timer);
+          window.removeEventListener('message', receive);
+          frame.remove();
+          result.textContent = message;
+        }
+        function receive(event) {
+          if (!event || !event.data || event.data.channel !== 'euplus-course-v1' || event.data.type !== 'ready' || !descendant(frame.contentWindow, event.source, 0)) return;
+          finish('Origem observada da mensagem ready: ' + event.origin);
+        }
+        window.addEventListener('message', receive);
+        frame.src = bridgeUrl;
+        document.body.appendChild(frame);
+        timer = setTimeout(function () { finish('A ponte não enviou a mensagem ready dentro do tempo esperado.'); }, 30000);
+      }, { once: true });
+    }());
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#public-course-summary">Pular para o catálogo de cursos</a>
