@@ -3,9 +3,12 @@ const test = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const appSource = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const root = path.join(__dirname, '..');
+const appSource = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const uiSource = fs.readFileSync(path.join(root, 'integrada', 'euplus-sync-ui.js'), 'utf8');
+const adapterSource = fs.readFileSync(path.join(root, 'euplus-sync-adapter.js'), 'utf8');
 
-test('estado de conta começa vazio e nunca carrega ou grava a chave legada compartilhada', () => {
+test('estado inicial não carrega nem grava chave legada compartilhada', () => {
   assert.match(appSource, /let state = emptyState\(\);/);
   assert.doesNotMatch(appSource, /readPersistedState/);
   assert.doesNotMatch(appSource, /localStorage\.setItem\(STORAGE_KEY/);
@@ -13,35 +16,26 @@ test('estado de conta começa vazio e nunca carrega ou grava a chave legada comp
   assert.doesNotMatch(appSource, /STATE_BACKUP_KEY/);
 });
 
-test('cópias legadas permanecem fora do fluxo de sessão e sync', () => {
-  assert.match(appSource, /legacy|legada/i);
-  assert.match(appSource, /não.*associada.*identidade|não.*associadas.*identidade/i);
+test('estado de conta só é sincronizado com opt-in e identidade explícitos', () => {
+  assert.match(uiSource, /function requireOptIn\(\)/);
+  assert.match(uiSource, /function setIdentity\(identity\)/);
+  assert.match(uiSource, /if \(activeIdentity && activeIdentity !== next\)/);
+  assert.match(uiSource, /o\.clearState\(\)/);
+  assert.match(uiSource, /saveProgressConsent === true/);
 });
 
-test('interface usa Primeiro nome conforme o contrato do perfil', () => {
-  const ui = fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-sync-ui.js'), 'utf8');
-  assert.match(ui, /Primeiro nome<input name=\"firstName\"/);
-  assert.doesNotMatch(ui, /Nome completo<input name=\"firstName\"/);
+test('logout invalida gerações e limpa estado sem depender de reload', () => {
+  assert.match(uiSource, /epoch \+= 1/);
+  assert.match(uiSource, /coordinator\.optOut\(true\)/);
+  assert.match(uiSource, /clearLocalState\(\)/);
+  assert.match(uiSource, /clearClientSession\(client\)/);
+  assert.match(uiSource, /emitAccessMode\('temporary'/);
+  assert.match(uiSource, /function current\(e\)/);
 });
 
-test('app expõe limpeza síncrona e não depende de reload para apagar estado', () => {
-  assert.match(appSource, /function clearLearningState\(reason\)/);
-  assert.match(appSource, /clearLearningState: clearLearningState/);
-  assert.match(appSource, /accountIdentity/);
-});
-
-test('logout e expiração invalidam sem depender do reload', () => {
-  const ui = fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-sync-ui.js'), 'utf8');
-  assert.match(ui, /coordinator\.optOut\(\); client\.setOptIn\(false\)/);
-  assert.match(ui, /coordinator\.optOut\(\);/);
-  assert.match(ui, /signalMode\('locked'/);
-  assert.match(ui, /store\.clear\(\)/);
-  assert.match(ui, /clearSession/);
-  assert.match(ui, /identityKey/);
-});
-
-test('adapter conecta limpeza síncrona ao app carregado', () => {
-  const adapter = fs.readFileSync(path.join(__dirname, '..', 'euplus-sync-adapter.js'), 'utf8');
-  assert.match(adapter, /clearState: function/);
-  assert.match(adapter, /clearLearningState/);
+test('interface e adapter expõem os contratos atuais de perfil e limpeza', () => {
+  assert.match(uiSource, /Primeiro nome<input name="firstName"/);
+  assert.doesNotMatch(uiSource, /requestCourseAccessCode|verifyCourseAccessCode|validateCourseAccess/);
+  assert.match(adapterSource, /clearState: function/);
+  assert.match(adapterSource, /clearLearningState/);
 });

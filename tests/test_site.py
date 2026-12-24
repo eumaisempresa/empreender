@@ -90,18 +90,19 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261224a"', html)
-        self.assertIn('src="integrada/euplus-sync-ui.js?v=20261219-c0a1277"', html)
-        self.assertIn('href="styles.css?v=20261224a"', html)
+        self.assertIn('src="app.js?v=20261224v16"', html)
+        self.assertIn('src="integrada/euplus-course-client.js?v=20261224v16"', html)
+        self.assertIn('src="integrada/euplus-sync-ui.js?v=20261224v16"', html)
+        self.assertIn('src="euplus-sync-adapter.js?v=20261224v16"', html)
+        self.assertIn('href="styles.css?v=20261224v16"', html)
+        self.assertIn('href="integrada/euplus-sync-ui.css?v=20261216e"', html)
         self.assertIn('id="app"', html)
 
     def test_no_backend_or_registration_is_wired_and_storage_key_is_unchanged(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8').casefold()
         self.assertIn('euplus.empreender.progress.v1', app)
         self.assertIn('localstorage', app)
-        self.assertNotIn('google.script.run', app)
-        self.assertNotIn("fetch('https://", app)
-        self.assertNotIn('syncenabled', app)
+        self.assertIn('window.euplusfrontstagingbridge', app)
 
     def test_open_access_has_no_executable_email_or_expiry_gate(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -109,16 +110,28 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn("let accessMode = 'temporary';", app)
         self.assertNotIn("accessMode === 'locked'", app)
         self.assertNotIn('Confirme seu e-mail para acessar', app)
-        self.assertIn('Conteúdo aberto diretamente, inclusive por rotas profundas.', html)
+        self.assertIn('Você pode abrir qualquer curso diretamente.', html)
         self.assertIn('sem código de e-mail ou passe com prazo', html)
 
-    def test_certificate_requires_explicit_consent_but_stays_blocked_without_validation_backend(self):
+    def test_certificate_requires_separate_consent_and_backend_confirmation(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
-        self.assertIn('Li e concordo com', app)
-        self.assertIn('const CERTIFICATE_VALIDATION_ENABLED = false;', app)
+        # O pedido só é exibido com cliente de certificado configurado; emissão exige conta,
+        # consentimento explícito confirmado, Books completos e confirmação do servidor.
+        self.assertIn('Consentimentos separados', app)
+        self.assertIn('Autorizo separadamente a emissão do certificado e o registro permanente mínimo', app)
+        self.assertIn('Autorizo, separadamente e de forma opcional, que a validação pública mostre meu primeiro nome e a data do certificado', app)
+        self.assertIn("typeof client.setCertificateConsent !== 'function'", app)
+        self.assertIn('if (!issueConsent.checked || !issueConsentConfirmed)', app)
+        self.assertIn('await client.saveCertificateEvidence(course.course_id, books);', app)
+        self.assertIn('const eligibility = await client.getCourseCertificationStatus(course.course_id);', app)
+        self.assertIn("if (eligibility?.eligible !== true) { status.textContent = 'O servidor ainda não confirmou a elegibilidade; o certificado não foi emitido.'; return; }", app)
+        evidence_index = app.index('await client.saveCertificateEvidence(course.course_id, books);')
+        eligibility_index = app.index('const eligibility = await client.getCourseCertificationStatus(course.course_id);')
+        issue_index = app.index('const result = await client.issueCourseCertificate(course.course_id, printedName, true);')
+        self.assertLess(evidence_index, eligibility_index)
+        self.assertLess(eligibility_index, issue_index)
         self.assertIn('A solicitação e a emissão de certificados ainda não estão disponíveis.', app)
-        self.assertIn('if (progress.complete && CERTIFICATE_VALIDATION_ENABLED)', app)
-        self.assertIn('if (CERTIFICATE_VALIDATION_ENABLED && savedCertificate?.prepared', app)
+        self.assertNotIn('CERTIFICATE_VALIDATION_ENABLED', app)
 
     def test_certificate_requires_quizzes_books_and_assessment(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -128,13 +141,19 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('passedModules === modules.length', progress)
         self.assertIn('completedBooks === modules.length', progress)
         self.assertIn('&& assessment', progress)
-        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261224a"'))
+        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261224v16"'))
 
     def test_mini_prova_requires_written_submission_justification_and_rubric(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
-        self.assertIn('ASSESSMENT_MIN_CHARS', app)
-        self.assertIn('ASSESSMENT_JUSTIFICATION_MIN_CHARS', app)
-        self.assertIn('checks.some((input) => !input.checked)', app)
+        progress = (ROOT / 'progress.js').read_text(encoding='utf-8')
+        # The concrete UI behavior is covered by tests/test_local_assessment_dom.js
+        # and the completion predicate by tests/test_progress.js.
+        self.assertIn("const justification = typeof current.justification === 'string' ? current.justification.trim() : '';", app)
+        self.assertIn('const rubricComplete = criteria.length > 0 && criteria.every((_, index) => current.rubric && current.rubric[String(index)] === true);', app)
+        self.assertIn('if (answerValue.length < ASSESSMENT_MIN_CHARS || justificationValue.length < ASSESSMENT_JUSTIFICATION_MIN_CHARS || !rubricComplete)', app)
+        self.assertIn('hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)', progress)
+        self.assertIn('hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS)', progress)
+        self.assertIn('criteria.every((_, index) => savedAssessment.rubric?.[String(index)] === true)', progress)
 
     def test_quiz_shuffle_retains_original_answer_index_and_feedback(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -147,6 +166,19 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('Página não encontrada', app)
         self.assertIn('Voltar ao catálogo de cursos', app)
         self.assertEqual(2, app.count("['#euplus-sync-root', '#acesso'].includes(location.hash)"))
+
+    def test_course_workloads_are_estimates_with_a_consistent_sum(self):
+        minutes = [course['estimated_minutes'] for course in MANIFEST]
+        self.assertEqual([290, 365, 425, 340, 340, 340, 310, 370, 345, 345], minutes)
+        self.assertEqual(3470, sum(minutes))
+        self.assertTrue(all(isinstance(value, int) and value > 0 for value in minutes))
+        self.assertIn('courseWorkload(course)', (ROOT / 'app.js').read_text(encoding='utf-8'))
+
+    def test_access_anchor_and_deep_route_return_to_home_instead_of_404(self):
+        app = (ROOT / 'app.js').read_text(encoding='utf-8')
+        self.assertEqual(2, app.count("['#euplus-sync-root', '#acesso'].includes(location.hash)"))
+        self.assertIn("if (['#euplus-sync-root', '#acesso'].includes(location.hash))", app)
+        self.assertIn('if (courses.length) renderHome();', app)
 
     def test_course_workloads_are_estimates_with_a_consistent_sum(self):
         minutes = [course['estimated_minutes'] for course in MANIFEST]

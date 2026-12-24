@@ -20,13 +20,15 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertEqual(1, self.app.count(OFFICIAL))
 
     def test_invitation_is_shown_after_a_passed_mini_exam(self):
-        self.assertIn('if (courseProgress(course).assessment)', self.app)
-        self.assertIn('panel.appendChild(invitation)', self.app)
+        self.assertIn('function renderAssessmentInvitation(panel, passed)', self.app)
+        self.assertIn('if (passed !== true) return;', self.app)
+        self.assertIn('renderAssessmentInvitation(panel, response?.passed === true);', self.app)
+        self.assertIn("invitation.classList.add('assessment-contribution-invitation')", self.app)
 
     def test_prepared_certificate_includes_printable_learning_record_and_actions(self):
         self.assertIn('certificate-learning', self.app)
-        self.assertIn('paper.after(learning)', self.app)
-        self.assertIn('learning.append(learningActions', self.app)
+        self.assertIn('paper.appendChild(learning)', self.app)
+        self.assertIn('wrap.append(paper, printActions, contributionInvitation())', self.app)
         self.assertIn("link('Contribuição voluntária', CONTRIBUTION_URL", self.app)
         self.assertIn("actionButton('Compartilhar esta trilha', 'button button-primary'", self.app)
         self.assertIn('.certificate-learning .contribution-actions .button{display:inline-flex!important}', self.css)

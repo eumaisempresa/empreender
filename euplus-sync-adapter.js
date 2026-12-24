@@ -2,8 +2,36 @@
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
-  var enabled = false; // A integração legada por código não pode ser reativada sem uma implementação nova e validada.
+  var enabled = root.EUPlusMF_STAGING_ENABLED === true;
+
+  function removeCertificateFacade() {
+    if (root.EUPlusCertificateClient) {
+      try { delete root.EUPlusCertificateClient; } catch (_) { root.EUPlusCertificateClient = undefined; }
+    }
+  }
+
+  function createCertificateFacade(client) {
+    function forward(method, args) {
+      if (!client || typeof client[method] !== 'function') return Promise.reject(new Error('Operação de certificado não disponível.'));
+      return client[method].apply(client, args);
+    }
+    return {
+      hasSession: function () { return Boolean(client && typeof client.getSessionToken === 'function' && client.getSessionToken()); },
+      setCertificateConsent: function (consent) { return forward('setCertificateConsent', [consent]); },
+      setCertificateDisplayConsent: function (consent) { return forward('setCertificateDisplayConsent', [consent]); },
+      startModuleQuiz: function (courseId, moduleNumber) { return forward('startModuleQuiz', [courseId, moduleNumber]); },
+      submitModuleQuiz: function (courseId, attemptToken, answerOptionIndex) { return forward('submitModuleQuiz', [courseId, attemptToken, answerOptionIndex]); },
+      saveCertificateEvidence: function (courseId, books) { return forward('saveCertificateEvidence', [courseId, books]); },
+      getFinalAssessment: function (courseId) { return forward('getFinalAssessment', [courseId]); },
+      startFinalAssessment: function (courseId) { return forward('startFinalAssessment', [courseId]); },
+      submitFinalAssessment: function (courseId, attemptToken, fields) { return forward('submitFinalAssessment', [courseId, attemptToken, fields]); },
+      getCourseCertificationStatus: function (courseId) { return forward('getCourseCertificationStatus', [courseId]); },
+      issueCourseCertificate: function (courseId, printedName) { return forward('issueCourseCertificate', [courseId, printedName, true]); }
+    };
+  }
+
   function mount() {
+    removeCertificateFacade();
     if (!rootNode || !root.EUPlusFrontStagingBridge || rootNode.dataset.mounted === 'true') return;
     rootNode.dataset.mounted = 'true';
     if (!enabled) {
@@ -23,6 +51,31 @@
       normalizeLegacy: function (value) { return bridge.normalizeLegacy(value); }
     });
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false });
+    if (typeof client.revokeCertificateDisplayByToken === 'function') {
+      root.EUPlusCertificateRevocationClient = {
+        revokeCertificateDisplayByToken: function (token) { return client.revokeCertificateDisplayByToken(token); }
+      };
+    }
+    ['issueCourseCertificate', 'issueGuestCourseCertificate'].forEach(function (method) {
+      if (typeof client[method] !== 'function') return;
+      var issue = client[method];
+      client[method] = function () {
+        var issuanceIdentity = bridge.getAccountIdentity ? bridge.getAccountIdentity() : '';
+        var courseId = arguments[0];
+        return issue.apply(client, arguments).then(function (result) {
+          if (root.EUPlusCertificateDelivery && typeof root.EUPlusCertificateDelivery.receiveIssueResult === 'function') {
+            root.EUPlusCertificateDelivery.receiveIssueResult(result, courseId, issuanceIdentity);
+          }
+          return result;
+        });
+      };
+    });
+    root.EUPlusCertificateClient = createCertificateFacade(client);
+    var dispose = client.dispose;
+    client.dispose = function () {
+      removeCertificateFacade();
+      return typeof dispose === 'function' ? dispose.apply(client, arguments) : undefined;
+    };
     var mounted = root.EUPlusSyncUI.mount({
       root: rootNode,
       client: client,
@@ -35,9 +88,12 @@
       getProgress: function (course) { return bridge.getProgress(course); },
       eventTarget: root
     });
-    if (!enabled) {
-      var status = mounted.panel.querySelector('[data-status]');
-      if (status) status.textContent = root.location.origin === root.EUPlusMF_SITE_ORIGIN ? 'Acesso por código ainda não configurado nesta cópia.' : 'Acesso por código disponível somente no domínio oficial EU+.';
+    if (mounted && typeof mounted.destroy === 'function') {
+      var destroy = mounted.destroy;
+      mounted.destroy = function () {
+        removeCertificateFacade();
+        return destroy.apply(mounted, arguments);
+      };
     }
   }
   root.addEventListener('euplus:front-ready', mount, { once: true });

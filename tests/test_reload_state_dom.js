@@ -42,14 +42,17 @@ test('mensagem de perda aparece antes da saída e não promete importação', ()
   assert.match(html, /não pode ser importada automaticamente/i);
 });
 
-test('contratos de conta e temporário permanecem distintos e a integração continua desligada', () => {
+test('contratos de conta e temporário permanecem distintos', () => {
   const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
-  const syncUi = fs.readFileSync(path.join(ROOT, 'integrada/euplus-sync-ui.js'), 'utf8');
-  const adapter = fs.readFileSync(path.join(ROOT, 'euplus-sync-adapter.js'), 'utf8');
   assert.match(app, /accessMode === 'temporary' \? TEMPORARY_SESSION_WARNING : ''/);
   assert.match(app, /accessMode === 'account'/);
-  assert.match(adapter, /var enabled = false/);
-  assert.match(adapter, /O cadastro e o salvamento em conta ainda não estão disponíveis/);
+  assert.match(app, /window\.EUPlusFrontStagingBridge/);
+  assert.match(app, /euplus:access-mode-changed/);
+  const syncUi = fs.readFileSync(path.join(ROOT, 'integrada/euplus-sync-ui.js'), 'utf8');
+  const adapter = fs.readFileSync(path.join(ROOT, 'euplus-sync-adapter.js'), 'utf8');
+  const config = fs.readFileSync(path.join(ROOT, 'euplus-mf-config.js'), 'utf8');
+  assert.match(adapter, /root\.EUPlusMF_STAGING_ENABLED === true/);
+  assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
   assert.match(syncUi, /Sincronização não configurada/);
   assert.doesNotMatch(app, /syncEnabled/);
 });

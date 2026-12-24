@@ -1,6 +1,6 @@
 # EU+ Empreender
 
-Trilha educacional estática, aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis e mini-provas aplicadas. A solicitação e a emissão de certificados ainda não estão disponíveis.
+Trilha educacional aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis e mini-provas aplicadas. O código da integração MultiFront está incluído, mas permanece desativado até o backend v16 ser implantado e validado online.
 
 ## Abrir o portal
 
@@ -26,7 +26,7 @@ Edite somente o JSON do módulo desejado, por exemplo `data/cursos/curso-01/modu
 
 A navegação abre diretamente, sem cadastro, e-mail, senha, código, passe de 60 dias ou pagamento. Cadastro e salvamento em conta ainda não estão disponíveis. O progresso é mantido somente na memória desta sessão e se perde ao recarregar ou fechar a página. A faixa superior permite baixar uma cópia JSON ou apagar o estado da sessão; não existe importação automática dessa cópia. Books e volume podem ser impressos ou salvos em PDF.
 
-Os requisitos podem ser acompanhados, mas não há solicitação, emissão, impressão ou exportação de certificado nesta versão. Uma integração futura precisa de consentimentos separados e explícitos, registro permanente restrito ao nome impresso, curso, data, código e status, e validação pública limitada a primeiro nome e data, sob a política central AILs. Dados não permanentes devem ter retenção de 180 dias após a última atividade, sem alegar expurgo ativo nesta versão.
+Com a integração desativada, não há solicitação nem emissão de certificados, e o salvamento em conta não está disponível. O fluxo implementado para a integração exige consentimentos separados e explícitos; o registro permanente do certificado limita-se ao nome impresso, curso, data, código e status, e a validação pública, quando autorizada, limita-se ao primeiro nome e à data, sob a política central AILs. Dados não permanentes devem ter retenção de 180 dias após a última atividade, sem alegar expurgo ativo nesta versão.
 
 ## Conteúdo da trilha
 
@@ -74,10 +74,10 @@ node --test tests/test_progress.js
 node --check app.js
 ```
 
-Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 arquivos de módulo, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, a regra funcional de liberação do certificado e ausência de chamadas a backend.
+Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 arquivos de módulo, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, contratos locais do cliente MultiFront e integração desativada por padrão. Eles não substituem os testes online do backend v16.
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. O site não recebe cadastros nem transmite as respostas dos Books nesta cópia; o bridge de backend permanece desabilitado.
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. Nesta entrega, o bridge permanece desabilitado e a configuração ainda aponta para a implantação v15; não ative o fluxo nem trate o cadastro, progresso em conta ou emissão como operacionais antes da validação online da v16.
 
 O repositório `eumaisempresa/empreender` é a fonte deste portal. O projeto separado `eumaisempresa/executivo` foi consultado apenas como referência de organização e princípios de experiência; seus arquivos não são alterados por este projeto.

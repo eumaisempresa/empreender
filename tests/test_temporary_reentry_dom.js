@@ -3,100 +3,48 @@ const test = require('node:test');
 const { JSDOM } = require('jsdom');
 const ui = require('../integrada/euplus-sync-ui.js');
 
-const FRONT_ID = 'empreender';
-const future = new Date(Date.now() + 86400000).toISOString();
-class MapStorage {
-  constructor() { this.data = new Map(); }
-  getItem(key) { return this.data.has(key) ? this.data.get(key) : null; }
-  setItem(key, value) { this.data.set(key, String(value)); }
-  removeItem(key) { this.data.delete(key); }
-}
-const tick = () => new Promise(resolve => setImmediate(resolve));
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+const emptyState = () => ({ modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} });
 
-function clientStub(calls) {
-  let optedIn = false;
+function client(calls) {
   return {
     isEnabled: true,
-    setOptIn(value) { optedIn = value; },
-    isOptedIn() { return optedIn; },
+    requestEmailCode: async () => ({ sent: true }),
+    confirmEmailCode: async () => ({ accountId: 'account-a', state: { saveProgressConsent: false } }),
     clearSession() { calls.clear += 1; },
-    requestCourseAccessCode(email) { calls.request += 1; calls.lastEmail = email; return Promise.resolve({ sent: true }); },
-    verifyCourseAccessCode(email, code) { calls.verify += 1; calls.lastEmail = email; calls.lastCode = code; return Promise.resolve({ accessToken: 'pass-temporary-' + calls.verify, expiresAt: future }); },
-    registerAccount() { calls.register += 1; return Promise.resolve({ accountId: 'account-new', expiresAt: future }); },
-    requestEmailCode(email) { calls.accountRequest += 1; calls.lastEmail = email; return Promise.resolve({ sent: true }); },
-    confirmEmailCode(email, code) { calls.accountConfirm += 1; calls.lastCode = code; return Promise.resolve({ accountId: 'account-existing', expiresAt: future }); },
-    getContactMaterialsConsent() { return Promise.resolve({ consented: false }); },
-    setContactMaterialsConsent() { calls.materials += 1; return Promise.resolve(); },
-    consentLearning() { calls.consent += 1; return Promise.resolve(); },
-    getLearningState() { return Promise.resolve({ found: false }); },
-    saveLearningState() { calls.save += 1; return Promise.resolve({ saved: true, revision: 1 }); },
+    getContactMaterialsConsent: async () => ({ consented: false }),
   };
 }
 
-async function unlock(mounted) {
-  const panel = mounted.panel;
-  panel.querySelector('[data-send] input[name=email]').value = 'aluno@example.com';
-  panel.querySelector('[data-send]').dispatchEvent(new panel.ownerDocument.defaultView.Event('submit', { bubbles: true, cancelable: true }));
+async function login(dom, mounted) {
+  const p = mounted.panel;
+  p.querySelector('[data-action="open-login"]').click();
+  p.querySelector('[data-login] [name=email]').value = 'ana@example.com';
+  p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick();
-  panel.querySelector('[data-verify] input[name=code]').value = '123456';
-  panel.querySelector('[data-verify]').dispatchEvent(new panel.ownerDocument.defaultView.Event('submit', { bubbles: true, cancelable: true }));
-  await tick();
+  p.querySelector('[data-login] [name=code]').value = '123456';
+  p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick(); await tick();
 }
 
-test('reentrada temporária preserva progresso, exige consentimento, permite saída e volta sem reload', async () => {
-  const dom = new JSDOM('<!doctype html><section id="root"></section>');
-  let reloads = 0;
-  dom.window.location.reload = () => { reloads += 1; };
-  const calls = { request: 0, verify: 0, register: 0, accountRequest: 0, accountConfirm: 0, consent: 0, save: 0, materials: 0, clear: 0 };
-  const state = { modules: { aula: { concluida: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
-  const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), storage: new MapStorage(), frontId: FRONT_ID, client: clientStub(calls), getState: () => state });
-  await unlock(mounted);
-  const panel = mounted.panel;
-  panel.querySelector('[data-action=temporary]').click();
-  assert.equal(panel.querySelector('[data-temporary-reentry]').hidden, false);
-  assert.equal(panel.querySelector('[data-options]').hidden, true);
-  assert.equal(calls.consent, 0, 'modo temporário não pede consentimento nem sincroniza');
-  assert.equal(state.modules.aula.concluida, true);
-
-  panel.querySelector('[data-action=temporary-register]').click();
-  panel.querySelector('[data-register] input[name=firstName]').value = 'Ana';
-  panel.querySelector('[data-register] input[name=currentRole]').value = 'Analista';
-  panel.querySelector('[data-register] input[name=desiredRole]').value = 'Gestora';
-  panel.querySelector('[data-register] input[name=email]').value = 'aluno@example.com';
-  panel.querySelector('[data-register]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
-  await tick();
-  assert.equal(calls.register, 0, 'cadastro sem consentimento não pode enviar nem sincronizar');
-  panel.querySelector('[data-register] input[name=saveProgress]').checked = true;
-  panel.querySelector('[data-register]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
-  await tick(); await tick();
-  assert.equal(calls.register, 1);
-  assert.equal(calls.consent, 1);
-  assert.equal(state.modules.aula.concluida, true, 'cadastro não perde o andamento temporário');
-
-  panel.querySelector('[data-action=logout]').click();
-  assert.equal(reloads, 0, 'saída não depende de recarregar a página');
-  await unlock(mounted);
-  panel.querySelector('[data-action=temporary]').click();
-  assert.equal(panel.querySelector('[data-temporary-reentry]').hidden, false);
-  panel.querySelector('[data-action=temporary-resume]').click();
-  await tick();
-  assert.equal(panel.querySelector('[data-action=request-account-code]').hidden, true, 'retomar passe guest não deve solicitar código de login');
-  assert.equal(panel.querySelector('[data-action=resend-guest-code]').hidden, false, 'retomar passe guest deve permitir novo OTP da frente');
-  const savedExpiry = mounted.access.read().expiresAt;
-  panel.querySelector('[data-action=resend-guest-code]').click();
-  await tick();
-  assert.equal(calls.request, 3, 'recuperação guest solicita novo código de acesso');
-  assert.equal(calls.lastEmail, 'aluno@example.com');
-  panel.querySelector('[data-verify] input[name=code]').value = '654321';
-  panel.querySelector('[data-verify]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
-  await tick(); await tick();
-  assert.equal(calls.verify, 3, 'novo código é validado pela rota de passe guest');
-  assert.equal(calls.accountRequest, 0, 'retomada temporária não exige conta');
-  assert.equal(calls.accountConfirm, 0, 'retomada temporária não usa login de conta');
-  assert.equal(mounted.access.read().expiresAt, savedExpiry, 'a recuperação conserva o vencimento original do passe');
-  assert.equal(panel.querySelector('[data-temporary-reentry]').hidden, false, 'o acesso temporário é restaurado sem cadastro');
-  assert.match(panel.querySelector('[data-status]').textContent, /vencimento original|Válido até/);
-  assert.equal(state.modules.aula.concluida, true, 'retomada mantém o estado da sessão');
-  assert.equal(calls.register, 1, 'a retomada não cria novo cadastro');
+test('modo temporário continua aberto, logout real e reload não exigem passe guest', async () => {
+  const calls = { clear: 0 };
+  const dom = new JSDOM('<!doctype html><section id="root"></section>', { url: 'http://localhost/empreender/' });
+  let state = { modules: { aula: { concluida: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+  const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), eventTarget: dom.window, frontId: 'empreender', client: client(calls), getState: () => state, clearState: () => { state = emptyState(); } });
+  await login(dom, mounted);
+  const p = mounted.panel;
+  assert.equal(p.querySelector('[data-account]').hidden, false);
+  p.querySelector('[data-action="logout"]').click();
+  assert.equal(calls.clear, 1);
+  assert.equal(p.querySelector('[data-entry]').hidden, false);
+  p.querySelector('[data-action="study"]').click();
+  assert.match(p.querySelector('[data-status]').textContent, /sem conta e sem código/i);
   mounted.destroy(); dom.window.close();
+
+  const reload = new JSDOM('<!doctype html><section id="root"></section>', { url: 'http://localhost/empreender/' });
+  const second = ui.mount({ root: reload.window.document.querySelector('#root'), eventTarget: reload.window, frontId: 'empreender', client: client({ clear: 0 }) });
+  assert.equal(second.panel.querySelector('[data-entry]').hidden, false, 'reload inicia em modo aberto');
+  assert.equal(second.panel.querySelector('[data-action="open-login"]').hidden, false);
+  second.destroy(); reload.window.close();
 });
