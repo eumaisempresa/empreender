@@ -24,6 +24,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -v
           node --test tests/test_progress.js
+          node --test tests/test_v18_frontend_contract.js
           node --check app.js
 
   publish:

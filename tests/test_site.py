@@ -90,13 +90,14 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261224v16"', html)
+        self.assertIn('src="app.js?v=20261224v18"', html)
         self.assertIn('src="integrada/euplus-course-client.js?v=20261224v16"', html)
         self.assertIn('src="integrada/euplus-sync-ui.js?v=20261224v16"', html)
         self.assertIn('src="euplus-sync-adapter.js?v=20261224v16"', html)
         self.assertIn('href="styles.css?v=20261224v16"', html)
         self.assertIn('href="integrada/euplus-sync-ui.css?v=20261216e"', html)
-        self.assertIn('id="app"', html)
+        self.assertIn('57h50', html)
+        self.assertNotIn('50–60h para toda a trilha', html)
 
     def test_no_backend_or_registration_is_wired_and_storage_key_is_unchanged(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8').casefold()
@@ -113,35 +114,37 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('Você pode abrir qualquer curso diretamente.', html)
         self.assertIn('sem código de e-mail ou passe com prazo', html)
 
-    def test_certificate_requires_separate_consent_and_backend_confirmation(self):
+    def test_certificate_requires_registration_issue_consent_final_pass_and_backend_confirmation(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
-        # O pedido só é exibido com cliente de certificado configurado; emissão exige conta,
-        # consentimento explícito confirmado, Books completos e confirmação do servidor.
+        certificate = app[app.index('function renderCertificate'):app.index('function renderVolume')]
+        # Empreender exige cadastro, consentimento explícito de emissão, prova final aprovada
+        # e confirmação do servidor; Books e quizzes de módulo são atividades de estudo.
         self.assertIn('Consentimentos separados', app)
         self.assertIn('Autorizo separadamente a emissão do certificado e o registro permanente mínimo', app)
         self.assertIn('Autorizo, separadamente e de forma opcional, que a validação pública mostre meu primeiro nome e a data do certificado', app)
         self.assertIn("typeof client.setCertificateConsent !== 'function'", app)
         self.assertIn('if (!issueConsent.checked || !issueConsentConfirmed)', app)
-        self.assertIn('await client.saveCertificateEvidence(course.course_id, books);', app)
-        self.assertIn('const eligibility = await client.getCourseCertificationStatus(course.course_id);', app)
-        self.assertIn("if (eligibility?.eligible !== true) { status.textContent = 'O servidor ainda não confirmou a elegibilidade; o certificado não foi emitido.'; return; }", app)
-        evidence_index = app.index('await client.saveCertificateEvidence(course.course_id, books);')
-        eligibility_index = app.index('const eligibility = await client.getCourseCertificationStatus(course.course_id);')
-        issue_index = app.index('const result = await client.issueCourseCertificate(course.course_id, printedName, true);')
-        self.assertLess(evidence_index, eligibility_index)
-        self.assertLess(eligibility_index, issue_index)
-        self.assertIn('A solicitação e a emissão de certificados ainda não estão disponíveis.', app)
+        self.assertIn('aprovação na prova final deste curso com pelo menos 70%', certificate)
+        self.assertIn("if (accessMode !== 'account' || !accountIdentity)", certificate)
+        self.assertIn('const eligibility = await client.getCourseCertificationStatus(course.course_id);', certificate)
+        self.assertIn('if (eligibility?.eligible !== true)', certificate)
+        self.assertIn('client.issueCourseCertificate(course.course_id, printedName, true)', certificate)
+        self.assertNotIn('saveCertificateEvidence', certificate)
+        self.assertNotIn('bookValue(', certificate)
+        self.assertIn('Cadastro, solicitação e emissão ainda não estão disponíveis nesta página.', certificate)
         self.assertNotIn('CERTIFICATE_VALIDATION_ENABLED', app)
 
-    def test_certificate_requires_quizzes_books_and_assessment(self):
+    def test_course_study_progress_tracks_quizzes_books_and_assessment_separately_from_certificate(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         progress = (ROOT / 'progress.js').read_text(encoding='utf-8')
-        html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn('return EUPlusProgress.courseProgress(course, state);', app)
         self.assertIn('passedModules === modules.length', progress)
         self.assertIn('completedBooks === modules.length', progress)
         self.assertIn('&& assessment', progress)
-        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261224v16"'))
+        certificate = app[app.index('function renderCertificate'):app.index('function renderVolume')]
+        self.assertIn('const ruleText', certificate)
+        self.assertNotIn('progress.modules', certificate)
+        self.assertNotIn('progress.books', certificate)
 
     def test_mini_prova_requires_written_submission_justification_and_rubric(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -212,6 +215,7 @@ class StaticApplicationTests(unittest.TestCase):
         workflow = (ROOT / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
         self.assertIn('python3 -m unittest discover -s tests -v', workflow)
         self.assertIn('node --test tests/test_progress.js', workflow)
+        self.assertIn('node --test tests/test_v18_frontend_contract.js', workflow)
         self.assertIn('node --check app.js', workflow)
         self.assertIn('actions/deploy-pages', workflow)
 

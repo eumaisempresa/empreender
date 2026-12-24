@@ -1,6 +1,6 @@
 # EU+ Empreender
 
-Trilha educacional aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis e mini-provas aplicadas. O código da integração MultiFront está incluído, mas permanece desativado até o backend v16 ser implantado e validado online.
+Trilha educacional aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis e provas finais aplicadas. O frontend reflete a regra proposta na V18, mas a integração MultiFront permanece desativada até Bruno aplicar os arquivos completos do backend V18 no projeto Apps Script existente e validar o endpoint online.
 
 ## Abrir o portal
 
@@ -21,12 +21,12 @@ Edite somente o JSON do módulo desejado, por exemplo `data/cursos/curso-01/modu
 1. Escolha um curso e avance pelos sete módulos. Cada teste formativo tem quatro alternativas; a resposta correta conclui o teste daquele módulo.
 2. Use o Book do curso ou o campo no próprio módulo para registrar o trabalho. As respostas são editáveis durante a sessão, mas serão perdidas ao recarregar ou fechar a página.
 3. Conclua a mini-prova aplicada: registre uma entrega concreta e revise os três critérios do curso.
-4. Acompanhe os sete testes, as sete atividades do Book e a mini-prova na página de requisitos. A solicitação e a emissão de certificados ainda não estão disponíveis.
+4. Acompanhe testes, Books e a prova final como atividades de estudo. Para certificado, a regra Empreender é cadastro + consentimento explícito de emissão + prova final do curso aprovada com pelo menos 70%; Books, testes de módulo, atividades adicionais e consentimento para salvar progresso não são requisitos.
 5. Em **Minha jornada**, reúna os dez Books e acrescente uma síntese dos próximos 90 dias. Use **Imprimir / salvar em PDF** no Book ou no volume.
 
-A navegação abre diretamente, sem cadastro, e-mail, senha, código, passe de 60 dias ou pagamento. Cadastro e salvamento em conta ainda não estão disponíveis. O progresso é mantido somente na memória desta sessão e se perde ao recarregar ou fechar a página. A faixa superior permite baixar uma cópia JSON ou apagar o estado da sessão; não existe importação automática dessa cópia. Books e volume podem ser impressos ou salvos em PDF.
+A navegação abre diretamente, sem cadastro, e-mail, senha, código, passe de 60 dias ou pagamento. No estado atual, a integração está desligada; cadastro e salvamento em conta ainda não estão disponíveis. O progresso é mantido somente na memória desta sessão e se perde ao recarregar ou fechar a página. A faixa superior permite baixar uma cópia JSON ou apagar o estado da sessão; não existe importação automática dessa cópia. Books e volume podem ser impressos ou salvos em PDF.
 
-Com a integração desativada, não há solicitação nem emissão de certificados, e o salvamento em conta não está disponível. O fluxo implementado para a integração exige consentimentos separados e explícitos; o registro permanente do certificado limita-se ao nome impresso, curso, data, código e status, e a validação pública, quando autorizada, limita-se ao primeiro nome e à data, sob a política central AILs. Dados não permanentes devem ter retenção de 180 dias após a última atividade, sem alegar expurgo ativo nesta versão.
+Com a integração desativada, cadastro, salvamento em conta, solicitação e emissão não estão disponíveis nesta página. A V18 candidata mantém consentimentos separados: andamento opcional, emissão de certificado, exibição pública mínima e atualizações. O registro permanente do certificado limita-se ao nome impresso, curso, data, código e status; a validação pública, quando autorizada, limita-se ao primeiro nome e à data, sob a política central AILs. Dados não permanentes devem ter retenção de 180 dias após a última atividade, sem alegar expurgo ativo nesta versão.
 
 ## Conteúdo da trilha
 
@@ -70,14 +70,21 @@ Com Python 3 e Node.js instalados:
 
 ```bash
 python3 -m unittest discover -s tests -v
-node --test tests/test_progress.js
+node --test tests/test_progress.js tests/test_v18_frontend_contract.js
 node --check app.js
 ```
 
-Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 arquivos de módulo, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, contratos locais do cliente MultiFront e integração desativada por padrão. Eles não substituem os testes online do backend v16.
+Para executar também toda a suíte Node com testes DOM, instale `jsdom` fora do repositório e use:
+
+```bash
+npm install --prefix /tmp/euplus-v18-testdeps --no-save --no-package-lock jsdom@26.1.0
+NODE_PATH=/tmp/euplus-v18-testdeps/node_modules node --test tests/*.js
+```
+
+Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 arquivos de módulo, sete módulos por curso, testes de quatro alternativas, campos de Book, mini-provas, contratos locais do cliente MultiFront e integração desativada por padrão. Eles não substituem a aplicação manual e a validação online do backend V18.
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. Nesta entrega, o bridge permanece desabilitado e a configuração ainda aponta para a implantação v15; não ative o fluxo nem trate o cadastro, progresso em conta ou emissão como operacionais antes da validação online da v16.
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. Nesta entrega, o bridge permanece desabilitado e a configuração aponta para o endpoint Apps Script conhecido, ainda sem comprovação de que serve a V18. A implementação candidata substitui somente `Assessment.MultiFront.gs` e `ExecutiveAssessment.MultiFront.gs`; preserve os cinco arquivos relacionados não alterados e todo o restante do projeto. V18 só existirá após Bruno aplicar esses dois arquivos completos no projeto Apps Script existente, implantar e validar online; não trate cadastro, progresso em conta ou emissão como operacionais antes disso.
 
 O repositório `eumaisempresa/empreender` é a fonte deste portal. O projeto separado `eumaisempresa/executivo` foi consultado apenas como referência de organização e princípios de experiência; seus arquivos não são alterados por este projeto.

@@ -28,12 +28,6 @@ function load(client) {
   return dom;
 }
 async function open(dom, hash) { dom.window.location.hash = hash; for (let i = 0; i < 4; i += 1) await tick(); }
-function sevenBooks(dom) {
-  const state = dom.window.EUPlusFrontStagingBridge.getLearningState();
-  state.books['curso-01'] = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(i + 1), 'x'.repeat(80)]));
-  dom.window.EUPlusFrontStagingBridge.replaceLearningState(state);
-}
-
 async function submitAssessment(dom) {
   const text = dom.window.document.querySelector('#official-assessment-curso-01');
   const justification = dom.window.document.querySelector('#official-justification-curso-01');
@@ -62,32 +56,38 @@ async function submitAssessment(dom) {
   dom.window.close();
 });
 
-test('mini-prova envia somente o contrato oficial', async () => {
+test('prova final Empreender envia notas numéricas 0–10 para três critérios', async () => {
   let payload; const client = {
     hasSession: () => true,
-    startFinalAssessment: async () => ({ attemptToken: 'assessment-attempt', prompt: 'Enunciado', rubric: ['critério'] }),
-    submitFinalAssessment: async (...args) => { payload = args; return { received: true }; }
+    startFinalAssessment: async () => ({
+      attemptToken: 'assessment-attempt', prompt: 'Enunciado', rubric: ['critério 1', 'critério 2', 'critério 3'],
+      rubricScoring: { mode: 'criteria_scaled', criterionCount: 3, minScore: 0, maxScorePerCriterion: 10, step: 1, maxScore: 30, passScore: 70, passScorePercent: 70 }
+    }),
+    submitFinalAssessment: async (...args) => { payload = args; return { received: true, score: 70, passed: true }; }
   };
   const dom = load(client); await open(dom, '#prova/curso-01');
   dom.window.document.querySelector('button.button-primary').click(); await tick();
   const text = dom.window.document.querySelector('#official-assessment-curso-01');
   const justification = dom.window.document.querySelector('#official-justification-curso-01');
   text.value = 'x'.repeat(160); justification.value = 'y'.repeat(90);
+  const scores = [...dom.window.document.querySelectorAll('.official-assessment-content select')];
+  assert.equal(scores.length, 3);
+  for (const select of scores) select.value = '7';
   dom.window.document.querySelector('.official-assessment-content button.button-primary').click(); await tick();
   assert.equal(payload[0], 'curso-01'); assert.equal(payload[1], 'assessment-attempt');
   assert.deepEqual(Object.keys(payload[2]).sort(), ['justification', 'rubricScores', 'text']);
   assert.equal(payload[2].text, 'x'.repeat(160)); assert.equal(payload[2].justification, 'y'.repeat(90));
-  assert.deepEqual(Array.from(payload[2].rubricScores), [false]);
+  assert.deepEqual(Array.from(payload[2].rubricScores), [7, 7, 7]);
+  assert.match(dom.window.document.querySelector('.assessment-card .status-line').textContent, /70%/);
   dom.window.close();
 });
 
-test('sem consentimento não envia Books; após consentimento envia Books antes do status e nega emissão se inelegível', async () => {
+test('certificado Empreender não depende de Books nem chama salvamento de evidência', async () => {
   const calls = []; const client = {
     hasSession: () => true,
     getCourseCertificationStatus: async () => { calls.push('status'); return { eligible: false, message: 'Ainda não elegível' }; },
     setCertificateConsent: async (value) => { calls.push(['issue-consent', value]); return {}; },
     setCertificateDisplayConsent: async (value) => { calls.push(['display-consent', value]); return {}; },
-    saveCertificateEvidence: async (...args) => { calls.push(['books', ...args]); return {}; },
     issueCourseCertificate: async (...args) => { calls.push(['issue', ...args]); return { issued: true, code: 'REAL-1' }; }
   };
   const dom = load(client);
@@ -98,15 +98,9 @@ test('sem consentimento não envia Books; após consentimento envia Books antes 
   issue().click(); await tick(); assert.deepEqual(calls, []);
   page.querySelector('input[type="checkbox"]').checked = true;
   [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click(); await tick();
-  page.querySelector('input.text-input').value = 'Ana Silva'; sevenBooks(dom);
-  await open(dom, '#certificado/curso-01'); page = dom.window.document;
-  page.querySelector('input[type="checkbox"]').checked = true;
-  [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click(); await tick();
   page.querySelector('input.text-input').value = 'Ana Silva'; issue().click(); await tick();
-  assert.deepEqual(calls.map((call) => Array.isArray(call) ? call[0] : call), ['issue-consent', 'issue-consent', 'books', 'status']);
-  const savedBooks = calls.find((call) => Array.isArray(call) && call[0] === 'books')[2];
-  assert.equal(Array.isArray(savedBooks), false);
-  assert.deepEqual(Object.keys(savedBooks).sort(), ['1', '2', '3', '4', '5', '6', '7']);
+  assert.deepEqual(calls.map((call) => Array.isArray(call) ? call[0] : call), ['issue-consent', 'status']);
+  assert.doesNotMatch(page.body.textContent, /Complete os sete Books|evidência de Books/i);
   assert.equal(calls.some((call) => Array.isArray(call) && call[0] === 'issue'), false);
   assert.equal(calls.some((call) => Array.isArray(call) && call[0] === 'display-consent'), false);
   dom.window.close();
@@ -116,18 +110,19 @@ test('cliente ausente não fabrica certificado', async () => {
   const dom = load(null); await open(dom, '#certificado/curso-01');
   const buttons = [...dom.window.document.querySelectorAll('button')];
   assert.equal(buttons.some((button) => /Consultar elegibilidade|Emitir certificado/i.test(button.textContent)), false);
-  assert.match(dom.window.document.body.textContent, /solicitação e a emissão de certificados ainda não estão disponíveis/i);
+  assert.match(dom.window.document.body.textContent, /Cadastro, solicitação e emissão ainda não estão disponíveis nesta página/i);
   assert.doesNotMatch(dom.window.document.body.textContent, /REAL-|Código:/);
   dom.window.close();
 });
 
-test('emissão completa renderiza o certificado obrigatório', async () => {
+test('emissão completa renderiza o certificado obrigatório sem exigir Books', async () => {
+  let evidenceCalls = 0;
   const client = {
     hasSession: () => true,
     setCertificateConsent: async () => ({ saved: true }),
-    saveCertificateEvidence: async () => ({ saved: true }),
     getCourseCertificationStatus: async () => ({ eligible: true }),
     issueCourseCertificate: async () => ({ issued: true, printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', code: 'REAL-COMPLETE' }),
+    saveCertificateEvidence: async () => { evidenceCalls += 1; throw new Error('não deve ser chamado'); }
   };
   const dom = load(client);
   try {
@@ -138,15 +133,10 @@ test('emissão completa renderiza o certificado obrigatório', async () => {
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
     await tick();
     page.querySelector('input.text-input').value = 'Ana Silva';
-    sevenBooks(dom);
-    await open(dom, '#certificado/curso-01');
-    page.querySelector('input[type="checkbox"]').checked = true;
-    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
-    await tick();
-    page.querySelector('input.text-input').value = 'Ana Silva';
-    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado oficial')).click();
+    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado')).click();
     await tick();
     const renderedText = dom.window.document.body.textContent;
+    assert.equal(evidenceCalls, 0);
     assert.match(renderedText, /Certificado de Formação EU\+ Empreender/);
     assert.match(renderedText, /Bruno Vieira/);
     assert.match(renderedText, /Administrador · CRA-ES 28692/);
@@ -162,7 +152,6 @@ test('retorno tardio incompleto com token válido só volta para a identidade A 
   const client = {
     hasSession: () => true,
     setCertificateConsent: async () => ({ saved: true }),
-    saveCertificateEvidence: async () => ({ saved: true }),
     getCourseCertificationStatus: async () => ({ eligible: true }),
     issueCourseCertificate: async () => new Promise((resolve) => { release = resolve; }),
   };
@@ -176,13 +165,7 @@ test('retorno tardio incompleto com token válido só volta para a identidade A 
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
     await tick();
     page.querySelector('input.text-input').value = 'Ana Silva';
-    sevenBooks(dom);
-    await open(dom, '#certificado/curso-01');
-    page.querySelector('input[type="checkbox"]').checked = true;
-    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
-    await tick();
-    page.querySelector('input.text-input').value = 'Ana Silva';
-    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado oficial')).click();
+    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado')).click();
     await tick();
     assert.equal(typeof release, 'function');
 

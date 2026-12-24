@@ -126,13 +126,12 @@ test('fluxo oficial permanece separado e convite só aparece com passed===true',
   dom.window.close();
 });
 
-test('emissão não continua para identidade B se saveCertificateEvidence resolve após troca de sessão', async () => {
-  let releaseSave;
+test('consentimento de emissão tardio de A não autoriza emissão pela identidade B', async () => {
+  let releaseConsent;
   const calls = [];
   const client = {
     hasSession: () => true,
-    setCertificateConsent: () => Promise.resolve({ saved: true }),
-    saveCertificateEvidence: () => { calls.push('save-A'); return new Promise((resolve) => { releaseSave = resolve; }); },
+    setCertificateConsent: () => { calls.push('consent-A'); return new Promise((resolve) => { releaseConsent = resolve; }); },
     getCourseCertificationStatus: () => { calls.push('status'); return Promise.resolve({ eligible: true }); },
     issueCourseCertificate: () => { calls.push('issue'); return Promise.resolve({ issued: true }); },
   };
@@ -145,14 +144,16 @@ test('emissão não continua para identidade B se saveCertificateEvidence resolv
   panel.querySelector('input[type="checkbox"]').checked = true;
   Array.from(panel.querySelectorAll('button')).find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
   await tick();
-  window.EUPlusFrontStagingBridge.replaceLearningState({ modules: {}, books: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(i + 1), longText(80)])) }, assessments: {}, certificates: {}, profile: {}, journey: {} });
-  panel.querySelector('input.text-input').value = 'Ana Pessoa';
-  panel.querySelector('button.button-primary').click();
-  await tick();
+  assert.equal(typeof releaseConsent, 'function');
   switchAccount(window, 'B');
-  releaseSave();
+  releaseConsent({ saved: true });
   await tick(); await tick();
-  assert.deepEqual(calls, ['save-A']);
+  const currentPanel = await certificatePanel(dom);
+  currentPanel.querySelector('input.text-input').value = 'Ana Pessoa';
+  Array.from(currentPanel.querySelectorAll('button')).find((button) => button.textContent.includes('Emitir certificado')).click();
+  await tick();
+  assert.deepEqual(calls, ['consent-A']);
+  assert.equal(currentPanel.querySelector('input[type="checkbox"]').checked, false);
   assert.equal(window.document.querySelector('code.private-credential-value'), null, 'nenhuma credencial de A foi atribuída a B');
   dom.window.close();
 });
@@ -163,7 +164,6 @@ test('emissão não chama issue após status de A resolver quando sessão já mu
   const client = {
     hasSession: () => true,
     setCertificateConsent: () => Promise.resolve({ saved: true }),
-    saveCertificateEvidence: () => { calls.push('save'); return Promise.resolve({ saved: true }); },
     getCourseCertificationStatus: () => { calls.push('status'); return new Promise((resolve) => { releaseStatus = resolve; }); },
     issueCourseCertificate: () => { calls.push('issue'); return Promise.resolve({ issued: true }); },
   };
@@ -175,6 +175,6 @@ test('emissão não chama issue após status de A resolver quando sessão já mu
   window.EUPlusFrontStagingBridge.replaceLearningState({ modules: {}, books: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(i + 1), longText(80)])) }, assessments: {}, certificates: {}, profile: {}, journey: {} });
   panel.querySelector('input.text-input').value = 'Ana Pessoa'; panel.querySelector('button.button-primary').click(); await tick();
   switchAccount(window, 'B'); releaseStatus({ eligible: true }); await tick(); await tick();
-  assert.deepEqual(calls, ['save', 'status']);
+  assert.deepEqual(calls, ['status']);
   dom.window.close();
 });
