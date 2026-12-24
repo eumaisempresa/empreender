@@ -152,7 +152,6 @@
     panel.innerHTML = '<div class="euplus-sync-head"><div><p class="euplus-eyebrow">EU+ · acesso à trilha</p><h2 id="euplus-sync-title"></h2></div><span class="euplus-account-badge" data-badge hidden></span></div>' +
       '<p class="euplus-lead">Formação aberta, sem cobrança e sem código de e-mail ou passe com prazo.</p>' +
       '<p class="euplus-help">O cadastro é opcional, mas só deve afirmar salvamento quando houver integração de backend habilitada e testada.</p>' +
-      '<p class="euplus-notice">Sem backend validado, Books, respostas, textos e progresso ficam somente neste navegador; não enviamos novidades.</p>' +
       '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> salvar seu progresso, Books, respostas e textos só poderá ser afirmado após backend habilitado e testado. Você também pode escolher, separadamente, receber novidades e novos materiais por e-mail.</p>' +
       '<div data-access-flow><form data-send><label>E-mail para receber o código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="euplus-primary">Solicitar código</button></form>' +
       '<div class="euplus-form-actions" data-entry-choices><button type="button" class="euplus-secondary" data-action="use-existing-code">Já tenho um código</button><button type="button" class="euplus-secondary" data-action="existing-account">Já tenho cadastro? Entrar</button></div>' +

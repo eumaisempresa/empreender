@@ -87,7 +87,7 @@
       "title": "Desafio aplicado: do palpite ao próximo passo"
     },
     "objective": "Ao final, o aluno será capaz de formular hipóteses críticas, desenhar experimentos pequenos, criar um protótipo ou MVP enxuto, conduzir testes respeitosos com clientes, apresentar uma oferta clara, acompanhar métricas ligadas às hipóteses e decidir continuar, ajustar ou interromper com transparência, sem tratar hipóteses como fatos.",
-    "summary": "Curso da trilha EU+ Empreender para transformar uma ideia em aprendizado concreto: identificar riscos, testar com baixo custo, ouvir pessoas, formular uma primeira oferta e decidir os próximos passos com base em evidências. A proposta é acessível e progressiva para quem está tirando uma ideia do papel ou estruturando um pequeno negócio. O certificado é concedido quando os 7 testes são aprovados, as 7 atividades do Book são preenchidas e a mini-prova é concluída pelo aluno.",
+    "summary": "Curso da trilha EU+ Empreender para transformar uma ideia em aprendizado concreto: identificar riscos, testar com baixo custo, ouvir pessoas, formular uma primeira oferta e decidir os próximos passos com base em evidências. A proposta é acessível e progressiva para quem está tirando uma ideia do papel ou estruturando um pequeno negócio. Quando o serviço de validação estiver ativo e testado, os requisitos para solicitar o certificado serão aprovação nos 7 testes, preenchimento das 7 atividades do Book e conclusão da mini-prova pelo aluno; nesta cópia, a emissão permanece bloqueada.",
     "title": "Validação e Primeiras Vendas",
     "module_files": [
       "cursos/curso-04/modulo-01.json",
@@ -203,7 +203,7 @@
     "course_id": "curso-09",
     "final_assessment": {
       "challenge": "Usando seu próprio projeto, escolha uma operação ou decisão próxima e monte um conjunto enxuto de preparação: mapa de formalização, checklist de obrigações e licenças, revisão de um contrato ou acordo, inventário de dados e ativos, controle mínimo, mapa de riscos e briefing para apoio especializado. Marque o que é fato, hipótese ou pendência e valide perguntas em fontes oficiais ou com profissional habilitado quando necessário. O desafio não exige abrir empresa, assinar contrato ou obter licença.",
-      "deliverable": "Um dossiê em um documento ou pasta organizada, com os sete materiais, links ou referências das verificações, datas de revisão e uma ação de 7 dias. O certificado é emitido quando os 7 testes formativos forem aprovados e esta mini-prova tiver sido concluída pelo aluno.",
+      "deliverable": "Um dossiê em um documento ou pasta organizada, com os sete materiais, links ou referências das verificações, datas de revisão e uma ação de 7 dias. Quando o serviço de validação estiver ativo e testado, os requisitos para solicitar o certificado incluirão aprovação nos 7 testes formativos e conclusão desta mini-prova pelo aluno; nesta cópia, a emissão permanece bloqueada.",
       "rubric": [
         "Abrangência: o dossiê contém os sete materiais solicitados, aplicados a uma situação concreta do projeto.",
         "Clareza e rastreabilidade: fatos, hipóteses e pendências estão diferenciados, com responsáveis, fontes ou referências e próximos passos identificáveis.",
