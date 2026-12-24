@@ -686,7 +686,7 @@
     const legend = el('legend', '', module.quiz.question);
     fieldset.appendChild(legend);
     const saved = moduleState(course.course_id, module.number);
-    const pendingNotice = el('p', 'status-line pending-test-notice', 'Teste do módulo pendente. Você pode avançar sem concluí-lo; os testes dos módulos são exigidos apenas para elegibilidade ao certificado.');
+    const pendingNotice = el('p', 'status-line pending-test-notice', 'Teste do módulo pendente. Você pode avançar sem concluí-lo; os testes dos módulos não são exigidos para o certificado.');
     pendingNotice.setAttribute('role', 'note');
     pendingNotice.hidden = saved.passed === true;
     const quizOrder = EUPlusProgress.isValidOptionOrder(saved.order, module.quiz.options.length)

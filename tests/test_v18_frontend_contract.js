@@ -19,6 +19,11 @@ test('V18 mostra os requisitos de certificado aprovados e mantém Books fora do 
   assert.doesNotMatch(certificate, /saveCertificateEvidence|bookValue\(|BOOK_MIN_CHARS|progress\.books|progress\.modules/);
 });
 
+test('aviso de teste pendente permite avançar e não exige quiz para o certificado', () => {
+  assert.match(app, /Teste do módulo pendente\. Você pode avançar sem concluí-lo; os testes dos módulos não são exigidos para o certificado\./);
+  assert.doesNotMatch(app, /testes dos módulos são exigidos apenas para elegibilidade ao certificado/);
+});
+
 test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido do servidor', () => {
   const assessment = app.slice(app.indexOf('function renderAssessment'), app.indexOf('function renderCertificate'));
   assert.match(assessment, /rubricScoring\.mode === 'criteria_scaled'/);
@@ -30,6 +35,6 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
 test('a carga real é 57h50 e a página não ativa o backend por padrão', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
-  assert.match(html, /app\.js\?v=20261224v18/);
+  assert.match(html, /app\.js\?v=20261224v18b/);
   assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
 });
