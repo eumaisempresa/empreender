@@ -68,6 +68,8 @@ test('prova final Empreender envia notas numéricas 0–10 para três critérios
   const dom = load(client); await open(dom, '#prova/curso-01');
   dom.window.document.querySelector('button.button-primary').click(); await tick();
   const text = dom.window.document.querySelector('#official-assessment-curso-01');
+  assert.match(dom.window.document.querySelector('.official-assessment-content').textContent, /Aprovação a partir de 70%\./);
+  assert.doesNotMatch(dom.window.document.querySelector('.official-assessment-content').textContent, /70 de 30 pontos/);
   const justification = dom.window.document.querySelector('#official-justification-curso-01');
   text.value = 'x'.repeat(160); justification.value = 'y'.repeat(90);
   const scores = [...dom.window.document.querySelectorAll('.official-assessment-content select')];

@@ -35,6 +35,6 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
 test('a carga real é 57h50 e a página não ativa o backend por padrão', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
-  assert.match(html, /app\.js\?v=20261224v18b/);
+  assert.match(html, /app\.js\?v=20261224v18c/);
   assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
 });

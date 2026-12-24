@@ -957,7 +957,7 @@
         const rubric = el('div', 'rubric'); const marks = Array.isArray(assessment.rubric) ? assessment.rubric : (Array.isArray(assessment.criteria) ? assessment.criteria : course.final_assessment.rubric);
         const scoring = assessment.rubricScoring && assessment.rubricScoring.mode === 'criteria_scaled' ? assessment.rubricScoring : null;
         const numericScoring = scoring && Number.isSafeInteger(scoring.maxScorePerCriterion) && Number.isSafeInteger(scoring.criterionCount);
-        if (numericScoring) rubric.appendChild(el('p', 'field-help', `Dê uma nota de ${scoring.minScore} a ${scoring.maxScorePerCriterion} para cada critério. Aprovação a partir de ${scoring.passScorePercent}% (${scoring.passScore} de ${scoring.maxScore} pontos).`));
+        if (numericScoring) rubric.appendChild(el('p', 'field-help', `Dê uma nota de ${scoring.minScore} a ${scoring.maxScorePerCriterion} para cada critério. Aprovação a partir de ${scoring.passScorePercent}%.`));
         marks.forEach((criterion, index) => {
           const criterionText = typeof criterion === 'string' ? criterion : (criterion.label || criterion.description || `Critério ${index + 1}`);
           if (numericScoring) {
