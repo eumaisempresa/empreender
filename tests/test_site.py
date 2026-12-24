@@ -90,9 +90,9 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261222-corrective1"', html)
+        self.assertIn('src="app.js?v=20261224a"', html)
         self.assertIn('src="integrada/euplus-sync-ui.js?v=20261219-c0a1277"', html)
-        self.assertIn('href="styles.css?v=20261216e"', html)
+        self.assertIn('href="styles.css?v=20261224a"', html)
         self.assertIn('id="app"', html)
 
     def test_no_backend_or_registration_is_wired_and_storage_key_is_unchanged(self):
@@ -116,7 +116,8 @@ class StaticApplicationTests(unittest.TestCase):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         self.assertIn('Li e concordo com', app)
         self.assertIn('const CERTIFICATE_VALIDATION_ENABLED = false;', app)
-        self.assertIn('A emissão está bloqueada porque o serviço de validação precisa ser ativado.', app)
+        self.assertIn('A solicitação e a emissão de certificados ainda não estão disponíveis.', app)
+        self.assertIn('if (progress.complete && CERTIFICATE_VALIDATION_ENABLED)', app)
         self.assertIn('if (CERTIFICATE_VALIDATION_ENABLED && savedCertificate?.prepared', app)
 
     def test_certificate_requires_quizzes_books_and_assessment(self):
@@ -127,7 +128,7 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('passedModules === modules.length', progress)
         self.assertIn('completedBooks === modules.length', progress)
         self.assertIn('&& assessment', progress)
-        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261222-corrective1"'))
+        self.assertLess(html.index('src="progress.js"'), html.index('src="app.js?v=20261224a"'))
 
     def test_mini_prova_requires_written_submission_justification_and_rubric(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -145,6 +146,14 @@ class StaticApplicationTests(unittest.TestCase):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         self.assertIn('Página não encontrada', app)
         self.assertIn('Voltar ao catálogo de cursos', app)
+        self.assertEqual(2, app.count("['#euplus-sync-root', '#acesso'].includes(location.hash)"))
+
+    def test_course_workloads_are_estimates_with_a_consistent_sum(self):
+        minutes = [course['estimated_minutes'] for course in MANIFEST]
+        self.assertEqual([290, 365, 425, 340, 340, 340, 310, 370, 345, 345], minutes)
+        self.assertEqual(3470, sum(minutes))
+        self.assertTrue(all(isinstance(value, int) and value > 0 for value in minutes))
+        self.assertIn('courseWorkload(course)', (ROOT / 'app.js').read_text(encoding='utf-8'))
 
     def test_footer_has_ecosystem_link_and_institutional_signature(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')

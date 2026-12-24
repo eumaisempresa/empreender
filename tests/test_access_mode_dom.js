@@ -55,7 +55,7 @@ test('app carregado reage a eventos DOM reais: A→B, temporário, locked/expira
   emitUiAccessMode(window, { mode: 'temporary', frontId: FRONT_ID });
   assert.equal(bridge.getMode(), 'temporary');
   assert.equal(Object.keys(bridge.getLearningState().modules).length, 0, 'entrada temporária não conserva estado de conta');
-  assert.equal(window.document.getElementById('save-status').textContent, 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.');
+  assert.equal(window.document.getElementById('save-status').textContent, 'Seu progresso e suas respostas ficam somente nesta sessão. Ao fechar ou recarregar a página, eles serão perdidos.');
 
   emitUiAccessMode(window, { mode: 'account', frontId: FRONT_ID, identityKey: 'A' });
   assert.equal(bridge.replaceLearningState(stateWithMarker('logout')), true);

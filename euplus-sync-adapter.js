@@ -7,7 +7,7 @@
     if (!rootNode || !root.EUPlusFrontStagingBridge || rootNode.dataset.mounted === 'true') return;
     rootNode.dataset.mounted = 'true';
     if (!enabled) {
-      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Cadastro opcional</h2><p>O conteúdo já está aberto sem código de e-mail e sem passe com prazo. Neste ambiente, não há backend habilitado e validado para salvar cadastro, progresso ou trabalhos; não vamos afirmar que esses dados são sincronizados.</p><p>Você pode usar o andamento neste navegador e exportar uma cópia local. Atualizações e novidades são sempre uma escolha separada.</p></section>';
+      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis.</p><p>O progresso e as respostas ficam apenas nesta sessão e serão perdidos ao recarregar ou fechar a página. Você pode imprimir ou salvar o Book em PDF e baixar uma cópia dos dados; esta cópia não pode ser importada automaticamente.</p><p>A solicitação e a emissão de certificados também não estão disponíveis.</p><p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p></section>';
       return;
     }
     var bridge = root.EUPlusFrontStagingBridge;

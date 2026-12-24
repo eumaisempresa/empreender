@@ -57,11 +57,11 @@
     resultBox.hidden = false;
   }
   function failClosed() { resultBox.replaceChildren(); resultBox.hidden = true; status.textContent = 'Nenhum registro público aprovado corresponde a esse código.'; }
-  if (!ready) { button.disabled = true; status.textContent = 'A consulta pública permanece publicada, mas está sem conexão à ponte multifrente. Nenhuma consulta foi enviada.'; }
+  if (!ready) { button.disabled = true; status.textContent = 'A consulta de certificados ainda não está disponível.'; }
   else status.textContent = 'Informe o código e consulte o registro público.';
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (!transport || !transport.enabled) { status.textContent = 'A ponte segura ainda não está configurada; a consulta não foi enviada.'; return; }
+    if (!transport || !transport.enabled) { status.textContent = 'A consulta de certificados ainda não está disponível.'; return; }
     var serial = serialInput.value.trim().toUpperCase();
     if (!/^[A-Z0-9-]{12,80}$/.test(serial)) { failClosed(); status.textContent = 'O formato do código deve ter entre 12 e 80 caracteres alfanuméricos, hífens incluídos.'; return; }
     button.disabled = true; resultBox.hidden = true; status.textContent = 'Consultando o registro…';

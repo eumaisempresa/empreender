@@ -13,7 +13,7 @@
   const BOOK_MIN_CHARS = EUPlusProgress.BOOK_MIN_CHARS;
   const ASSESSMENT_MIN_CHARS = EUPlusProgress.ASSESSMENT_MIN_CHARS;
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS;
-  const TRAIL_WORKLOAD_TEXT = 'Dedicação estimada: 50–60h para toda a trilha (10 cursos e 70 módulos); não há carga horária atribuída por curso.';
+  const TRAIL_WORKLOAD_TEXT = 'Dedicação estimada: 50–60h para toda a trilha (10 cursos e 70 módulos).';
 
   const CONTRIBUTION_MESSAGE = 'Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.';
   const CONTRIBUTION_URL = 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w';
@@ -22,7 +22,7 @@
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
   }
 
-  const TEMPORARY_SESSION_WARNING = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
+  const TEMPORARY_SESSION_WARNING = 'Seu progresso e suas respostas ficam somente nesta sessão. Ao fechar ou recarregar a página, eles serão perdidos.';
 
   function temporarySessionWarning() {
     return accessMode === 'temporary' ? TEMPORARY_SESSION_WARNING : '';
@@ -33,9 +33,9 @@
     if (accessMode === 'account') {
       // Progresso de conta só é persistido pelo servidor após consentimento e confirmação.
       // A chave histórica local não é associada a uma identidade verificada: não ler nem gravar nela.
-      saveStatus.textContent = message || 'Andamento atualizado apenas neste navegador; sincronização de conta não está disponível.';
+      saveStatus.textContent = TEMPORARY_SESSION_WARNING;
     } else {
-      saveStatus.textContent = accessMode === 'temporary' ? 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.' : 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
+      saveStatus.textContent = TEMPORARY_SESSION_WARNING;
     }
     dispatchLearningChange('persist');
   }
@@ -147,6 +147,12 @@
     return courses.find((course) => course.course_id === id);
   }
 
+  function courseWorkload(course) {
+    const minutes = course.estimated_minutes;
+    if (!Number.isInteger(minutes) || minutes < 1) return 'Dedicação a estimar';
+    return `Dedicação estimada: ${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}min`;
+  }
+
   function moduleState(courseId, moduleNumber) {
     return state.modules[courseId]?.[String(moduleNumber)] || {};
   }
@@ -233,7 +239,7 @@
 
   function setMain(content) {
     app.replaceChildren(content);
-    if (location.hash === '#euplus-sync-root') document.getElementById('euplus-sync-root')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (['#euplus-sync-root', '#acesso'].includes(location.hash)) document.getElementById('euplus-sync-root')?.scrollIntoView({ block: 'start', behavior: 'instant' });
     else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
     app.focus({ preventScroll: true });
@@ -273,19 +279,19 @@
     const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
     const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
     overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
-    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso inclui uma mini-prova aplicada. A emissão de certificados está bloqueada até que o serviço de validação seja ativado e testado.'));
+    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso inclui uma mini-prova aplicada. A solicitação e a emissão de certificados ainda não estão disponíveis.'));
     page.appendChild(summary);
 
     const content = el('div', 'content-wrap');
     content.id = 'lista-cursos';
-    content.appendChild(sectionHeading('O PERCURSO', 'De uma ideia inicial a um plano de crescimento', 'Os cursos avançam do entendimento do problema e do cliente até vendas, operação, finanças e crescimento. Você pode seguir a sequência ou abrir o tema que mais ajuda agora.'));
+    content.appendChild(sectionHeading('O PERCURSO', 'De uma ideia inicial a um plano de crescimento', 'Os cursos avançam do entendimento do problema e do cliente até vendas, operação, finanças e crescimento. Você pode seguir a sequência ou abrir o tema que mais ajuda agora. As durações são estimativas de dedicação ativa para leitura, atividades, Book, testes e mini-prova; variam conforme seu ritmo e não incluem espera por outras pessoas.'));
     const grid = el('div', 'course-grid');
     courses.forEach((course, index) => {
       const progress = courseProgress(course);
       const card = el('article', 'course-card');
       const top = el('div', 'course-card-top');
       top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
-      card.append(top, el('h3', '', course.title), el('p', '', course.summary));
+      card.append(top, el('h3', '', course.title), el('p', '', course.summary), el('p', 'course-workload', courseWorkload(course)));
       const mini = el('div', 'progress-mini');
       const activityStatus = progress.complete ? 'Atividades concluídas. O certificado ainda não está disponível para emissão.' : `${progress.books}/7 atividades do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`;
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
@@ -311,10 +317,10 @@
     const heading = el('section', 'page-heading');
     heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · ${course.course_id.replace('curso-', 'CURSO ')}`), el('h1', '', course.title), el('p', '', course.summary), el('p', '', course.objective));
     const meta = el('div', 'course-meta');
-    meta.append(el('span', 'pill', '7 módulos'), el('span', 'pill', '1 teste por módulo'), el('span', 'pill', 'Book preenchível'), el('span', 'pill', 'Mini-prova aplicada'));
+    meta.append(el('span', 'pill', '7 módulos'), el('span', 'pill', '1 teste por módulo'), el('span', 'pill', 'Book preenchível'), el('span', 'pill', 'Mini-prova aplicada'), el('span', 'pill', courseWorkload(course)));
     heading.appendChild(meta);
     const actions = el('div', 'heading-actions no-print');
-    actions.append(link('Abrir o Book do curso', `#book/${course.course_id}`), link(progress.complete ? 'Ver certificado' : 'Requisitos do certificado', `#certificado/${course.course_id}`), link('Voltar à trilha', '#trilha'));
+    actions.append(link('Abrir o Book do curso', `#book/${course.course_id}`), link('Requisitos do certificado', `#certificado/${course.course_id}`), link('Voltar à trilha', '#trilha'));
     heading.appendChild(actions);
     page.appendChild(heading);
 
@@ -652,7 +658,7 @@
       const assessment = ensureObject(state, 'assessments');
       assessment[course.course_id] = { ...assessment[course.course_id], text, justification, completed: true };
       persist('Mini-prova concluída e salva neste navegador.');
-      status.textContent = 'Mini-prova concluída. Para liberar o certificado, aprove os sete testes e complete os sete registros do Book.';
+      status.textContent = 'Mini-prova concluída. Você pode acompanhar os testes e os registros do Book; a emissão de certificados ainda não está disponível.';
       renderAssessment(course);
     });
     panel.append(status, finish);
@@ -682,13 +688,13 @@
     recordCompletionDates();
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Registro de conclusão de aprendizagem'), el('p', '', `Os requisitos de aprendizagem de ${course.title} continuam visíveis. A emissão só será liberada quando o serviço de validação estiver ativo e puder gerar um código verificável.`));
+    heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · APRENDIZAGEM'), el('h1', '', 'Acompanhe seus requisitos'), el('p', '', `Acompanhe as atividades de ${course.title}. A solicitação e a emissão de certificados ainda não estão disponíveis.`));
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 registros do Book com pelo menos ${BOOK_MIN_CHARS} caracteres.`), el('p', '', `Mini-prova escrita: ${progress.assessment ? 'concluída' : `pendente (entrega ${ASSESSMENT_MIN_CHARS}+ caracteres, justificativa ${ASSESSMENT_JUSTIFICATION_MIN_CHARS}+ caracteres e critérios marcados)`}.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? (CERTIFICATE_VALIDATION_ENABLED ? 'Requisitos concluídos nesta trilha. Informe o nome para solicitar o certificado.' : 'Requisitos concluídos, mas a emissão está bloqueada: o serviço de validação precisa ser ativado.') : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova aplicada.');
+    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? (CERTIFICATE_VALIDATION_ENABLED ? 'Requisitos concluídos nesta trilha. Informe o nome para solicitar o certificado.' : 'Atividades concluídas nesta sessão. A emissão de certificados ainda não está disponível.') : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova aplicada.');
     req.appendChild(status);
     wrap.append(heading, req);
-    if (progress.complete) {
+    if (progress.complete && CERTIFICATE_VALIDATION_ENABLED) {
       const form = el('section', 'panel no-print');
       const consentLabel = el('label', 'consent-check');
       const consent = document.createElement('input');
@@ -732,7 +738,7 @@
           el('p', 'certificate-name', certificate.name),
           el('p', 'certificate-note', 'das atividades formativas do curso'),
           el('p', 'certificate-course', course.title),
-          el('p', 'certificate-workload', 'A carga horária é estimada para a trilha inteira; não há carga atribuída por curso.'),
+          el('p', 'certificate-workload', courseWorkload(course)),
           el('p', 'certificate-date', `Data de conclusão registrada: ${new Date(completedAt).toLocaleDateString('pt-BR')}`),
           signatures,
           el('div', 'certificate-verification-reservation', 'Código de verificação: reservado para geração pelo Apps Script · Página de validação: URL do Apps Script pendente.'),
@@ -932,7 +938,7 @@
   function render() {
     // Acesso e cadastro é uma âncora da página, não uma rota de curso.
     // Preserve a home enquanto o navegador rola até o painel, sem 404.
-    if (location.hash === '#euplus-sync-root') {
+    if (['#euplus-sync-root', '#acesso'].includes(location.hash)) {
       if (courses.length) renderHome();
       return;
     }
@@ -992,7 +998,7 @@
   function updateAccountControls() {
     exportButton.hidden = false;
     clearButton.hidden = false;
-    saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.' : TEMPORARY_SESSION_WARNING;
+    saveStatus.textContent = TEMPORARY_SESSION_WARNING;
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Empreender', state }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -1013,7 +1019,7 @@
   });
 
   window.addEventListener('hashchange', () => {
-    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Cadastro e salvamento em conta ainda não estão confirmados; o andamento fica neste navegador.' : 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
+    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = TEMPORARY_SESSION_WARNING;
     render();
   });
   let curriculumLoading = false;
@@ -1071,7 +1077,7 @@
     if (curriculumLoading) return;
     if (curriculumLoaded) { render(); return; }
     curriculumLoading = true;
-    fetch('./data/cursos.json')
+    fetch('./data/cursos.json', { cache: 'no-cache' })
     .then((response) => { if (!response.ok) throw new Error('Não foi possível carregar o manifesto dos cursos.'); return response.json(); })
     .then((manifest) => {
       if (!Array.isArray(manifest) || manifest.length !== 10) throw new Error('A trilha precisa conter os 10 cursos previstos.');
@@ -1117,8 +1123,8 @@
     // Render again after committing the new mode so logout/expiration cannot leave
     // a previously visible Book (or any other learning screen) in the main area.
     render();
-    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Cadastro e salvamento em conta ainda não estão disponíveis ou comprovados; o andamento fica neste navegador.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
+    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = TEMPORARY_SESSION_WARNING;
+    if (accessMode === 'temporary') saveStatus.textContent = TEMPORARY_SESSION_WARNING;
     loadCurriculum();
   });
   updateAccountControls();

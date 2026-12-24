@@ -37,17 +37,19 @@ test('JSDOM isolado reproduz que a sessão em memória some no reload', () => {
 
 test('mensagem de perda aparece antes da saída e não promete importação', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(html, /Seu progresso ainda não está sendo salvo na sua conta\. Se fechar ou recarregar esta página, as respostas podem se perder\./);
-  assert.match(html, /Guarde uma cópia por PDF ou use “Baixar cópia” se esse controle aparecer/i);
-  assert.match(html, /não há importação automática/i);
+  assert.match(html, /Seu progresso e suas respostas ficam somente nesta sessão\. Ao fechar ou recarregar a página, eles serão perdidos\./);
+  assert.match(html, /imprimir ou salvar o Book em PDF e baixar uma cópia dos dados/i);
+  assert.match(html, /não pode ser importada automaticamente/i);
 });
 
 test('contratos de conta e temporário permanecem distintos e a integração continua desligada', () => {
   const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
   const syncUi = fs.readFileSync(path.join(ROOT, 'integrada/euplus-sync-ui.js'), 'utf8');
+  const adapter = fs.readFileSync(path.join(ROOT, 'euplus-sync-adapter.js'), 'utf8');
   assert.match(app, /accessMode === 'temporary' \? TEMPORARY_SESSION_WARNING : ''/);
   assert.match(app, /accessMode === 'account'/);
-  assert.match(app, /sincronização de conta não está disponível/);
+  assert.match(adapter, /var enabled = false/);
+  assert.match(adapter, /O cadastro e o salvamento em conta ainda não estão disponíveis/);
   assert.match(syncUi, /Sincronização não configurada/);
   assert.doesNotMatch(app, /syncEnabled/);
 });

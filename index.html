@@ -74,16 +74,16 @@
   </script>
   <title>EU+ Empreender — uma ideia por vez, um projeto em movimento</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261216e">
+  <link rel="stylesheet" href="styles.css?v=20261224a">
   <link rel="stylesheet" href="integrada/euplus-sync-ui.css?v=20261216e">
   <script src="progress.js" defer></script>
-  <script src="app.js?v=20261222-corrective1" defer></script>
+  <script src="app.js?v=20261224a" defer></script>
   <script src="euplus-mf-config.js?v=20261216e" defer></script>
   <script src="integrada/euplus-course-client.js?v=20261219" defer></script>
   <script src="integrada/euplus-course-progress.js?v=20261216e" defer></script>
   <script src="integrada/euplus-sync-ui.js?v=20261219-c0a1277" defer></script>
   <script src="integrada/euplus-legacy-recovery.js?v=20261216e" defer></script>
-  <script src="euplus-sync-adapter.js?v=20261216e" data-front-id="empreender" defer></script>
+  <script src="euplus-sync-adapter.js?v=20261224a" data-front-id="empreender" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#public-course-summary">Pular para o catálogo de cursos</a>
@@ -105,6 +105,8 @@
       <h1 id="public-course-summary-title">Conheça os cursos da Trilha EU+ Empreender</h1>
       <p class="public-course-summary-intro">Uma trilha de formação prática para tirar ideias do papel, estruturar pequenos negócios e aprender fazendo.</p>
       <div class="public-course-stats" aria-label="Resumo da formação"><span><strong>10</strong> cursos</span><span><strong>70</strong> módulos</span><span><strong>50–60 h</strong> estimadas para toda a trilha</span></div>
+      <details class="public-course-details">
+      <summary>Ver resumo dos 10 cursos</summary>
       <ol class="public-course-list" aria-label="Cursos da Trilha EU+ Empreender">
         <li><span class="public-course-number">01</span><div class="public-course-copy"><strong class="public-course-title">Fundamentos do Empreender</strong><p class="public-course-description">Um curso introdutório e prático da trilha EU+ Empreender para transformar uma ideia em um projeto mais claro, estruturado e validável. Ao longo de sete módulos, o aluno observa situações reais, organiza evidências, formula hipóteses, compara oportunidades e registra um próximo passo possível, sem precisar começar com muitos recursos.</p></div></li>
         <li><span class="public-course-number">02</span><div class="public-course-copy"><strong class="public-course-title">Cliente, Mercado e Oportunidade</strong><p class="public-course-description">Curso prático para compreender quem pode se beneficiar de uma solução, em que contexto, quais alternativas já existem e que evidências ajudam a decidir os próximos passos. A proposta é apoiar quem está tirando uma ideia do papel ou estruturando um pequeno negócio, com investigação acessível, progressiva e cuidadosa, sem confundir hipótese com fato.</p></div></li>
@@ -117,12 +119,13 @@
         <li><span class="public-course-number">09</span><div class="public-course-copy"><strong class="public-course-title">Formalização, Riscos e Governança</strong><p class="public-course-description">Um curso prático e progressivo para quem está tirando uma ideia do papel ou estruturando um pequeno negócio. Você aprenderá a organizar perguntas, listas de verificação, registros e decisões responsáveis, reconhecendo que regras e necessidades variam conforme atividade, município, estado e momento.</p></div></li>
         <li><span class="public-course-number">10</span><div class="public-course-copy"><strong class="public-course-title">Tecnologia, IA e Crescimento Sustentável</strong><p class="public-course-description">Curso prático para transformar uma ideia em um pequeno negócio mais organizado, usando tecnologia e inteligência artificial com crescimento gradual, acessível e responsável.</p></div></li>
       </ol>
-      <p class="public-course-access"><strong>Formação aberta, sem cobrança e sem código de e-mail ou passe com prazo.</strong> Conteúdo aberto diretamente, inclusive por rotas profundas. Solicitar o certificado não exige pagamento, mas a emissão continua bloqueada até o serviço de validação ser ativado. O cadastro é opcional; o andamento fica neste navegador, e não há salvamento em conta disponível ou comprovado.</p>
+      </details>
+      <p class="public-course-access"><strong>Formação aberta, sem cobrança e sem código de e-mail ou passe com prazo.</strong> Conteúdo aberto diretamente, inclusive por rotas profundas. O cadastro e o salvamento em conta ainda não estão disponíveis. O progresso dura somente enquanto esta página permanece aberta. A solicitação e a emissão de certificados ainda não estão disponíveis.</p>
   </div>
   </section>
-  <div id="progress-notice" class="save-strip" aria-live="polite" role="status" aria-label="Aviso sobre o andamento"><span id="save-status">Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.</span><button id="export-backup" type="button" class="text-button" hidden>Baixar cópia</button><button id="clear-data" type="button" class="text-button" hidden>Apagar cópia local</button></div>
+  <div id="progress-notice" class="save-strip" aria-live="polite" role="status" aria-label="Aviso sobre o andamento"><span id="save-status">Seu progresso e suas respostas ficam somente nesta sessão. Ao fechar ou recarregar a página, eles serão perdidos.</span><button id="export-backup" type="button" class="text-button" hidden>Baixar cópia</button><button id="clear-data" type="button" class="text-button" hidden>Apagar dados da sessão</button></div>
   <section id="euplus-legacy-recovery" data-euplus-legacy-recovery hidden aria-label="Recuperação manual do andamento legado"></section>
-  <section id="euplus-sync-root" aria-label="Cadastro opcional e sincronização"></section>
+  <section id="euplus-sync-root" aria-label="Acesso e andamento"></section>
   <main id="app" tabindex="-1">
     <section class="loading-panel" aria-live="polite">
       <p class="eyebrow">EU+ EMPREENDER</p>
@@ -136,7 +139,7 @@
     <p class="footer-signature">Responsável pela formação: Bruno Vieira · Administrador · CRA-ES 28692 · registro em 22/09/2020</p>
     <p>Canal oficial: <a href="https://eumaisempresa.com.br/faleconosco/">faleconosco</a> · <a href="mailto:eumaisempresa@gmail.com">eumaisempresa@gmail.com</a></p>
     <p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p>
-    <small>Sem conta, o andamento fica apenas nesta sessão e pode ser perdido ao recarregar ou fechar a página. Guarde uma cópia por PDF ou use “Baixar cópia” se esse controle aparecer; não há importação automática. Qualquer salvamento em conta depende de serviço ativo e consentimento.</small>
+    <small>O andamento fica apenas nesta sessão e será perdido ao recarregar ou fechar a página. Você pode imprimir ou salvar o Book em PDF e baixar uma cópia dos dados; esta cópia não pode ser importada automaticamente.</small>
   </footer>
 </body>
 </html>
