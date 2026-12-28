@@ -36,7 +36,14 @@ test('a carga real é 57h50 e a página não ativa o backend por padrão', () =>
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
   assert.match(html, /app\.js\?v=20261228v18d/);
-  assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
+  assert.match(html, /euplus-mf-config\.js\?v=20261228v18test1/);
+  assert.match(config, /get\('mfSyntheticV18'\) === '1'/);
+  assert.match(config, /EUPlusMF_STAGING_ENABLED = new URLSearchParams/);
+});
+
+test('o teste sintético só pode usar o identificador exato da URL', () => {
+  assert.match(config, /get\('mfSyntheticV18'\) === '1';/);
+  assert.doesNotMatch(config, /EUPlusMF_STAGING_ENABLED = true/);
 });
 
 test('o preflight temporário foi removido', () => {
