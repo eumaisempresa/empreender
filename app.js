@@ -1339,7 +1339,7 @@
     result.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#f3f6f8;border-radius:8px';
     result.textContent = 'Aguardando iframe…';
     panel.append(title, status, result);
-    Array.from(document.body.children).forEach((child) => { child.hidden = true; });
+    Array.from(document.body.children).forEach((child) => { child.hidden = true; child.style.setProperty('display', 'none', 'important'); });
     document.body.appendChild(panel);
 
     let bridge;
@@ -1356,8 +1356,26 @@
     iframe.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0.01;pointer-events:none;border:0';
     let receivedReady = false;
     let timeoutId = 0;
+    const isDescendant = (root, candidate) => {
+      if (!root || !candidate || root === candidate) return false;
+      const seen = new Set();
+      const visit = (parent) => {
+        if (!parent || seen.has(parent)) return false;
+        seen.add(parent);
+        let count;
+        try { count = Number(parent.length); } catch (_) { return false; }
+        if (!Number.isFinite(count) || count < 0 || count > 100) return false;
+        for (let i = 0; i < count; i += 1) {
+          let child;
+          try { child = parent.frames[i]; } catch (_) { continue; }
+          if (child === candidate || visit(child)) return true;
+        }
+        return false;
+      };
+      return visit(root);
+    };
     const onMessage = (event) => {
-      if (receivedReady || event.source !== iframe.contentWindow || !event.data ||
+      if (receivedReady || !isDescendant(iframe.contentWindow, event.source) || !event.data ||
           event.data.channel !== 'euplus-course-v1' || event.data.type !== 'ready') return;
       receivedReady = true;
       window.clearTimeout(timeoutId);
