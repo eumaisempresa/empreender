@@ -1326,6 +1326,63 @@
     LEARNING_SECTIONS.forEach((section) => { normalized[section] = cloneLearningState(legacy[section] || {}); });
     return normalized;
   }
+  function startBridgeOriginPreflight() {
+    const panel = document.createElement('main');
+    panel.id = 'euplus-mf-bridge-preflight';
+    panel.setAttribute('aria-label', 'Preflight somente leitura da ponte');
+    panel.style.cssText = 'max-width:760px;margin:48px auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:#102536;background:#fff;border:1px solid #ccd6dc;border-radius:12px';
+    const title = document.createElement('h1');
+    title.textContent = 'Verificação técnica da ponte';
+    const status = document.createElement('p');
+    status.textContent = 'Aguardando sinal ready; nenhuma chamada de backend será enviada.';
+    const result = document.createElement('pre');
+    result.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#f3f6f8;border-radius:8px';
+    result.textContent = 'Aguardando iframe…';
+    panel.append(title, status, result);
+    Array.from(document.body.children).forEach((child) => { child.hidden = true; });
+    document.body.appendChild(panel);
+
+    let bridge;
+    try { bridge = new URL(String(window.EUPlusMF_BRIDGE_URL || '')); } catch (_) { bridge = null; }
+    if (!bridge || bridge.origin !== 'https://script.google.com' || bridge.searchParams.get('bridge') !== 'mf') {
+      status.textContent = 'URL da ponte ausente ou fora do destino permitido; nenhum iframe foi aberto.';
+      return;
+    }
+    const expectedOrigin = String(window.EUPlusMF_BRIDGE_ORIGIN || '');
+    const iframe = document.createElement('iframe');
+    iframe.title = 'Ponte EU+ para sinal de disponibilidade';
+    iframe.tabIndex = -1;
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0.01;pointer-events:none;border:0';
+    let receivedReady = false;
+    let timeoutId = 0;
+    const onMessage = (event) => {
+      if (receivedReady || event.source !== iframe.contentWindow || !event.data ||
+          event.data.channel !== 'euplus-course-v1' || event.data.type !== 'ready') return;
+      receivedReady = true;
+      window.clearTimeout(timeoutId);
+      window.removeEventListener('message', onMessage);
+      status.textContent = 'Ponte respondeu com ready. Nenhuma RPC foi enviada.';
+      result.textContent = [
+        `event.origin: ${event.origin}`,
+        `origem configurada: ${expectedOrigin || '(vazia)'}`,
+        `origem coincide: ${String(event.origin === expectedOrigin)}`,
+        `origem do site: ${window.location.origin}`
+      ].join('\n');
+    };
+    window.addEventListener('message', onMessage);
+    timeoutId = window.setTimeout(() => {
+      if (receivedReady) return;
+      window.removeEventListener('message', onMessage);
+      status.textContent = 'Não chegou um sinal ready em 20 segundos. Nenhuma RPC foi enviada.';
+    }, 20000);
+    iframe.src = bridge.href;
+    panel.appendChild(iframe);
+  }
+  if (new URLSearchParams(window.location.search).get('mfBridgePreflight') === '1') {
+    window.EUPlusMF_STAGING_ENABLED = false;
+    window.addEventListener('DOMContentLoaded', startBridgeOriginPreflight, { once: true });
+  }
   window.EUPlusFrontStagingBridge = {
     getCourses: function () { return syncCourseList(); },
     getProgress: function (course) { return window.EUPlusCourseSyncProgress.deriveCourseMarkers(course, state, 'empreender'); },

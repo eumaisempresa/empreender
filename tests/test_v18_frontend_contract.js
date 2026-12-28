@@ -35,6 +35,19 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
 test('a carga real é 57h50 e a página não ativa o backend por padrão', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
-  assert.match(html, /app\.js\?v=20261224v18c/);
+  assert.match(html, /app\.js\?v=20261228v18preflight/);
   assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
+});
+
+test('o preflight só abre no parâmetro dedicado, exibe apenas o status e não chama RPC', () => {
+  const start = app.indexOf('function startBridgeOriginPreflight');
+  const end = app.indexOf('window.EUPlusFrontStagingBridge', start);
+  const preflight = app.slice(start, end);
+  assert.ok(start >= 0 && end > start);
+  assert.match(app, /get\('mfBridgePreflight'\) === '1'/);
+  assert.match(preflight, /event\.source !== iframe\.contentWindow/);
+  assert.match(preflight, /event\.data\.type !== 'ready'/);
+  assert.match(preflight, /iframe\.src = bridge\.href/);
+  assert.match(preflight, /Nenhuma RPC foi enviada/);
+  assert.doesNotMatch(preflight, /\.postMessage\s*\(|google\.script\.run|client\./);
 });
