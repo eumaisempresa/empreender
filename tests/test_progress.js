@@ -62,9 +62,13 @@ test('mini-prova exige entrega, justificativa e todos os critérios', () => {
   assert.equal(courseProgress(course, state).assessment, false);
 });
 
-test('todos os requisitos liberam conclusão', () => {
+test('avaliação final libera o fechamento sem exigir Books ou quizzes', () => {
   const progress = courseProgress(course, completeState());
   assert.deepEqual(progress, { modules: 7, books: 7, total: 7, assessment: true, complete: true });
+  const state = completeState();
+  state.modules = {};
+  state.books = {};
+  assert.equal(courseProgress(course, state).complete, true);
 });
 
 test('respostas antigas sem evidência escrita permanecem salvas, mas não contam como conclusão', () => {

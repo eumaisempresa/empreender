@@ -51,7 +51,10 @@
       books: completedBooks,
       total: modules.length,
       assessment,
-      complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length && assessment,
+      // Quizzes e Books são atividades opcionais de estudo. O fechamento local
+      // depende apenas da avaliação final; a elegibilidade do certificado
+      // continua sendo confirmada exclusivamente pelo servidor.
+      complete: modules.length > 0 && assessment,
     };
   }
 

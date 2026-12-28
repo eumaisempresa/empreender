@@ -114,6 +114,23 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertNotIn('Confirme seu e-mail para acessar', app)
         self.assertIn('Você pode abrir qualquer curso diretamente.', html)
         self.assertIn('sem código de e-mail ou passe com prazo', html)
+        self.assertIn('O cadastro e o salvamento em conta ainda não estão disponíveis.', html)
+        self.assertIn('O Book pode ser impresso ou salvo em PDF', html)
+        self.assertIn('a cópia dos dados não pode ser importada automaticamente', html)
+        self.assertNotIn('O cadastro é opcional; para salvar o andamento na conta', html)
+
+    def test_initial_document_has_one_h1_and_catalog_title_is_secondary(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual(1, html.count('<h1'))
+        self.assertIn('<h2 id="public-course-summary-title">', html)
+
+    def test_continue_targets_pending_learning_before_final_assessment(self):
+        app = (ROOT / 'app.js').read_text(encoding='utf-8')
+        next_step = app[app.index('function nextStepForCourse'):app.index('function resumeTarget')]
+        self.assertIn('for (const module of course.modules)', next_step)
+        self.assertIn('moduleState(course.course_id, module.number).passed !== true', next_step)
+        self.assertIn('!EUPlusProgress.hasMinimumText(bookValue(course.course_id, module.number), BOOK_MIN_CHARS)', next_step)
+        self.assertIn('if (!courseProgress(course).assessment)', next_step)
 
     def test_certificate_requires_registration_issue_consent_final_pass_and_backend_confirmation(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -139,9 +156,9 @@ class StaticApplicationTests(unittest.TestCase):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         progress = (ROOT / 'progress.js').read_text(encoding='utf-8')
         self.assertIn('return EUPlusProgress.courseProgress(course, state);', app)
-        self.assertIn('passedModules === modules.length', progress)
-        self.assertIn('completedBooks === modules.length', progress)
-        self.assertIn('&& assessment', progress)
+        self.assertIn('passedModules', progress)
+        self.assertIn('completedBooks', progress)
+        self.assertIn('complete: modules.length > 0 && assessment', progress)
         certificate = app[app.index('function renderCertificate'):app.index('function renderVolume')]
         self.assertIn('const ruleText', certificate)
         self.assertNotIn('progress.modules', certificate)
