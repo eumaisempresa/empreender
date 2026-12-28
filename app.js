@@ -31,7 +31,7 @@
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
   }
 
-  const TEMPORARY_SESSION_WARNING = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder. O salvamento do andamento é opcional e separado do pedido de certificado.';
+  const TEMPORARY_SESSION_WARNING = 'Seu progresso fica somente nesta sessão. Se fechar ou recarregar esta página, as respostas podem se perder. Você pode baixar uma cópia dos dados; Books podem ser impressos ou salvos em PDF.';
   const ACCOUNT_SESSION_WARNING = 'O progresso desta conta só é salvo após consentimento e confirmação do servidor; uma integração configurada não prova que o serviço esteja saudável.';
 
   function temporarySessionWarning() {
@@ -385,6 +385,15 @@
     else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
     app.focus({ preventScroll: true });
+  }
+  function updateGlobalSections() {
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const parts = hash.split('/');
+    const internalRoute = parts[1] && ['curso', 'book', 'prova', 'certificado'].includes(parts[0]);
+    const presentation = document.getElementById('public-course-summary');
+    const access = document.getElementById('euplus-sync-root');
+    if (presentation) presentation.hidden = Boolean(internalRoute);
+    if (access) access.hidden = Boolean(internalRoute);
   }
 
   function renderHome() {
@@ -879,7 +888,7 @@
       el('p', 'eyebrow', 'AUTOAVALIAÇÃO ABERTA'),
       el('h2', '', 'Mini-prova para seu estudo'),
       el('p', '', course.final_assessment.challenge),
-      el('p', 'field-help', 'Use este formulário para praticar e registrar uma entrega concreta. Sem autorizar o salvamento, fica apenas nesta sessão e pode se perder ao recarregar; quando o salvamento em conta estiver autorizado, o andamento segue as condições da conta. Isso não é aprovação oficial nem promete validade para certificado.'),
+      el('p', 'field-help', 'Use este formulário para praticar e registrar uma entrega concreta. A resposta fica somente nesta sessão e pode se perder ao recarregar; você pode baixar uma cópia dos dados. Isso não é aprovação oficial nem promete validade para certificado.'),
     );
     const form = document.createElement('form');
     const answer = textAreaField('Sua entrega', saved.text || '', 'Descreva a entrega concreta que você realizou.', (value) => { local().text = value; local().completed = false; persist(); updateStatus(); }, `local-assessment-${course.course_id}`, ASSESSMENT_MIN_CHARS);
@@ -934,7 +943,7 @@
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card official-assessment-card');
-    panel.append(el('p', 'eyebrow', 'MINI-PROVA DO CURSO'), el('h2', '', 'Prova final para certificação'), el('p', '', 'O enunciado e a rubrica vêm do serviço de certificados. Envie sua entrega e as notas de cada critério para registrar o resultado.'), el('p', 'field-help', 'Para registrar a prova final, faça o cadastro e autorize separadamente a emissão do certificado. Salvar o andamento é opcional e não altera sua elegibilidade.'), link('Ver requisitos e consentimentos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
+    panel.append(el('p', 'eyebrow', 'MINI-PROVA DO CURSO'), el('h2', '', 'Prova final para certificação'), el('p', '', 'O enunciado e a rubrica vêm do serviço de certificados. Envie sua entrega e as notas de cada critério para registrar o resultado.'), el('p', 'field-help', 'Para registrar a prova final, o cadastro e a emissão de certificado ainda não estão disponíveis nesta página. A resposta fica somente nesta sessão e não altera sua elegibilidade.'), link('Ver requisitos e consentimentos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
     const status = el('p', 'status-line', 'Inicie para carregar o enunciado oficial.'); status.setAttribute('role', 'status');
     const content = el('div', 'official-assessment-content');
     const start = actionButton('Iniciar avaliação oficial', 'button button-primary', async () => {
@@ -1007,7 +1016,7 @@
     const heading = el('div', 'no-print'); heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Requisitos do certificado'), el('p', '', ruleText)); wrap.appendChild(heading);
     if (!window.EUPlusCertificateClient) {
       const unavailable = el('section', 'panel');
-      unavailable.append(el('h2', '', 'Serviço de certificados'), el('p', '', ruleText), el('p', 'status-line', 'Cadastro, solicitação e emissão ainda não estão disponíveis nesta página.'), link('Voltar ao curso', `#curso/${course.course_id}`));
+      unavailable.append(el('h2', '', 'Serviço de certificados'), el('p', 'status-line', 'Cadastro, solicitação e emissão ainda não estão disponíveis nesta página.'), link('Voltar ao curso', `#curso/${course.course_id}`));
       wrap.appendChild(unavailable); page.appendChild(wrap); setMain(page); return;
     }
     const issued = issuedCertificateResults[course.course_id];
@@ -1223,6 +1232,7 @@
   }
 
   function render() {
+    updateGlobalSections();
     // Acesso e cadastro é uma âncora da página, não uma rota de curso.
     // Preserve a home enquanto o navegador rola até o painel, sem 404.
     if (['#euplus-sync-root', '#acesso'].includes(location.hash)) {

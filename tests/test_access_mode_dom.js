@@ -8,7 +8,7 @@ const FRONT_ID = 'empreender';
 const ROOT = path.join(__dirname, '..');
 
 function loadUi(fetchImpl = () => new Promise(() => {})) {
-  const dom = new JSDOM('<!doctype html><title>EU+</title><main id="app"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
+  const dom = new JSDOM('<!doctype html><title>EU+</title><section id="public-course-summary"></section><section id="euplus-sync-root"></section><main id="app"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
     url: 'http://localhost/' + FRONT_ID + '/',
     runScripts: 'outside-only',
   });
@@ -55,7 +55,7 @@ test('app carregado reage a eventos DOM reais: A→B, temporário, locked/expira
   emitUiAccessMode(window, { mode: 'temporary', frontId: FRONT_ID });
   assert.equal(bridge.getMode(), 'temporary');
   assert.equal(Object.keys(bridge.getLearningState().modules).length, 0, 'entrada temporária não conserva estado de conta');
-  assert.match(window.document.getElementById('save-status').textContent, /^Seu progresso ainda não está sendo salvo na sua conta\. Se fechar ou recarregar esta página, as respostas podem se perder\./);
+  assert.match(window.document.getElementById('save-status').textContent, /^Seu progresso fica somente nesta sessão\. Se fechar ou recarregar esta página, as respostas podem se perder\./);
 
   emitUiAccessMode(window, { mode: 'account', frontId: FRONT_ID, identityKey: 'A' });
   assert.equal(bridge.replaceLearningState(stateWithMarker('logout')), true);
@@ -142,5 +142,12 @@ test('catálogo aparece após manifesto e carrega sob demanda só os sete módul
   await tick();
   assert.match(window.document.getElementById('app').textContent, /Microaula de teste/);
   assert.equal(moduleRequests.length, 7);
+  assert.equal(window.document.getElementById('public-course-summary').hidden, true, 'catálogo de apresentação fica oculto na rota interna');
+  assert.equal(window.document.getElementById('euplus-sync-root').hidden, true, 'acesso global fica oculto na rota interna');
+  assert.equal(window.document.querySelector('#app h1')?.textContent, 'Módulo 1', 'o conteúdo interno mantém seu H1 principal');
+  window.location.hash = '#trilha';
+  await tick();
+  assert.equal(window.document.getElementById('public-course-summary').hidden, false, 'catálogo retorna na homepage da trilha');
+  assert.equal(window.document.getElementById('euplus-sync-root').hidden, false, 'acesso retorna na homepage da trilha');
   dom.window.close();
 });
