@@ -14,11 +14,11 @@ test('a URL da ponte ativa a rota MultiFront do Apps Script', () => {
   assert.equal(window.EUPlusMF_STAGING_ENABLED, false);
 });
 
-test('a ponte só é habilitada pelo parâmetro sintético V18 exato', () => {
+test('a ponte permanece desligada inclusive com o antigo parâmetro sintético V18', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'euplus-mf-config.js'), 'utf8');
-  for (const [search, expected] of [['?mfSyntheticV18=0', false], ['?mfSyntheticV18=1', true], ['?mfSyntheticV18=1&other=x', true]]) {
+  for (const search of ['', '?mfSyntheticV18=1', '?mfSyntheticV18=1&other=x']) {
     const window = { location: { search } };
     vm.runInNewContext(source, { window, URLSearchParams });
-    assert.equal(window.EUPlusMF_STAGING_ENABLED, expected, search);
+    assert.equal(window.EUPlusMF_STAGING_ENABLED, false, search);
   }
 });

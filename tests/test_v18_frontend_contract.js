@@ -32,17 +32,16 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
   assert.match(assessment, /Mínimo: \$\{scoring\?\.passScorePercent \|\| 70\}%/);
 });
 
-test('a carga real é 57h50 e a página não ativa o backend por padrão', () => {
+test('a carga real é 57h50 e o backend permanece desligado', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
   assert.match(html, /app\.js\?v=20261228v18d/);
-  assert.match(html, /euplus-mf-config\.js\?v=20261228v18test1/);
-  assert.match(config, /get\('mfSyntheticV18'\) === '1'/);
-  assert.match(config, /EUPlusMF_STAGING_ENABLED = new URLSearchParams/);
+  assert.match(html, /euplus-mf-config\.js\?v=20261228v18test2off/);
+  assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
 });
 
-test('o teste sintético só pode usar o identificador exato da URL', () => {
-  assert.match(config, /get\('mfSyntheticV18'\) === '1';/);
+test('nenhum parâmetro temporário mantém acesso ao backend', () => {
+  assert.doesNotMatch(config, /mfSyntheticV18/);
   assert.doesNotMatch(config, /EUPlusMF_STAGING_ENABLED = true/);
 });
 

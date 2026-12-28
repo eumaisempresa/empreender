@@ -52,8 +52,8 @@ test('contratos de conta e temporário permanecem distintos', () => {
   const adapter = fs.readFileSync(path.join(ROOT, 'euplus-sync-adapter.js'), 'utf8');
   const config = fs.readFileSync(path.join(ROOT, 'euplus-mf-config.js'), 'utf8');
   assert.match(adapter, /root\.EUPlusMF_STAGING_ENABLED === true/);
-  assert.match(config, /get\('mfSyntheticV18'\) === '1'/);
-  assert.doesNotMatch(config, /EUPlusMF_STAGING_ENABLED = true/);
+  assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
+  assert.doesNotMatch(config, /mfSyntheticV18/);
   assert.match(syncUi, /Sincronização não configurada/);
   assert.doesNotMatch(app, /syncEnabled/);
 });
