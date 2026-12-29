@@ -46,13 +46,13 @@ test('logout encerra opt-in efetivo e limpa sessão sem revogar consentimento du
   const x = setup();
   await login(x);
   assert.equal(x.mounted.panel.querySelector('[data-account]').hidden, false);
-  assert.equal(x.calls.consent, 1);
+  assert.equal(x.calls.consent, 0);
   x.mounted.panel.querySelector('[data-action="logout"]').click();
   assert.equal(x.calls.clear, 2, 'limpa coordenador e sessão do cliente');
   assert.equal(x.mounted.panel.querySelector('[data-account]').hidden, true);
   assert.equal(x.mounted.panel.querySelector('[data-entry]').hidden, false);
   assert.deepEqual(x.getState(), emptyState());
-  assert.equal(x.calls.consent, 1, 'logout não chama revogação de consentimento durável');
+  assert.equal(x.calls.consent, 0, 'logout não chama revogação de consentimento durável');
   assert.match(x.mounted.panel.querySelector('[data-status]').textContent, /saiu da conta/i);
   x.mounted.destroy(); x.dom.window.close();
 });

@@ -37,12 +37,12 @@ test('fluxo atual estudo aberto → login OTP → logout → novo login sem endp
   await login(dom, mounted, 'a@example.com');
   assert.equal(calls.requests.length, 1);
   assert.equal(calls.confirmations[0].email, 'a@example.com');
-  assert.equal(calls.consent, 1);
+  assert.equal(calls.consent, 0);
   mounted.panel.querySelector('[data-action="logout"]').click();
   await login(dom, mounted, 'b@example.com');
   assert.equal(calls.requests.length, 2);
   assert.equal(calls.confirmations[1].email, 'b@example.com');
-  assert.equal(calls.consent, 1, 'conta B sem opt-in não sincroniza');
+  assert.equal(calls.consent, 0, 'conta B sem opt-in não sincroniza');
   assert.match(mounted.panel.querySelector('[data-account-label]').textContent, /somente neste navegador/i);
   mounted.destroy(); dom.window.close();
 });

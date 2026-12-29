@@ -16,7 +16,7 @@ test('cadastro permite recusar progresso e só sincroniza com consentimento expl
 
 test('consentimentos de progresso e novidades permanecem parâmetros separados', () => {
   assert.match(source, /registerForm\.elements\.saveProgress\.checked, registerForm\.elements\.materialsOptIn\.checked/);
-  assert.match(source, /setContactMaterialsConsent\(consent\)/);
+  assert.match(source, /setConsentPreferences\(state\.saveProgressConsent === true, consent\)/);
 });
 
 test('cadastro usa OTP próprio quando o cliente novo está disponível', () => {
@@ -32,4 +32,8 @@ test('conta sem consentimento desliga sincronização sem limpar sessão do clie
   assert.match(source, /else coordinator\.optOut\(true\)/);
   assert.match(source, /coordinator\.optOut\(true\);[\s\S]*?clearClientSession\(client\)/);
   assert.match(source, /function clearClientSession\(client\)[\s\S]*?client\.clearSession\(\)/);
+});
+
+test('sincronização não chama mfConsentLearning automaticamente', () => {
+  assert.doesNotMatch(source, /client\.consentLearning\(\)/);
 });

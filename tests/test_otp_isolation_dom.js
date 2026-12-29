@@ -47,7 +47,7 @@ test('A logouta limpa o estado, publica temporary e B sem consentimento não sin
     replaceState: (next, guard) => { if (!guard()) return false; state = next; return true; }
   });
   openLoginAndSubmit(dom, mounted); await tick(); await tick();
-  assert.equal(calls.consents, 1);
+  assert.equal(calls.consents, 0);
   assert.deepEqual(events.at(-1), { mode: 'account', frontId: 'empreender', identityKey: 'account-a', isNewAccount: false });
   mounted.panel.querySelector('[data-action="logout"]').click();
   assert.equal(calls.clears, 2);
@@ -55,7 +55,7 @@ test('A logouta limpa o estado, publica temporary e B sem consentimento não sin
   assert.deepEqual(state.books, {});
   openLoginAndSubmit(dom, mounted, 'b@example.com'); await tick(); await tick();
   assert.equal(calls.logins, 2);
-  assert.equal(calls.consents, 1);
+  assert.equal(calls.consents, 0);
   assert.equal(calls.saves, 1);
   assert.deepEqual(events.at(-1), { mode: 'account', frontId: 'empreender', identityKey: 'account-b', isNewAccount: false });
   assert.match(mounted.panel.querySelector('[data-account-label]').textContent, /somente neste navegador/);

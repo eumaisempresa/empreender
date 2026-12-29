@@ -89,7 +89,7 @@
     Object.keys(result.books).forEach((id) => {
       const item = result.books[id];
       if (!item.text && item.response) item.text = item.response;
-      if (!item.text || item.text.length < 80) throw new Error('Cada Book concluído precisa de resposta com pelo menos 80 caracteres.');
+      if (item.text !== undefined && item.text.length < 80) throw new Error('Cada Book concluído precisa de resposta com pelo menos 80 caracteres.');
     });
     if (source.booksText !== undefined) {
       if (typeof source.booksText !== 'string' || cleanString(source.booksText, 5000).length < 80) throw new Error('Texto de Books insuficiente.');

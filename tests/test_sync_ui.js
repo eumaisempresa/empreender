@@ -119,11 +119,11 @@ test('primeira associação preserva o estado temporário e segunda identidade l
   assert.deepEqual(local.books, {});
 });
 
-test('corrida enfileirada após logout não chama consentimento da conta anterior', async () => {
-  let consentCalls = 0;
+test('corrida enfileirada após logout não chama consentimento automático nem acessa conta anterior', async () => {
+  let loadCalls = 0;
   let release;
-  const client = { consentLearning: () => { consentCalls += 1; return new Promise(r => { release = r; }); }, getLearningState: async () => ({ found: false }), saveLearningState: async () => ({ saved: true, revision: 1 }) };
-  const c = require('../integrada/euplus-sync-ui.js').createCoordinator({ client, getState: () => empty });
+  const client = { consentLearning: async () => {}, getLearningState: () => { loadCalls += 1; return new Promise(r => { release = r; }); }, saveLearningState: async () => ({ saved: true, revision: 1 }) };
+  const c = createCoordinator({ client, getState: () => empty });
   c.optIn();
   const first = c.syncAll();
   await new Promise(r => setImmediate(r));
@@ -132,7 +132,7 @@ test('corrida enfileirada após logout não chama consentimento da conta anterio
   release();
   assert.deepEqual(await first, { stale: true });
   assert.deepEqual(await second, { stale: true });
-  assert.equal(consentCalls, 1);
+  assert.equal(loadCalls, 1);
 });
 
 

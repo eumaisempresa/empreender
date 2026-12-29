@@ -81,6 +81,17 @@
         return { applied: true };
       });
     }
+    function saveCourseSnapshots() {
+      if (!client || typeof client.saveCourseProgress !== 'function' || typeof o.getProgress !== 'function') return Promise.resolve();
+      var courses = getCourses();
+      return Promise.all(courses.map(function (course) {
+        var id = courseId(course);
+        if (!id) return Promise.resolve();
+        var progress;
+        try { progress = o.getProgress(course); } catch (error) { return Promise.reject(error); }
+        return Promise.resolve(client.saveCourseProgress(id, progress));
+      }));
+    }
     function saveSnapshot(snapshot, expected) {
       requireOptIn(); var sent = clone(snapshot), g = generation;
       return Promise.resolve(client.saveLearningState(sent, expected)).then(function (result) {
@@ -89,16 +100,17 @@
         if (!result || result.saved !== true) throw new Error('Salvamento não confirmado pelo servidor.');
         revision = result.revision == null ? expected : result.revision;
         var current = same(localState(), sent);
+        var courseSave = current ? saveCourseSnapshots() : Promise.resolve();
         if (current && typeof o.onSaved === 'function') o.onSaved({ saved: true, revision: revision });
         if (!current && optedIn && !conflict) scheduleAutosave();
-        return current ? { saved: true, revision: revision } : { saved: false, superseded: true, revision: revision };
+        return courseSave.then(function () { return current ? { saved: true, revision: revision } : { saved: false, superseded: true, revision: revision }; });
       });
     }
     function fullSync() {
       requireOptIn();
-      if (!client || typeof client.consentLearning !== 'function' || typeof client.getLearningState !== 'function' || typeof client.saveLearningState !== 'function') return Promise.reject(new Error('Sincronização não configurada.'));
+      if (!client || typeof client.getLearningState !== 'function' || typeof client.saveLearningState !== 'function') return Promise.reject(new Error('Sincronização não configurada.'));
       var g = generation;
-      return enqueue(function () { if (g !== generation || !optedIn) return Promise.resolve({ stale: true }); return Promise.resolve(client.consentLearning()).then(function () { if (g !== generation) return { stale: true }; return client.getLearningState(); }).then(function (remote) {
+      return enqueue(function () { if (g !== generation || !optedIn) return Promise.resolve({ stale: true }); return Promise.resolve(client.getLearningState()).then(function (remote) {
         if (g !== generation) return { stale: true };
         var local = localState(), found = remote && remote.found === true, remoteState = found ? (remote.state || {}) : null;
         revision = found ? (remote.revision || 0) : 0;
@@ -195,7 +207,7 @@
       panel.querySelector('[data-account-label]').textContent = canSync ? 'Conta ativa. O andamento será salvo quando sincronizado.' : 'Conta ativa. O andamento permanece somente neste navegador porque o salvamento não foi autorizado.';
       say(canSync ? (isNew ? 'Cadastro criado; sincronizando…' : 'Login concluído; verificando andamento…') : 'Conta ativa sem sincronização de andamento.');
       var e = epoch;
-      if (client && typeof client.getContactMaterialsConsent === 'function') Promise.resolve(client.getContactMaterialsConsent()).then(function (x) { if (current(e)) panel.querySelector('[data-news]').checked = obj(x).consented === true; }).catch(function () {});
+      panel.querySelector('[data-news]').checked = state.newsConsent === true;
       if (canSync) coordinator.syncAll().then(function (x) { if (current(e) && x && x.saved) say(isNew ? 'Cadastro criado e andamento sincronizado.' : 'Login concluído e andamento sincronizado.'); }).catch(function (x) { if (current(e)) { if (isExpiredAccessError(x)) clearSession('A sessão da conta expirou ou é inválida. Você pode entrar novamente.'); else say('Conta ativa; sincronização não confirmada: ' + errorText(x), true); } });
     }
     panel.querySelector('[data-action="study"]').addEventListener('click', function () { say('Você pode estudar sem conta e sem código.'); });
@@ -223,7 +235,7 @@
       say('Validando o código de login…');
       Promise.resolve(client.confirmEmailCode(email, code)).then(function (r) { if (current(e)) activateAccount(r, false, false); }).catch(function (x) { if (current(e)) say('Código de login não validado: ' + errorText(x), true); });
     });
-    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var e = epoch, consent = panel.querySelector('[data-news]').checked; if (!client || typeof client.setContactMaterialsConsent !== 'function') return say('Preferência não configurada nesta cópia.', true); say('Salvando sua preferência…'); Promise.resolve(client.setContactMaterialsConsent(consent)).then(function () { if (current(e)) say(consent ? 'Autorização registrada.' : 'Autorização removida.'); }).catch(function (x) { if (current(e)) say('Preferência não salva: ' + errorText(x), true); }); });
+    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var e = epoch, consent = panel.querySelector('[data-news]').checked, state = client && typeof client.getAccountState === 'function' ? obj(client.getAccountState()) : {}; if (!client || typeof client.setConsentPreferences !== 'function') return say('Preferência não configurada nesta cópia.', true); say('Salvando sua preferência…'); Promise.resolve(client.setConsentPreferences(state.saveProgressConsent === true, consent)).then(function () { if (current(e)) say(consent ? 'Autorização registrada.' : 'Autorização removida.'); }).catch(function (x) { if (current(e)) say('Preferência não salva: ' + errorText(x), true); }); });
     panel.querySelector('[data-action="logout"]').addEventListener('click', function () { clearSession('Você saiu da conta. Você pode continuar estudando ou entrar novamente.'); });
     o.onSaved = function (r) { if (r && r.saved === true) say(r.restored === true ? 'Andamento recuperado da conta.' : 'Andamento salvo na conta.'); };
     return { coordinator: coordinator, panel: panel, access: null, destroy: function () { if (destroyed) return; destroyed = true; epoch += 1; coordinator.close(); panel.remove(); } };

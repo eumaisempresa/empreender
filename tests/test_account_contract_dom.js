@@ -61,7 +61,7 @@ test('login por request/confirmEmailCode salva o estado somente após confirmaç
     await login(dom, mounted);
     assert.deepEqual(calls.request, ['aluno@example.com']);
     assert.deepEqual(calls.confirm, [{ email: 'aluno@example.com', code: '123456' }]);
-    assert.equal(calls.consent, 1);
+    assert.equal(calls.consent, 0);
     assert.equal(calls.load, 1);
     assert.equal(calls.save.length, 1);
     assert.deepEqual(calls.save[0].state, state);
