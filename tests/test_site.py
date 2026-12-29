@@ -91,16 +91,16 @@ class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn('src="app.js?v=20261228v18d"', html)
-        self.assertIn('src="euplus-mf-config.js?v=20261228v18test2off"', html)
+        self.assertIn('src="euplus-mf-config.js?v=20261229v22sync"', html)
         self.assertIn('src="integrada/euplus-course-client.js?v=20261224v16"', html)
         self.assertIn('src="integrada/euplus-sync-ui.js?v=20261224v16"', html)
-        self.assertIn('src="euplus-sync-adapter.js?v=20261224v16"', html)
+        self.assertIn('src="euplus-sync-adapter.js?v=20261229v22sync"', html)
         self.assertIn('href="styles.css?v=20261224v16"', html)
         self.assertIn('href="integrada/euplus-sync-ui.css?v=20261216e"', html)
         self.assertIn('57h50', html)
         self.assertNotIn('50–60h para toda a trilha', html)
 
-    def test_no_backend_or_registration_is_wired_and_storage_key_is_unchanged(self):
+    def test_v22_account_bridge_does_not_replace_local_storage_key(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8').casefold()
         self.assertIn('euplus.empreender.progress.v1', app)
         self.assertIn('localstorage', app)
@@ -112,9 +112,9 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn("let accessMode = 'temporary';", app)
         self.assertNotIn("accessMode === 'locked'", app)
         self.assertNotIn('Confirme seu e-mail para acessar', app)
-        self.assertIn('Você pode abrir qualquer curso diretamente.', html)
-        self.assertIn('sem código de e-mail ou passe com prazo', html)
-        self.assertIn('O cadastro e o salvamento em conta ainda não estão disponíveis.', html)
+        self.assertIn('Você pode abrir qualquer curso diretamente ou criar uma conta opcional', html)
+        self.assertIn('sem cobrança e sem bloqueio de cadastro', html)
+        self.assertIn('criar uma conta opcional', html)
         self.assertIn('O Book pode ser impresso ou salvo em PDF', html)
         self.assertIn('a cópia dos dados não pode ser importada automaticamente', html)
         self.assertNotIn('O cadastro é opcional; para salvar o andamento na conta', html)

@@ -3,6 +3,7 @@
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
   var enabled = root.EUPlusMF_STAGING_ENABLED === true;
+  var certificateEnabled = root.EUPlusMF_CERTIFICATE_ENABLED === true;
 
   function removeCertificateFacade() {
     if (root.EUPlusCertificateClient) {
@@ -51,12 +52,13 @@
       normalizeLegacy: function (value) { return bridge.normalizeLegacy(value); }
     });
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false });
-    if (typeof client.revokeCertificateDisplayByToken === 'function') {
+    if (certificateEnabled && typeof client.revokeCertificateDisplayByToken === 'function') {
       root.EUPlusCertificateRevocationClient = {
         revokeCertificateDisplayByToken: function (token) { return client.revokeCertificateDisplayByToken(token); }
       };
     }
     ['issueCourseCertificate', 'issueGuestCourseCertificate'].forEach(function (method) {
+      if (!certificateEnabled) return;
       if (typeof client[method] !== 'function') return;
       var issue = client[method];
       client[method] = function () {
@@ -70,7 +72,7 @@
         });
       };
     });
-    root.EUPlusCertificateClient = createCertificateFacade(client);
+    if (certificateEnabled) root.EUPlusCertificateClient = createCertificateFacade(client);
     var dispose = client.dispose;
     client.dispose = function () {
       removeCertificateFacade();

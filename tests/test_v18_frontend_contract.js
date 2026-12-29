@@ -9,7 +9,7 @@ const certificate = app.slice(app.indexOf('function renderCertificate'), app.ind
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const config = fs.readFileSync(path.join(ROOT, 'euplus-mf-config.js'), 'utf8');
 
-test('V18 mostra os requisitos de certificado aprovados e mantém Books fora do fluxo de emissão', () => {
+test('V22 mantém requisitos de certificado separados e Books fora do fluxo de emissão', () => {
   assert.match(certificate, /cadastro, consentimento explícito de emissão e aprovação na prova final deste curso com pelo menos 70%/);
   assert.match(certificate, /Books, testes de módulo, atividades adicionais e consentimento para salvar progresso não são condições de emissão/);
   assert.match(certificate, /if \(accessMode !== 'account' \|\| !accountIdentity\)/);
@@ -32,17 +32,18 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
   assert.match(assessment, /Mínimo: \$\{scoring\?\.passScorePercent \|\| 70\}%/);
 });
 
-test('a carga real é 57h50 e o backend permanece desligado', () => {
+test('a carga real é 57h50 e cadastro/sync V22 permanecem habilitados', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
   assert.match(html, /app\.js\?v=20261228v18d/);
-  assert.match(html, /euplus-mf-config\.js\?v=20261228v18test2off/);
-  assert.match(config, /EUPlusMF_STAGING_ENABLED = false/);
+  assert.match(html, /euplus-mf-config\.js\?v=20261229v22sync/);
+  assert.match(config, /EUPlusMF_STAGING_ENABLED = true/);
+  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED = false/);
 });
 
-test('nenhum parâmetro temporário mantém acesso ao backend', () => {
+test('nenhum parâmetro temporário controla o acesso V22', () => {
   assert.doesNotMatch(config, /mfSyntheticV18/);
-  assert.doesNotMatch(config, /EUPlusMF_STAGING_ENABLED = true/);
+  assert.match(config, /EUPlusMF_STAGING_ENABLED = true/);
 });
 
 test('o preflight temporário foi removido', () => {

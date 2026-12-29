@@ -11,7 +11,7 @@ const EXPECTED_KEYS = [
   'submitFinalAssessment', 'getCourseCertificationStatus', 'issueCourseCertificate'
 ];
 
-function load(enabled, client) {
+function load(enabled, client, certificateEnabled = false) {
   const syncRoot = { dataset: {}, innerHTML: '' };
   const listeners = {};
   const document = {
@@ -21,6 +21,7 @@ function load(enabled, client) {
   };
   const window = {
     EUPlusMF_STAGING_ENABLED: enabled,
+    EUPlusMF_CERTIFICATE_ENABLED: certificateEnabled,
     EUPlusFrontStagingBridge: {
       getMode: () => 'local', getLearningState: () => ({}), replaceLearningState: () => true,
       normalizeLegacy: (value) => value, getCourses: () => [], getProgress: () => ({})
@@ -47,6 +48,12 @@ test('adapter disabled preserves message, does not create client and does not ex
   assert.match(result.syncRoot.innerHTML, /solicitação e a emissão de certificados também não estão disponíveis/);
 });
 
+test('sync V22 habilitado não expõe certificado enquanto o flag separado está desligado', () => {
+  const result = load(true, {});
+  assert.equal('EUPlusCertificateClient' in result.window, false);
+  assert.equal('EUPlusCertificateRevocationClient' in result.window, false);
+});
+
 test('adapter enabled exposes only allowlisted wrappers and never exposes session token', async () => {
   const calls = [];
   const client = {
@@ -63,7 +70,7 @@ test('adapter enabled exposes only allowlisted wrappers and never exposes sessio
     issueCourseCertificate: (...args) => { calls.push(['issueCourseCertificate', ...args]); return Promise.resolve({ issued: true }); },
     dispose() {}
   };
-  const result = load(true, client);
+  const result = load(true, client, true);
   const facade = result.window.EUPlusCertificateClient;
   assert.deepEqual(Object.keys(facade), EXPECTED_KEYS);
   assert.equal(facade.hasSession(), true);
