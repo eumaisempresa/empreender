@@ -88,8 +88,8 @@ test('certificado Empreender não depende de Books nem chama salvamento de evid�
   const calls = []; const client = {
     hasSession: () => true,
     getCourseCertificationStatus: async () => { calls.push('status'); return { eligible: false, message: 'Ainda não elegível' }; },
-    setCertificateConsent: async (value) => { calls.push(['issue-consent', value]); return {}; },
-    setCertificateDisplayConsent: async (value) => { calls.push(['display-consent', value]); return {}; },
+    setCertificateConsent: async (value) => { calls.push(['issue-consent', value]); return { saved: true, certificateConsent: value }; },
+    setCertificateDisplayConsent: async (value) => { calls.push(['display-consent', value]); return { saved: true, certificateDisplayConsent: value }; },
     issueCourseCertificate: async (...args) => { calls.push(['issue', ...args]); return { issued: true, code: 'REAL-1' }; }
   };
   const dom = load(client);
@@ -122,7 +122,8 @@ test('emissão completa renderiza o certificado obrigatório sem exigir Books', 
   let evidenceCalls = 0;
   const client = {
     hasSession: () => true,
-    setCertificateConsent: async () => ({ saved: true }),
+    setCertificateConsent: async () => ({ saved: true, certificateConsent: true }),
+    setCertificateDisplayConsent: async () => ({ saved: true, certificateDisplayConsent: true }),
     getCourseCertificationStatus: async () => ({ eligible: true }),
     issueCourseCertificate: async () => ({ issued: true, printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', code: 'REAL-COMPLETE' }),
     saveCertificateEvidence: async () => { evidenceCalls += 1; throw new Error('não deve ser chamado'); }
@@ -134,6 +135,9 @@ test('emissão completa renderiza o certificado obrigatório sem exigir Books', 
     const page = dom.window.document;
     page.querySelector('input[type="checkbox"]').checked = true;
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
+    await tick();
+    page.querySelectorAll('input[type="checkbox"]')[1].checked = true;
+    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de exibição')).click();
     await tick();
     page.querySelector('input.text-input').value = 'Ana Silva';
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado')).click();
@@ -154,7 +158,7 @@ test('retorno tardio incompleto com token válido só volta para a identidade A 
   let release;
   const client = {
     hasSession: () => true,
-    setCertificateConsent: async () => ({ saved: true }),
+    setCertificateConsent: async () => ({ saved: true, certificateConsent: true }),
     getCourseCertificationStatus: async () => ({ eligible: true }),
     issueCourseCertificate: async () => new Promise((resolve) => { release = resolve; }),
   };
@@ -261,8 +265,8 @@ test('consentimento de emissão não é pré-marcado após logout e novo login, 
     setCertificateConsent: (value) => {
       calls.push(value);
       consentCalls += 1;
-      if (consentCalls === 1) { backendConsent = value; return Promise.resolve({ saved: true }); }
-      return new Promise((resolve) => { release = () => { resolve({ saved: true }); }; });
+      if (consentCalls === 1) { backendConsent = value; return Promise.resolve({ saved: true, certificateConsent: true }); }
+      return new Promise((resolve) => { release = () => { resolve({ saved: true, certificateConsent: true }); }; });
     }
   };
   const dom = load(client);
@@ -303,5 +307,147 @@ test('consentimento de emissão não é pré-marcado após logout e novo login, 
     assert.equal(backendConsent, false);
     assert.equal(checkbox().checked, false);
     assert.deepEqual(calls, [true, true]);
+  } finally { dom.window.close(); }
+});
+
+test('resposta genérica não confirma consentimento nem permite pedido; exibição permanece independente', async () => {
+  const calls = [];
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async (value) => { calls.push(['issue-consent', value]); return {}; },
+    setCertificateDisplayConsent: async (value) => { calls.push(['display-consent', value]); return { saved: true }; },
+    getCourseCertificationStatus: async () => { calls.push('status'); return { eligible: true }; },
+    issueCourseCertificate: async (...args) => { calls.push(['issue', ...args]); return { issued: true }; }
+  };
+  const dom = load(client);
+  try {
+    dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'empreender', identityKey: 'account-unconfirmed' } }));
+    await open(dom, '#certificado/curso-01');
+    const page = dom.window.document;
+    const button = (text) => [...page.querySelectorAll('button')].find((item) => item.textContent.includes(text));
+    const boxes = () => [...page.querySelectorAll('input[type="checkbox"]')];
+    boxes()[0].checked = true;
+    button('Registrar consentimento de emissão').click(); await tick();
+    assert.match(page.body.textContent, /não confirmou o consentimento de emissão/i);
+    page.querySelector('input.text-input').value = 'Ana Silva';
+    button('Emitir certificado').click(); await tick();
+    assert.deepEqual(calls, [['issue-consent', true]], 'emissão não pode ser chamada após resposta genérica');
+    boxes()[1].checked = true;
+    button('Registrar consentimento de exibição').click(); await tick();
+    assert.match(page.body.textContent, /não confirmou o consentimento de exibição/i);
+    assert.equal(boxes()[0].checked, true);
+    assert.equal(calls.some((item) => Array.isArray(item) && item[0] === 'issue'), false);
+  } finally { dom.window.close(); }
+});
+
+test('consentimentos aceitos exigem saved e o campo semântico correspondente ao pedido', async () => {
+  const calls = [];
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async (value) => { calls.push(['issue-consent', value]); return { saved: true, certificateConsent: value }; },
+    setCertificateDisplayConsent: async (value) => { calls.push(['display-consent', value]); return { saved: true, certificateDisplayConsent: value }; },
+    getCourseCertificationStatus: async () => { calls.push('status'); return { eligible: false }; },
+    issueCourseCertificate: async (...args) => { calls.push(['issue', ...args]); return { issued: true }; }
+  };
+  const dom = load(client);
+  try {
+    dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'empreender', identityKey: 'account-explicit' } }));
+    await open(dom, '#certificado/curso-01');
+    const page = dom.window.document;
+    const button = (text) => [...page.querySelectorAll('button')].find((item) => item.textContent.includes(text));
+    const boxes = [...page.querySelectorAll('input[type="checkbox"]')];
+    boxes[0].checked = true; button('Registrar consentimento de emissão').click(); await tick();
+    assert.match(page.body.textContent, /Consentimento de emissão registrado/i);
+    boxes[1].checked = true; button('Registrar consentimento de exibição').click(); await tick();
+    assert.match(page.body.textContent, /Consentimento de exibição registrado/i);
+    assert.equal(calls.some((item) => Array.isArray(item) && item[0] === 'issue'), false);
+    assert.deepEqual(calls, [['issue-consent', true], ['display-consent', true]]);
+  } finally { dom.window.close(); }
+});
+
+test('documento emitido independe de exibição pública, mas some ao retirar emissão', async () => {
+  const token = 'a'.repeat(64);
+  let printCalls = 0;
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value, revocationTokens: [token] }),
+    getCourseCertificationStatus: async () => ({ eligible: true }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-PRINT', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: token })
+  };
+  const dom = load(client);
+  try {
+    dom.window.print = () => { printCalls += 1; };
+    dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'empreender', identityKey: 'account-print' } }));
+    await open(dom, '#certificado/curso-01');
+    const buttons = () => [...dom.window.document.querySelectorAll('button')];
+    const byText = (text) => buttons().find((button) => button.textContent.includes(text));
+    const boxes = () => [...dom.window.document.querySelectorAll('input[type="checkbox"]')];
+    boxes()[0].checked = true; byText('Registrar consentimento de emissão').click(); await tick();
+    boxes()[1].checked = true; byText('Registrar consentimento de exibição').click(); await tick();
+    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; byText('Emitir certificado').click(); await tick(); await tick();
+    assert.ok(dom.window.document.querySelector('.certificate-paper'));
+    byText('Imprimir / salvar em PDF').click(); assert.equal(printCalls, 1);
+    boxes()[1].checked = false; boxes()[1].dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+    assert.ok(dom.window.document.querySelector('.certificate-paper'), 'retirar exibição pública não remove o documento privado');
+    byText('Imprimir / salvar em PDF').click(); assert.equal(printCalls, 2, 'impressão continua liberada sem exibição pública');
+    boxes()[0].checked = false; boxes()[0].dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+    assert.equal(dom.window.document.querySelector('.certificate-paper'), null, 'retirar emissão remove o documento imprimível');
+    assert.equal(Array.from(dom.window.document.querySelectorAll('button')).some((button) => button.textContent.includes('Imprimir / salvar em PDF')), false, 'Ctrl+P não encontra documento imprimível');
+    boxes()[0].checked = true; byText('Registrar consentimento de emissão').click(); await tick();
+    await open(dom, '#certificado/curso-01');
+    assert.ok(dom.window.document.querySelector('.certificate-paper'), 'novo aceite de emissão confirmado restaura o documento');
+    assert.equal(dom.window.document.querySelector('code.private-credential-value').textContent, token, 'token privado é preservado');
+  } finally { dom.window.close(); }
+});
+
+test('revogação pública não remove o certificado privado nem seu cache', async () => {
+  const token = 'b'.repeat(64); let revocationCalls = 0;
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-REVOKE', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: token })
+  };
+  const dom = load(client);
+  try {
+    dom.window.EUPlusCertificateRevocationClient = { revokeByToken: async (value) => { revocationCalls += 1; assert.equal(value, token); return { revoked: true }; } };
+    dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'empreender', identityKey: 'account-revoke' } }));
+    await open(dom, '#certificado/curso-01');
+    const button = (text) => [...dom.window.document.querySelectorAll('button')].find((item) => item.textContent.includes(text));
+    const boxes = [...dom.window.document.querySelectorAll('input[type="checkbox"]')];
+    boxes[0].checked = true; button('Registrar consentimento de emissão').click(); await tick();
+    boxes[1].checked = true; button('Registrar consentimento de exibição').click(); await tick();
+    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; button('Emitir certificado').click(); await tick(); await tick();
+    assert.ok(dom.window.document.querySelector('.certificate-paper'));
+    const credentialInput = dom.window.document.querySelector('input[type="password"]'); credentialInput.value = token;
+    button('Revogar exibição pública').click(); await tick();
+    assert.equal(revocationCalls, 1); assert.ok(dom.window.document.querySelector('.certificate-paper'));
+    assert.match(dom.window.document.body.textContent, /Exibição pública revogada/);
+  } finally { dom.window.close(); }
+});
+
+test('trocar identidade não reapresenta documento nem consentimento da sessão anterior', async () => {
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
+    setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-IDENTITY', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z' })
+  };
+  const dom = load(client);
+  try {
+    const mode = (identityKey) => dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'empreender', identityKey } }));
+    mode('account-A'); await open(dom, '#certificado/curso-01');
+    const button = (text) => [...dom.window.document.querySelectorAll('button')].find((item) => item.textContent.includes(text));
+    const boxes = [...dom.window.document.querySelectorAll('input[type="checkbox"]')];
+    boxes[0].checked = true; button('Registrar consentimento de emissão').click(); await tick();
+    boxes[1].checked = true; button('Registrar consentimento de exibição').click(); await tick();
+    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; button('Emitir certificado').click(); await tick(); await tick();
+    assert.ok(dom.window.document.querySelector('.certificate-paper'));
+    mode('account-B'); await open(dom, '#certificado/curso-01');
+    assert.equal(dom.window.document.querySelector('.certificate-paper'), null);
+    assert.equal([...dom.window.document.querySelectorAll('input[type="checkbox"]')][1].checked, false);
   } finally { dom.window.close(); }
 });

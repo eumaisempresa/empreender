@@ -163,7 +163,7 @@ test('emissão não chama issue após status de A resolver quando sessão já mu
   const calls = [];
   const client = {
     hasSession: () => true,
-    setCertificateConsent: () => Promise.resolve({ saved: true }),
+    setCertificateConsent: () => Promise.resolve({ saved: true, certificateConsent: true }),
     getCourseCertificationStatus: () => { calls.push('status'); return new Promise((resolve) => { releaseStatus = resolve; }); },
     issueCourseCertificate: () => { calls.push('issue'); return Promise.resolve({ issued: true }); },
   };

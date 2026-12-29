@@ -90,7 +90,7 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261228v18d"', html)
+        self.assertIn('src="app.js?v=20261229v23consentguard"', html)
         self.assertIn('src="euplus-mf-config.js?v=20261229v22sync"', html)
         self.assertIn('src="integrada/euplus-course-client.js?v=20261229diagnostics-removed"', html)
         self.assertIn('src="integrada/euplus-sync-ui.js?v=20261224v16"', html)
@@ -138,10 +138,12 @@ class StaticApplicationTests(unittest.TestCase):
         # Empreender exige cadastro, consentimento explícito de emissão, prova final aprovada
         # e confirmação do servidor; Books e quizzes de módulo são atividades de estudo.
         self.assertIn('Consentimentos separados', app)
-        self.assertIn('Autorizo separadamente a emissão do certificado e o registro permanente mínimo', app)
-        self.assertIn('Autorizo, separadamente e de forma opcional, que a validação pública mostre meu primeiro nome e a data do certificado', app)
+        self.assertIn('Li e aceito os termos de emissão do certificado e autorizo, separadamente, sua emissão', app)
+        self.assertIn('somente meu primeiro nome e a data do certificado; posso revogar esta autorização', app)
         self.assertIn("typeof client.setCertificateConsent !== 'function'", app)
         self.assertIn('if (!issueConsent.checked || !issueConsentConfirmed)', app)
+        self.assertIn("backendConsentConfirmed(result, requestedConsent, 'certificateConsent')", app)
+        self.assertIn("backendConsentConfirmed(result, requestedConsent, 'certificateDisplayConsent')", app)
         self.assertIn('aprovação na prova final deste curso com pelo menos 70%', certificate)
         self.assertIn("if (accessMode !== 'account' || !accountIdentity)", certificate)
         self.assertIn('const eligibility = await client.getCourseCertificationStatus(course.course_id);', certificate)

@@ -18,6 +18,9 @@
   // Confirmações de emissão ficam somente nesta aba e somente para a identidade
   // e geração exatas da sessão que recebeu a confirmação do servidor.
   const certificateIssueConsentBySession = new Map();
+  // A exibição e a impressão também exigem confirmação explícita na identidade
+  // e geração atuais; marcar a caixa, por si só, nunca libera o documento.
+  const certificateDisplayConsentBySession = new Map();
   let state = emptyState();
   const BOOK_MIN_CHARS = EUPlusProgress.BOOK_MIN_CHARS;
   const ASSESSMENT_MIN_CHARS = EUPlusProgress.ASSESSMENT_MIN_CHARS;
@@ -124,6 +127,30 @@
     return token ? token.trim().toLowerCase() : '';
   }
 
+  function rememberRevocationTokens(result) {
+    const tokens = [];
+    const single = issuedRevocationCredential(result);
+    if (single) tokens.push(single);
+    if (Array.isArray(result?.revocationTokens)) result.revocationTokens.forEach((token) => {
+      if (validRevocationCredential(token)) tokens.push(token.trim().toLowerCase());
+    });
+    tokens.forEach((token) => {
+      if (!privateRevocationCredentials.includes(token)) privateRevocationCredentials = [...privateRevocationCredentials, token];
+    });
+  }
+
+  function clearIssuedCertificateDisplay(discardResult = false) {
+    if (discardResult) Object.keys(issuedCertificateResults).forEach((courseId) => { delete issuedCertificateResults[courseId]; });
+    const paper = document.querySelector('.certificate-paper');
+    if (paper) {
+      const printActions = paper.nextElementSibling;
+      const contribution = printActions && printActions.nextElementSibling;
+      paper.remove();
+      if (printActions?.classList.contains('actions-row')) printActions.remove();
+      if (contribution?.classList.contains('contribution-panel')) contribution.remove();
+    }
+  }
+
   function copyPrivateCredential(token, status) {
     if (!validRevocationCredential(token)) return;
     if (window.navigator.clipboard?.writeText) {
@@ -183,7 +210,8 @@
       if (typeof revokeByToken !== 'function') { status.textContent = 'A integração de revogação está desabilitada no momento; a credencial não foi enviada.'; return; }
       revoke.disabled = true;
       Promise.resolve(revokeByToken.call(handler, token)).then((result) => {
-        status.textContent = result && result.revoked === true ? 'Exibição pública revogada.' : 'A credencial não foi aceita; nada foi alterado.';
+        if (result && result.revoked === true) { status.textContent = 'Exibição pública revogada.'; }
+        else status.textContent = 'A credencial não foi aceita; nada foi alterado.';
       }).catch(() => { status.textContent = 'Não foi possível revogar agora; a credencial não foi registrada nesta página.'; }).finally(() => { revoke.disabled = false; });
     });
     section.append(reveal, label, input, revoke, status);
@@ -520,6 +548,9 @@
     [...certificateIssueConsentBySession.keys()].forEach((key) => {
       if (key.startsWith(prefix)) certificateIssueConsentBySession.delete(key);
     });
+    [...certificateDisplayConsentBySession.keys()].forEach((key) => {
+      if (key.startsWith(prefix)) certificateDisplayConsentBySession.delete(key);
+    });
   }
 
   function serviceUnavailableText() { return 'Serviço não conectado/validado.'; }
@@ -535,6 +566,10 @@
     const value = [result.message, result.status, result.feedback, result.detail]
       .find((item) => typeof item === 'string' && item.trim() && item.trim().toLowerCase() !== 'server_side');
     return value ? value.trim() : fallback;
+  }
+
+  function backendConsentConfirmed(result, requestedConsent, field) {
+    return Boolean(result && typeof result === 'object' && result.saved === true && result[field] === requestedConsent);
   }
 
   function clientFailureText(error, fallback) {
@@ -1020,7 +1055,9 @@
       wrap.appendChild(unavailable); page.appendChild(wrap); setMain(page); return;
     }
     const issued = issuedCertificateResults[course.course_id];
-    if (issued) {
+    const issueConsentKey = certificateConsentSessionKey(accountIdentity, accountSessionGeneration);
+    const issueConsentAllowed = Boolean(accessMode === 'account' && accountIdentity && issueConsentKey && certificateIssueConsentBySession.get(issueConsentKey) === true);
+    if (issued && issueConsentAllowed) {
       const paper = el('section', 'certificate-paper print-document');
       paper.setAttribute('aria-label', 'Certificado de Formação EU+ Empreender');
       const mark = el('div', 'certificate-mark'); mark.append(document.createTextNode('EU'), el('span', '', '+')); mark.querySelector('span').setAttribute('aria-label', 'mais');
@@ -1048,8 +1085,8 @@
       const client = certificateClient(); if (!client || typeof client.getCourseCertificationStatus !== 'function') { status.textContent = serviceUnavailableText(); return; }
       consult.disabled = true; try { const result = await client.getCourseCertificationStatus(course.course_id); statusBox.textContent = serverText(result, result?.eligible === true ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.'); statusBox.dataset.eligible = result?.eligible === true ? 'true' : 'false'; } catch (error) { status.textContent = 'Não foi possível consultar o status remoto; tente novamente.'; } finally { consult.disabled = false; }
     });
-    const issueLabel = el('label', 'consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueLabel.append(issueConsent, el('span', '', 'Autorizo separadamente a emissão do certificado e o registro permanente mínimo para validar a credencial.'));
-    const displayLabel = el('label', 'consent-check'); const displayConsent = document.createElement('input'); displayConsent.type = 'checkbox'; displayLabel.append(displayConsent, el('span', '', 'Autorizo, separadamente e de forma opcional, que a validação pública mostre meu primeiro nome e a data do certificado.'));
+    const issueLabel = el('label', 'consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueLabel.append(issueConsent, el('span', '', 'Li e aceito os termos de emissão do certificado e autorizo, separadamente, sua emissão e o registro permanente mínimo necessário para validar a credencial.'));
+    const displayLabel = el('label', 'consent-check'); const displayConsent = document.createElement('input'); displayConsent.type = 'checkbox'; displayLabel.append(displayConsent, el('span', '', 'Autorizo, separadamente e de forma opcional, que a validação pública mostre somente meu primeiro nome e a data do certificado; posso revogar esta autorização.'));
     const nameLabel = el('label', 'field-label', 'Nome impresso (dois nomes)'); const name = el('input', 'text-input'); name.id = `certificate-name-${course.course_id}`; nameLabel.htmlFor = name.id; name.autocomplete = 'name';
     const consentIdentity = accountIdentity;
     const consentSession = accountSessionGeneration;
@@ -1057,15 +1094,22 @@
     // O servidor não expõe leitura desse consentimento. A única lembrança local
     // é a confirmação explícita já recebida nesta identidade e geração exatas.
     let issueConsentConfirmed = Boolean(consentSessionKey && certificateIssueConsentBySession.get(consentSessionKey) === true);
+    let displayConsentConfirmed = Boolean(consentSessionKey && certificateDisplayConsentBySession.get(consentSessionKey) === true);
     issueConsent.checked = issueConsentConfirmed;
+    displayConsent.checked = displayConsentConfirmed;
     issueConsent.addEventListener('change', () => {
       // Alterar a caixa torna a confirmação anterior inaplicável; marcar de novo
       // exige novo registro explícito, sem inferência a partir da escolha visual.
       issueConsentConfirmed = false;
       if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey);
+      clearIssuedCertificateDisplay();
     });
-    const saveConsent = actionButton('Registrar consentimento de emissão', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = issueConsent.checked; try { const result = await client.setCertificateConsent(requestedConsent); if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || issueConsent.checked !== requestedConsent) return; issueConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateIssueConsentBySession.set(consentSessionKey, true); else certificateIssueConsentBySession.delete(consentSessionKey); } status.textContent = serverText(result, requestedConsent ? 'Consentimento de emissão registrado.' : 'Consentimento de emissão retirado.'); } catch (error) { if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || issueConsent.checked !== requestedConsent) return; issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); status.textContent = 'Não foi possível registrar o consentimento de emissão.'; } });
-    const saveDisplayConsent = actionButton('Registrar consentimento de exibição', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateDisplayConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = displayConsent.checked; try { const result = await client.setCertificateDisplayConsent(requestedConsent); if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || displayConsent.checked !== requestedConsent) return; status.textContent = serverText(result, requestedConsent ? 'Consentimento de exibição registrado.' : 'Consentimento de exibição retirado.'); } catch (error) { if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || displayConsent.checked !== requestedConsent) return; status.textContent = 'Não foi possível registrar o consentimento de exibição.'; } });
+    displayConsent.addEventListener('change', () => {
+      displayConsentConfirmed = false;
+      if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey);
+    });
+    const saveConsent = actionButton('Registrar consentimento de emissão', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = issueConsent.checked; try { const result = await client.setCertificateConsent(requestedConsent); if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || issueConsent.checked !== requestedConsent) return; if (!backendConsentConfirmed(result, requestedConsent, 'certificateConsent')) { issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); clearIssuedCertificateDisplay(); status.textContent = 'O servidor não confirmou o consentimento de emissão; nada foi considerado registrado.'; return; } issueConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateIssueConsentBySession.set(consentSessionKey, true); else certificateIssueConsentBySession.delete(consentSessionKey); } if (!requestedConsent) clearIssuedCertificateDisplay(); status.textContent = serverText(result, requestedConsent ? 'Consentimento de emissão registrado.' : 'Consentimento de emissão retirado.'); if (requestedConsent && issuedCertificateResults[course.course_id] && location.hash === `#certificado/${course.course_id}`) render(); } catch (error) { if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || issueConsent.checked !== requestedConsent) return; issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); clearIssuedCertificateDisplay(); status.textContent = 'Não foi possível registrar o consentimento de emissão.'; } });
+    const saveDisplayConsent = actionButton('Registrar consentimento de exibição', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateDisplayConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = displayConsent.checked; try { const result = await client.setCertificateDisplayConsent(requestedConsent); if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || displayConsent.checked !== requestedConsent) return; rememberRevocationTokens(result); if (!backendConsentConfirmed(result, requestedConsent, 'certificateDisplayConsent')) { displayConsentConfirmed = false; if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey); status.textContent = 'O servidor não confirmou o consentimento de exibição; nada foi considerado registrado.'; return; } displayConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateDisplayConsentBySession.set(consentSessionKey, true); else certificateDisplayConsentBySession.delete(consentSessionKey); } status.textContent = serverText(result, requestedConsent ? 'Consentimento de exibição registrado.' : 'Consentimento de exibição retirado.'); } catch (error) { if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || displayConsent.checked !== requestedConsent) return; displayConsentConfirmed = false; if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey); status.textContent = 'Não foi possível registrar o consentimento de exibição.'; } });
     const issue = actionButton('Emitir certificado', 'button button-primary', async () => {
       const client = certificateClient(); if (!client || typeof client.issueCourseCertificate !== 'function') { status.textContent = serviceUnavailableText(); return; }
       if (accessMode !== 'account' || !accountIdentity) { status.textContent = 'É necessário estar em uma sessão de conta ativa para emitir o certificado.'; return; }
@@ -1289,6 +1333,7 @@
     state = emptyState();
     privateRevocationCredentials = [];
     Object.keys(issuedCertificateResults).forEach((courseId) => { delete issuedCertificateResults[courseId]; });
+    certificateDisplayConsentBySession.clear();
     if (reason) saveStatus.textContent = reason;
     render();
     dispatchLearningChange('identity-clear', true);

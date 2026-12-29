@@ -35,7 +35,7 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
 test('a carga real é 57h50 e cadastro/sync V22 permanecem habilitados', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
-  assert.match(html, /app\.js\?v=20261228v18d/);
+  assert.match(html, /app\.js\?v=20261229v23consentguard/);
   assert.match(html, /euplus-mf-config\.js\?v=20261229v22sync/);
   assert.match(html, /integrada\/euplus-course-client\.js\?v=20261229diagnostics-removed/);
   assert.match(html, /euplus-sync-adapter\.js\?v=20261229diagnostics-removed/);
