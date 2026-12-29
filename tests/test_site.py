@@ -147,7 +147,7 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('aprovação na prova final deste curso com pelo menos 70%', certificate)
         self.assertIn("if (accessMode !== 'account' || !accountIdentity)", certificate)
         self.assertIn('const eligibility = await client.getCourseCertificationStatus(course.course_id);', certificate)
-        self.assertIn('if (eligibility?.eligible !== true)', certificate)
+        self.assertIn('if (!statusAllowsIssuance(eligibility, course.course_id))', certificate)
         self.assertIn('client.issueCourseCertificate(course.course_id, printedName, true)', certificate)
         self.assertNotIn('saveCertificateEvidence', certificate)
         self.assertNotIn('bookValue(', certificate)

@@ -22,7 +22,8 @@ class ContributionInvitationTests(unittest.TestCase):
     def test_invitation_is_shown_after_a_passed_mini_exam(self):
         self.assertIn('function renderAssessmentInvitation(panel, passed)', self.app)
         self.assertIn('if (passed !== true) return;', self.app)
-        self.assertIn('renderAssessmentInvitation(panel, response?.passed === true);', self.app)
+        self.assertIn('const officialPassed = response?.submitted === true && response?.passed === true && Number.isFinite(response?.score) && response.score >= 70 && response.score <= 100;', self.app)
+        self.assertIn('renderAssessmentInvitation(panel, officialPassed);', self.app)
         self.assertIn("invitation.classList.add('assessment-contribution-invitation')", self.app)
 
     def test_prepared_certificate_includes_printable_learning_record_and_actions(self):

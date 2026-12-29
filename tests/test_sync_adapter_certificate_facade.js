@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'euplus-sync-adapter.js'), 'utf8');
 const EXPECTED_KEYS = [
   'hasSession', 'setCertificateConsent', 'setCertificateDisplayConsent', 'startModuleQuiz',
-  'submitModuleQuiz', 'saveCertificateEvidence', 'getFinalAssessment', 'startFinalAssessment',
+  'submitModuleQuiz', 'saveCertificateEvidence', 'startFinalAssessment',
   'submitFinalAssessment', 'getCourseCertificationStatus', 'issueCourseCertificate'
 ];
 
@@ -63,7 +63,6 @@ test('adapter enabled exposes only allowlisted wrappers and never exposes sessio
     startModuleQuiz: (...args) => { calls.push(['startModuleQuiz', ...args]); return 'module'; },
     submitModuleQuiz: (...args) => { calls.push(['submitModuleQuiz', ...args]); return 'submit-module'; },
     saveCertificateEvidence: (...args) => { calls.push(['saveCertificateEvidence', ...args]); return 'evidence'; },
-    getFinalAssessment: (...args) => { calls.push(['getFinalAssessment', ...args]); return 'final'; },
     startFinalAssessment: (...args) => { calls.push(['startFinalAssessment', ...args]); return 'start-final'; },
     submitFinalAssessment: (...args) => { calls.push(['submitFinalAssessment', ...args]); return 'submit-final'; },
     getCourseCertificationStatus: (...args) => { calls.push(['getCourseCertificationStatus', ...args]); return 'status'; },
@@ -81,7 +80,6 @@ test('adapter enabled exposes only allowlisted wrappers and never exposes sessio
   assert.equal(facade.startModuleQuiz('c1', 2), 'module');
   assert.equal(facade.submitModuleQuiz('c1', 'attempt', 1), 'submit-module');
   assert.equal(facade.saveCertificateEvidence('c1', [{ book: 'x' }]), 'evidence');
-  assert.equal(facade.getFinalAssessment('c1'), 'final');
   assert.equal(facade.startFinalAssessment('c1'), 'start-final');
   assert.equal(facade.submitFinalAssessment('c1', 'attempt', { answer: 'x' }), 'submit-final');
   assert.equal(facade.getCourseCertificationStatus('c1'), 'status');

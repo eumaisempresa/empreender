@@ -226,11 +226,11 @@
 
   function normalizedCertificateDelivery(result, courseId) {
     if (!courseId || !result || typeof result !== 'object' || result.issued !== true) return null;
-    const code = typeof result.code === 'string' ? result.code.trim() : (typeof result.verificationCode === 'string' ? result.verificationCode.trim() : '');
+    const code = typeof result.verificationCode === 'string' ? result.verificationCode.trim() : '';
     const issuedAt = typeof result.issuedAt === 'string' ? result.issuedAt.trim() : '';
     const printedName = typeof result.printedName === 'string' ? result.printedName.trim() : '';
     const token = issuedRevocationCredential(result);
-    return { courseId, code, issuedAt, printedName, message: serverText(result, 'Registro de conclusão recebido do servidor.'), token, printableReady: Boolean(printedName && code && validCertificateDate(issuedAt)) };
+    return { courseId, code, issuedAt, printedName, message: serverText(result, 'Registro de conclusão recebido do servidor.'), token, printableReady: exactIssuedResponse(result) };
   }
 
   function applyCertificateDelivery(delivery) {
@@ -238,9 +238,11 @@
     const isNewToken = Boolean(delivery.token && !privateRevocationCredentials.includes(delivery.token));
     if (isNewToken) privateRevocationCredentials = [...privateRevocationCredentials, delivery.token];
     // Resposta incompleta nunca vira documento imprimível; a credencial privada é preservada.
-    if (delivery.printableReady) issuedCertificateResults[delivery.courseId] = { code: delivery.code, issuedAt: delivery.issuedAt, printedName: delivery.printedName, message: delivery.message };
-    if (location.hash.startsWith('#certificado/') && (isNewToken || delivery.printableReady || location.hash.startsWith(`#certificado/${delivery.courseId}`))) render();
-    return isNewToken || delivery.printableReady;
+    const previous = issuedCertificateResults[delivery.courseId];
+    const printableChanged = Boolean(delivery.printableReady && (!previous || previous.code !== delivery.code || previous.issuedAt !== delivery.issuedAt || previous.printedName !== delivery.printedName || previous.message !== delivery.message));
+    if (printableChanged) issuedCertificateResults[delivery.courseId] = { code: delivery.code, issuedAt: delivery.issuedAt, printedName: delivery.printedName, message: delivery.message };
+    if (location.hash.startsWith('#certificado/') && (isNewToken || printableChanged)) render();
+    return isNewToken || printableChanged;
   }
 
   function receiveIssuedCertificate(result, courseId, issuedForIdentity) {
@@ -570,6 +572,38 @@
 
   function backendConsentConfirmed(result, requestedConsent, field) {
     return Boolean(result && typeof result === 'object' && result.saved === true && result[field] === requestedConsent);
+  }
+  function validPrintedName(value) {
+    return typeof value === 'string' && value.trim().split(/\s+/).filter(Boolean).length >= 2 && value.trim().length <= 120;
+  }
+  function exactIssuedResponse(result) {
+    if (!result || typeof result !== 'object' || result.issued !== true) return false;
+    const code = typeof result.verificationCode === 'string' ? result.verificationCode.trim() : '';
+    const issuedAt = typeof result.issuedAt === 'string' ? result.issuedAt.trim() : '';
+    const tokenValue = result.displayRevocationToken;
+    const tokenValid = tokenValue == null || (typeof tokenValue === 'string' && (!tokenValue.trim() || validRevocationCredential(tokenValue.trim())));
+    return validPrintedName(result.printedName) && Boolean(code) && validCertificateDate(issuedAt) && tokenValid;
+  }
+  function officialAssessmentComplete(status) {
+    const assessment = status && typeof status.finalAssessment === 'object' ? status.finalAssessment : status && typeof status.assessment === 'object' ? status.assessment : status;
+    if (!assessment || typeof assessment !== 'object') return false;
+    const known = ['submitted', 'complete', 'completed', 'passed', 'score'].some((key) => Object.prototype.hasOwnProperty.call(assessment, key));
+    if (!known) return false;
+    return assessment.submitted === true && (assessment.complete === undefined || assessment.complete === true) && assessment.passed === true && Number.isFinite(assessment.score) && assessment.score >= 70 && assessment.score <= 100;
+  }
+  function statusAllowsIssuance(status, courseId) {
+    if (!status || typeof status !== 'object' || status.eligible !== true) return false;
+    const knownCourse = status.courseId ?? status.course_id;
+    if (knownCourse !== undefined && knownCourse !== courseId) return false;
+    const knownStatus = status.status ?? status.courseStatus;
+    if (knownStatus !== undefined && !['eligible', 'approved', 'ready', 'complete', 'completed'].includes(String(knownStatus).trim().toLowerCase())) return false;
+    const consent = status.certificateConsent ?? status.issueConsent;
+    if (consent !== true) return false;
+    if (!officialAssessmentComplete(status)) return false;
+    if (Object.prototype.hasOwnProperty.call(status, 'assessmentSubmitted') || Object.prototype.hasOwnProperty.call(status, 'assessmentPassed') || Object.prototype.hasOwnProperty.call(status, 'assessmentScore')) {
+      if (status.assessmentSubmitted !== true || status.assessmentPassed !== true || !Number.isFinite(status.assessmentScore) || status.assessmentScore < 70 || status.assessmentScore > 100) return false;
+    }
+    return true;
   }
 
   function clientFailureText(error, fallback) {
@@ -988,9 +1022,8 @@
       start.disabled = true;
       try {
         const result = await client.startFinalAssessment(course.course_id);
-        const metadata = typeof client.getFinalAssessment === 'function' ? await client.getFinalAssessment(course.course_id) : null;
-        const assessment = metadata && typeof metadata === 'object' ? { ...result, ...metadata, attemptToken: result?.attemptToken || result?.attempt_token } : result;
-        const attemptToken = assessment?.attemptToken || assessment?.attempt_token;
+        const assessment = result && typeof result === 'object' ? result : {};
+        const attemptToken = assessment.attemptToken || assessment.attempt_token;
         if (!attemptToken) { status.textContent = 'A sessão da avaliação expirou ou não foi validada.'; return; }
         content.replaceChildren();
         const prompt = assessment.prompt || assessment.statement || assessment.challenge || course.final_assessment.challenge;
@@ -1027,11 +1060,13 @@
           if (numericScoring && (rubricMarks.length !== scoring.criterionCount || rubricMarks.some((value) => value === null))) { status.textContent = 'Atribua uma nota de 0 a 10 a cada critério.'; return; }
           submit.disabled = true;
           try {
-            const response = await client.submitFinalAssessment(course.course_id, attemptToken, { text: delivery, justification: justificationValue, rubricScores: rubricMarks });
-            renderAssessmentInvitation(panel, response?.passed === true);
+            const fields = numericScoring ? { text: delivery, justification: justificationValue, rubricScores: rubricMarks } : { text: delivery, justification: justificationValue, rubricSelections: rubricMarks };
+            const response = await client.submitFinalAssessment(course.course_id, attemptToken, fields);
+            const officialPassed = response?.submitted === true && response?.passed === true && Number.isFinite(response?.score) && response.score >= 70 && response.score <= 100;
+            renderAssessmentInvitation(panel, officialPassed);
             status.textContent = typeof response?.score === 'number'
-              ? `${response.passed === true ? 'Prova aprovada' : 'Prova ainda não aprovada'}: ${response.score}%. Mínimo: ${scoring?.passScorePercent || 70}%.`
-              : serverText(response, response?.passed === true ? 'Prova aprovada pelo servidor.' : 'Resultado recebido pelo servidor.');
+              ? `${officialPassed ? 'Prova aprovada' : 'Prova não aprovada'}: ${response.score}%. Mínimo: 70%.`
+              : serverText(response, officialPassed ? 'Prova aprovada pelo servidor.' : 'Resultado recebido, mas sem confirmação oficial de aprovação.');
           } catch (error) { renderAssessmentInvitation(panel, false); status.textContent = clientFailureText(error, 'Não foi possível enviar a avaliação; verifique a sessão ou tente novamente.'); }
           finally { submit.disabled = false; }
         }); content.appendChild(submit); status.textContent = 'Enunciado e rubrica oficiais carregados.';
@@ -1083,7 +1118,7 @@
     const panel = el('section', 'panel'); panel.appendChild(el('p', 'field-help', ruleText)); const status = el('p', 'status-line', 'Consulte o status do curso para começar.'); status.setAttribute('role', 'status');
     const statusBox = el('p', 'feedback'); const consult = actionButton('Consultar elegibilidade no servidor', 'button button-secondary', async () => {
       const client = certificateClient(); if (!client || typeof client.getCourseCertificationStatus !== 'function') { status.textContent = serviceUnavailableText(); return; }
-      consult.disabled = true; try { const result = await client.getCourseCertificationStatus(course.course_id); statusBox.textContent = serverText(result, result?.eligible === true ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.'); statusBox.dataset.eligible = result?.eligible === true ? 'true' : 'false'; } catch (error) { status.textContent = 'Não foi possível consultar o status remoto; tente novamente.'; } finally { consult.disabled = false; }
+      consult.disabled = true; try { const result = await client.getCourseCertificationStatus(course.course_id); const eligible = statusAllowsIssuance(result, course.course_id); statusBox.textContent = serverText(result, eligible ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.'); statusBox.dataset.eligible = eligible ? 'true' : 'false'; } catch (error) { status.textContent = 'Não foi possível consultar o status remoto; tente novamente.'; } finally { consult.disabled = false; }
     });
     const issueLabel = el('label', 'consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueLabel.append(issueConsent, el('span', '', 'Li e aceito os termos de emissão do certificado e autorizo, separadamente, sua emissão e o registro permanente mínimo necessário para validar a credencial.'));
     const displayLabel = el('label', 'consent-check'); const displayConsent = document.createElement('input'); displayConsent.type = 'checkbox'; displayLabel.append(displayConsent, el('span', '', 'Autorizo, separadamente e de forma opcional, que a validação pública mostre somente meu primeiro nome e a data do certificado; posso revogar esta autorização.'));
@@ -1122,18 +1157,20 @@
         if (typeof client.getCourseCertificationStatus !== 'function') { status.textContent = serviceUnavailableText(); return; }
         const eligibility = await client.getCourseCertificationStatus(course.course_id);
         if (!accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) return;
-        statusBox.textContent = serverText(eligibility, eligibility?.eligible === true ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.');
-        statusBox.dataset.eligible = eligibility?.eligible === true ? 'true' : 'false';
-        if (eligibility?.eligible !== true) { status.textContent = 'O servidor ainda não confirmou a elegibilidade; o certificado não foi emitido.'; return; }
+        statusBox.textContent = serverText(eligibility, statusAllowsIssuance(eligibility, course.course_id) ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.');
+        statusBox.dataset.eligible = statusAllowsIssuance(eligibility, course.course_id) ? 'true' : 'false';
+        if (!statusAllowsIssuance(eligibility, course.course_id)) { status.textContent = 'O servidor ainda não confirmou o status exato do curso, o consentimento remoto e a prova oficial aprovada; o certificado não foi emitido.'; return; }
         if (!accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) return;
         const result = await client.issueCourseCertificate(course.course_id, printedName, true);
-        if (result?.issued === true) {
+        // Preserve a valid private revocation credential even when the server's
+        // response is too incomplete to prepare a printable certificate.
+        receiveIssuedCertificate(result, course.course_id, issuanceIdentity);
+        if (exactIssuedResponse(result)) {
           const delivery = normalizedCertificateDelivery(result, course.course_id);
           // Mesmo que a sessão mude enquanto a última chamada aguardava, a entrega
           // confirmada continua separada e é atribuída apenas à identidade original.
-          receiveIssuedCertificate(result, course.course_id, issuanceIdentity);
           if (!accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) return;
-          if (!delivery || !delivery.printableReady) { status.textContent = 'O servidor confirmou a emissão, mas não retornou nome, data válida e código suficientes para preparar o registro imprimível.'; return; }
+          if (!delivery || !delivery.printableReady) { status.textContent = 'A resposta de emissão não contém os campos oficiais completos; nenhum documento foi preparado.'; return; }
           status.textContent = serverText(result, `Registro de conclusão recebido. Código: ${delivery.code}`);
         } else if (accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) {
           status.textContent = serverText(result, 'O servidor não confirmou a emissão.');

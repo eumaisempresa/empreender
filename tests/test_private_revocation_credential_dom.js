@@ -44,14 +44,14 @@ test('credenciais de emissões distintas são exibidas, não entram no estado e 
   const { window } = dom;
   try {
     const reissuedToken = 'b'.repeat(64);
-    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, code: 'EU-TEST-A', displayRevocationToken: TOKEN }, 'curso-01'), true);
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, verificationCode: 'EU-TEST-A', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: TOKEN }, 'curso-01'), true);
     const body = window.document.body.textContent;
     assert.match(body, new RegExp(TOKEN));
     assert.equal(window.location.search, '');
     assert.equal(JSON.stringify(window.EUPlusFrontStagingBridge.getLearningState()).includes(TOKEN), false);
-    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, code: 'EU-TEST-B', displayRevocationToken: reissuedToken }, 'curso-01'), true, 'reemissão distinta revela sua própria credencial');
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, verificationCode: 'EU-TEST-B', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: reissuedToken }, 'curso-01'), true, 'reemissão distinta revela sua própria credencial');
     assert.match(window.document.body.textContent, new RegExp(reissuedToken));
-    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, code: 'EU-TEST-B', displayRevocationToken: reissuedToken }, 'curso-01'), false, 'a mesma credencial não é duplicada');
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, verificationCode: 'EU-TEST-B', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: reissuedToken }, 'curso-01'), false, 'a mesma credencial não é duplicada');
     assert.equal(window.document.body.textContent.match(new RegExp(reissuedToken, 'g')).length, 1);
     assert.doesNotMatch(window.document.body.textContent, /nesta cópia/);
 
@@ -90,7 +90,7 @@ test('credencial de emissão tardia fica isolada e só reaparece para a mesma co
     const accountAToken = 'c'.repeat(64);
     mode('account', 'account-A');
     mode('temporary');
-    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: accountAToken, code: 'EU-A' }, 'curso-01', 'account-A'), false);
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, verificationCode: 'EU-A', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: accountAToken }, 'curso-01', 'account-A'), false);
     assert.doesNotMatch(window.document.body.textContent, new RegExp(accountAToken));
     mode('account', 'account-B');
     assert.doesNotMatch(window.document.body.textContent, new RegExp(accountAToken));

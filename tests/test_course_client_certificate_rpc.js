@@ -16,8 +16,9 @@ const FINAL_FIELDS = {
   rubricSelections: [1, 0, 1]
 };
 
-function fakeBridge() {
+function fakeBridge({ deferStart = false } = {}) {
   const messages = [];
+  const pendingStarts = [];
   let listener;
   const response = { length: 0, postMessage() {} };
   const hostWindow = {
@@ -35,10 +36,14 @@ function fakeBridge() {
       };
       response.postMessage = (message, origin) => {
         messages.push({ message, origin });
+        if (deferStart && message.action === 'mfStartFinalAssessment') {
+          pendingStarts.push({ message, origin });
+          return;
+        }
         queueMicrotask(() => listener({
           origin,
           source: response,
-          data: { channel: 'euplus-course-v1', type: 'response', requestId: message.requestId, ok: true, result: { action: message.action } }
+          data: { channel: 'euplus-course-v1', type: 'response', requestId: message.requestId, ok: true, result: message.action === 'mfStartFinalAssessment' ? { action: message.action, attemptToken: ATTEMPT, prompt: 'Enunciado', rubric: ['critério'] } : { action: message.action } }
         }));
       };
       return frame;
@@ -49,11 +54,18 @@ function fakeBridge() {
     } },
     documentElement: { appendChild() {} }
   };
-  return { messages, hostWindow, document };
+  return {
+    messages, hostWindow, document,
+    releasePendingStart(result = { attemptToken: ATTEMPT }) {
+      const pending = pendingStarts.shift();
+      if (!pending) throw new Error('Nenhuma resposta start pendente.');
+      listener({ origin: pending.origin, source: response, data: { channel: 'euplus-course-v1', type: 'response', requestId: pending.message.requestId, ok: true, result } });
+    }
+  };
 }
 
-function clientWithBridge() {
-  const bridge = fakeBridge();
+function clientWithBridge(bridgeOptions) {
+  const bridge = fakeBridge(bridgeOptions);
   const client = createClient({
     enabled: true,
     bridgeUrl: 'https://script.google.com/macros/s/test/exec',
@@ -69,7 +81,6 @@ function clientWithBridge() {
 
 test('wrappers de certificação enviam payloads reais do backend sem consentimento de progresso', async () => {
   const { client, bridge } = clientWithBridge();
-  await client.getFinalAssessment('curso-01');
   await client.startModuleQuiz('curso-01', 2);
   await client.submitModuleQuiz('curso-01', ATTEMPT, 3);
   await client.saveCertificateEvidence('curso-01', BOOKS);
@@ -78,7 +89,6 @@ test('wrappers de certificação enviam payloads reais do backend sem consentime
   await client.submitFinalAssessment('curso-01', ATTEMPT, FINAL_FIELDS);
 
   assert.deepEqual(bridge.messages.map(({ message, origin }) => ({ origin, action: message.action, payload: message.payload })), [
-    { origin: 'https://bridge.test', action: 'mfGetFinalAssessment', payload: { sessionToken: 'session-token', frontId: 'empreender', courseId: 'curso-01' } },
     { origin: 'https://bridge.test', action: 'mfStartModuleQuiz', payload: { sessionToken: 'session-token', frontId: 'empreender', courseId: 'curso-01', moduleNumber: 2 } },
     { origin: 'https://bridge.test', action: 'mfSubmitModuleQuiz', payload: { sessionToken: 'session-token', frontId: 'empreender', courseId: 'curso-01', attemptToken: ATTEMPT, answerOptionIndex: 3 } },
     { origin: 'https://bridge.test', action: 'mfSaveCertificateEvidence', payload: { sessionToken: 'session-token', frontId: 'empreender', courseId: 'curso-01', books: BOOKS } },
@@ -91,7 +101,6 @@ test('wrappers de certificação enviam payloads reais do backend sem consentime
 
 test('wrappers rejeitam opções malformadas antes do bridge', async () => {
   const { client, bridge } = clientWithBridge();
-  assert.throws(() => client.getFinalAssessment('  '), /courseId obrigatório/);
   await assert.rejects(client.startModuleQuiz('curso-01', 0), /moduleNumber inválido/);
   await assert.rejects(client.submitModuleQuiz('curso-01', 'token', 1), /attemptToken inválido/);
   await assert.rejects(client.submitModuleQuiz('curso-01', ATTEMPT, 1.5), /answerOptionIndex inválido/);
@@ -118,7 +127,7 @@ test('conta autenticada sem consentimento de progresso pode avaliar e salvar Boo
 test('wrappers exigem conta autenticada e não alteram consentimento de emissão', async () => {
   const bridge = fakeBridge();
   const client = createClient({ enabled: true, bridgeUrl: 'https://script.google.com/macros/s/test/exec', bridgeOrigin: 'https://bridge.test', frontId: 'empreender', consent: false, window: bridge.hostWindow, document: bridge.document });
-  assert.throws(() => client.getFinalAssessment('curso-01'), /Sessão autenticada/);
+  assert.throws(() => client.startFinalAssessment('curso-01'), /Sessão autenticada/);
   await assert.rejects(client.issueCourseCertificate('curso-01', 'Nome Completo', false), /Consentimento explícito/);
   await assert.rejects(client.issueCourseCertificate('curso-01', 'Nome Completo', true), /Sessão autenticada/);
   assert.equal(bridge.messages.length, 0);
@@ -131,4 +140,15 @@ test('emissão usa sessão existente sem criar ou renovar consentimento implicit
     { action: 'mfIssueCourseCertificate', payload: { sessionToken: 'session-token', frontId: 'empreender', courseId: 'curso-01', printedName: 'Nome Completo' } }
   ]);
   assert.equal(client.isOptedIn(), false);
+});
+
+test('resposta tardia de start não vincula tentativa a uma sessão diferente', async () => {
+  const { client, bridge } = clientWithBridge({ deferStart: true });
+  const startPromise = client.startFinalAssessment('curso-01');
+  await new Promise((resolve) => setImmediate(resolve));
+  bridge.releasePendingStart({ attemptToken: ATTEMPT });
+  client.setSessionToken('different-session', { registered: true, emailVerified: true });
+  await assert.rejects(startPromise, /sessão mudou durante o início/i);
+  await assert.rejects(client.submitFinalAssessment('curso-01', ATTEMPT, FINAL_FIELDS), /Tentativa inválida para a sessão atual/);
+  assert.equal(bridge.messages.some(({ message }) => message.action === 'mfSubmitFinalAssessment'), false);
 });

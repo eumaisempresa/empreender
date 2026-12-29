@@ -23,7 +23,6 @@
       startModuleQuiz: function (courseId, moduleNumber) { return forward('startModuleQuiz', [courseId, moduleNumber]); },
       submitModuleQuiz: function (courseId, attemptToken, answerOptionIndex) { return forward('submitModuleQuiz', [courseId, attemptToken, answerOptionIndex]); },
       saveCertificateEvidence: function (courseId, books) { return forward('saveCertificateEvidence', [courseId, books]); },
-      getFinalAssessment: function (courseId) { return forward('getFinalAssessment', [courseId]); },
       startFinalAssessment: function (courseId) { return forward('startFinalAssessment', [courseId]); },
       submitFinalAssessment: function (courseId, attemptToken, fields) { return forward('submitFinalAssessment', [courseId, attemptToken, fields]); },
       getCourseCertificationStatus: function (courseId) { return forward('getCourseCertificationStatus', [courseId]); },

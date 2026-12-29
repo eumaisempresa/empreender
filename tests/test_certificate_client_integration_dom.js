@@ -63,7 +63,7 @@ test('prova final Empreender envia notas numéricas 0–10 para três critérios
       attemptToken: 'assessment-attempt', prompt: 'Enunciado', rubric: ['critério 1', 'critério 2', 'critério 3'],
       rubricScoring: { mode: 'criteria_scaled', criterionCount: 3, minScore: 0, maxScorePerCriterion: 10, step: 1, maxScore: 30, passScore: 70, passScorePercent: 70 }
     }),
-    submitFinalAssessment: async (...args) => { payload = args; return { received: true, score: 70, passed: true }; }
+    submitFinalAssessment: async (...args) => { payload = args; return { received: true, submitted: true, score: 70, passed: true }; }
   };
   const dom = load(client); await open(dom, '#prova/curso-01');
   dom.window.document.querySelector('button.button-primary').click(); await tick();
@@ -118,14 +118,14 @@ test('cliente ausente não fabrica certificado', async () => {
   dom.window.close();
 });
 
-test('emissão completa renderiza o certificado obrigatório sem exigir Books', async () => {
+test('emissão privada sem consentimento público nem token de display renderiza sem exigir Books', async () => {
   let evidenceCalls = 0;
   const client = {
     hasSession: () => true,
     setCertificateConsent: async () => ({ saved: true, certificateConsent: true }),
     setCertificateDisplayConsent: async () => ({ saved: true, certificateDisplayConsent: true }),
-    getCourseCertificationStatus: async () => ({ eligible: true }),
-    issueCourseCertificate: async () => ({ issued: true, printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', code: 'REAL-COMPLETE' }),
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
+    issueCourseCertificate: async () => ({ issued: true, printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', verificationCode: 'REAL-COMPLETE' }),
     saveCertificateEvidence: async () => { evidenceCalls += 1; throw new Error('não deve ser chamado'); }
   };
   const dom = load(client);
@@ -136,14 +136,12 @@ test('emissão completa renderiza o certificado obrigatório sem exigir Books', 
     page.querySelector('input[type="checkbox"]').checked = true;
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
     await tick();
-    page.querySelectorAll('input[type="checkbox"]')[1].checked = true;
-    [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de exibição')).click();
-    await tick();
     page.querySelector('input.text-input').value = 'Ana Silva';
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado')).click();
     await tick();
     const renderedText = dom.window.document.body.textContent;
     assert.equal(evidenceCalls, 0);
+    assert.equal(page.querySelectorAll('input[type="checkbox"]')[1].checked, false);
     assert.match(renderedText, /Certificado de Formação EU\+ Empreender/);
     assert.match(renderedText, /Bruno Vieira/);
     assert.match(renderedText, /Administrador · CRA-ES 28692/);
@@ -159,7 +157,7 @@ test('retorno tardio incompleto com token válido só volta para a identidade A 
   const client = {
     hasSession: () => true,
     setCertificateConsent: async () => ({ saved: true, certificateConsent: true }),
-    getCourseCertificationStatus: async () => ({ eligible: true }),
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
     issueCourseCertificate: async () => new Promise((resolve) => { release = resolve; }),
   };
   const dom = load(client);
@@ -193,7 +191,7 @@ test('mini-prova aprovada exibe exatamente um convite de contribuição voluntá
   const client = {
     hasSession: () => true,
     startFinalAssessment: async () => ({ attemptToken: 'approved-attempt', prompt: 'Enunciado', rubric: ['critério'] }),
-    submitFinalAssessment: async () => ({ passed: true, message: 'Aprovada' })
+    submitFinalAssessment: async () => ({ submitted: true, score: 70, passed: true, message: 'Aprovada' })
   };
   const dom = load(client);
   await open(dom, '#prova/curso-01');
@@ -203,6 +201,51 @@ test('mini-prova aprovada exibe exatamente um convite de contribuição voluntá
   assert.equal(dom.window.document.querySelectorAll('.assessment-contribution-invitation .contribution-message').length, 1);
   assert.match(dom.window.document.querySelector('.assessment-contribution-invitation .contribution-message').textContent, /Você recebeu aqui conteúdo de qualidade/);
   assert.equal(dom.window.document.querySelector('.assessment-contribution-invitation a').href, 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w');
+  dom.window.close();
+});
+
+test('submissão com passed verdadeiro mas sem submitted e score oficial não mostra aprovação nem convite', async () => {
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'invalid-approved-attempt', prompt: 'Enunciado', rubric: ['critério'] }),
+    submitFinalAssessment: async () => ({ passed: true, score: 100, message: 'resposta incompleta' })
+  };
+  const dom = load(client);
+  await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  await submitAssessment(dom);
+  assert.equal(dom.window.document.querySelectorAll('.assessment-contribution-invitation').length, 0);
+  assert.match(dom.window.document.querySelector('.assessment-card .status-line').textContent, /não aprovada/i);
+  dom.window.close();
+});
+
+test('nota local ou resposta sem submitted verdadeiro não fabrica consentência/aprovação', async () => {
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'invalid-local-attempt', prompt: 'Enunciado', rubric: ['critério'] }),
+    submitFinalAssessment: async () => ({ passed: true, score: 69.99 })
+  };
+  const dom = load(client);
+  await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  await submitAssessment(dom);
+  assert.equal(dom.window.document.querySelectorAll('.assessment-contribution-invitation').length, 0);
+  assert.doesNotMatch(dom.window.document.querySelector('.assessment-card .status-line').textContent, /Prova aprovada/i);
+  dom.window.close();
+});
+
+test('nota oficial acima de 100 não aprova nem exibe convite', async () => {
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'out-of-range-score-attempt', prompt: 'Enunciado', rubric: ['critério'] }),
+    submitFinalAssessment: async () => ({ submitted: true, passed: true, score: 101 })
+  };
+  const dom = load(client);
+  await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  await submitAssessment(dom);
+  assert.equal(dom.window.document.querySelectorAll('.assessment-contribution-invitation').length, 0);
+  assert.doesNotMatch(dom.window.document.querySelector('.assessment-card .status-line').textContent, /Prova aprovada/i);
   dom.window.close();
 });
 
@@ -240,7 +283,7 @@ test('nova tentativa remove convite obsoleto e uma nova aprovação não duplica
   const client = {
     hasSession: () => true,
     startFinalAssessment: async () => ({ attemptToken: `attempt-${++attempt}`, prompt: 'Enunciado', rubric: ['critério'] }),
-    submitFinalAssessment: async () => ({ passed: true, message: 'Aprovada' })
+    submitFinalAssessment: async () => ({ submitted: true, score: 70, passed: true, message: 'Aprovada' })
   };
   const dom = load(client);
   await open(dom, '#prova/curso-01');
@@ -372,7 +415,7 @@ test('documento emitido independe de exibição pública, mas some ao retirar em
     hasSession: () => true,
     setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
     setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value, revocationTokens: [token] }),
-    getCourseCertificationStatus: async () => ({ eligible: true }),
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
     issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-PRINT', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: token })
   };
   const dom = load(client);
@@ -407,7 +450,7 @@ test('revogação pública não remove o certificado privado nem seu cache', asy
     hasSession: () => true,
     setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
     setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
-    getCourseCertificationStatus: async () => ({ eligible: true }),
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
     issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-REVOKE', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: token })
   };
   const dom = load(client);
@@ -433,8 +476,8 @@ test('trocar identidade não reapresenta documento nem consentimento da sessão 
     hasSession: () => true,
     setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
     setCertificateDisplayConsent: async (value) => ({ saved: true, certificateDisplayConsent: value }),
-    getCourseCertificationStatus: async () => ({ eligible: true }),
-    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-IDENTITY', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z' })
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 70 } }),
+    issueCourseCertificate: async () => ({ issued: true, verificationCode: 'V23-IDENTITY', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: 'c'.repeat(64) })
   };
   const dom = load(client);
   try {

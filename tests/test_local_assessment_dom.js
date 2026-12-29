@@ -105,7 +105,6 @@ test('fluxo oficial permanece separado e convite só aparece com passed===true',
   const client = {
     hasSession: () => true,
     startFinalAssessment: () => Promise.resolve({ attemptToken: 'official-token', prompt: 'Enunciado oficial', rubric: ['Critério oficial'] }),
-    getFinalAssessment: () => Promise.resolve(null),
     submitFinalAssessment: (course, token, fields) => { calls.push({ course, token, fields }); return Promise.resolve({ passed: false, message: 'Reprovado pelo servidor.' }); },
   };
   const dom = loadUi({ client });

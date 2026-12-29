@@ -29,7 +29,7 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
   assert.match(assessment, /rubricScoring\.mode === 'criteria_scaled'/);
   assert.match(assessment, /score <= scoring\.maxScorePerCriterion/);
   assert.match(assessment, /rubricScores: rubricMarks/);
-  assert.match(assessment, /Mínimo: \$\{scoring\?\.passScorePercent \|\| 70\}%/);
+  assert.match(assessment, /Mínimo: 70%/);
 });
 
 test('a carga real é 57h50 e cadastro/sync V22 permanecem habilitados', () => {
