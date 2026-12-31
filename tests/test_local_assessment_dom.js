@@ -70,7 +70,7 @@ function switchAccount(window, identity) {
   const { window } = dom;
   const local = window.document.querySelector('.local-assessment-card');
   assert.ok(local.querySelector('textarea[id^="local-assessment-"]'));
-  assert.equal(local.querySelector('button').disabled, false);
+  assert.equal(local.querySelector('button').disabled, true);
   assert.equal(window.EUPlusCertificateClient, undefined);
   dom.window.close();
 });
@@ -85,9 +85,9 @@ test('mini-prova local exige entrega, justificativa e todos os critérios, mante
   const button = local.querySelector('button');
   answer.value = longText(150); answer.dispatchEvent(new window.Event('input', { bubbles: true }));
   justification.value = longText(80); justification.dispatchEvent(new window.Event('input', { bubbles: true }));
-  button.click();
-  assert.match(local.textContent, /marque todos os critérios/);
+  assert.equal(button.disabled, true);
   local.querySelectorAll('input[type="checkbox"]').forEach((input) => { input.checked = true; input.dispatchEvent(new window.Event('change', { bubbles: true })); });
+  assert.equal(button.disabled, false);
   button.click();
   assert.match(local.textContent, /Autoavaliação aberta concluída/);
   assert.match(local.textContent, /não é aprovação oficial/);
@@ -114,9 +114,11 @@ test('fluxo oficial permanece separado e convite só aparece com passed===true',
   official.querySelector('button').click();
   await tick(); await tick();
   assert.match(official.textContent, /Enunciado oficial/);
-  official.querySelector('textarea[id^="official-assessment-"]').value = longText(150);
-  official.querySelector('textarea[id^="official-justification-"]').value = longText(80);
-  official.querySelectorAll('input[type="checkbox"]').forEach((input) => { input.checked = true; });
+  const officialAnswer = official.querySelector('textarea[id^="official-assessment-"]');
+  const officialJustification = official.querySelector('textarea[id^="official-justification-"]');
+  officialAnswer.value = longText(150); officialAnswer.dispatchEvent(new window.Event('input', { bubbles: true }));
+  officialJustification.value = longText(80); officialJustification.dispatchEvent(new window.Event('input', { bubbles: true }));
+  official.querySelectorAll('input[type="checkbox"]').forEach((input) => { input.checked = true; input.dispatchEvent(new window.Event('change', { bubbles: true })); });
   official.querySelector('.official-assessment-content button.button-primary').click();
   await tick();
   assert.equal(calls.length, 1);

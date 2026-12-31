@@ -1015,9 +1015,20 @@
       persist('Autoavaliação aberta concluída neste navegador; isso não é aprovação oficial.');
       updateStatus();
     });
+    const updateCompleteState = () => {
+      const current = local();
+      const answerValue = typeof current.text === 'string' ? current.text.trim() : '';
+      const justificationValue = typeof current.justification === 'string' ? current.justification.trim() : '';
+      const rubricComplete = criteria.length > 0 && criteria.every((_, index) => current.rubric && current.rubric[String(index)] === true);
+      complete.disabled = answerValue.length < ASSESSMENT_MIN_CHARS || justificationValue.length < ASSESSMENT_JUSTIFICATION_MIN_CHARS || !rubricComplete;
+    };
+    answer.querySelector('textarea').addEventListener('input', updateCompleteState);
+    justification.querySelector('textarea').addEventListener('input', updateCompleteState);
+    rubric.addEventListener('change', updateCompleteState);
     form.appendChild(complete);
     panel.append(form, localStatus);
     updateStatus();
+    updateCompleteState();
     return panel;
   }
 
@@ -1070,6 +1081,7 @@
     const start = actionButton('Carregar prova oficial', 'button button-primary', async () => {
       const client = assessmentClient();
       if (!client) { status.textContent = 'Entre na conta autenticada para carregar a prova oficial.'; return; }
+      if (typeof client.hasSession !== 'function' || client.hasSession() !== true) { status.textContent = 'Entre na conta autenticada para carregar a prova oficial.'; return; }
       renderAssessmentInvitation(panel, false);
       start.disabled = true;
       try {
@@ -1122,6 +1134,21 @@
             submit.disabled = true;
           } catch (error) { renderAssessmentInvitation(panel, false); status.textContent = clientFailureText(error, 'Não foi possível enviar a prova; verifique a sessão ou a expiração da tentativa.'); submit.disabled = false; }
         });
+        const updateSubmitState = () => {
+          const delivery = content.querySelector(`#official-assessment-${course.course_id}`).value.trim();
+          const justificationValue = content.querySelector(`#official-justification-${course.course_id}`).value.trim();
+          const rubricReady = numericScoring
+            ? Array.from(rubric.querySelectorAll('select')).every((select) => select.value !== '')
+            : Array.from(rubric.querySelectorAll('input[type="checkbox"]')).length === marks.length;
+          submit.disabled = !attemptToken
+            || !EUPlusProgress.hasMinimumText(delivery, ASSESSMENT_MIN_CHARS)
+            || !EUPlusProgress.hasMinimumText(justificationValue, ASSESSMENT_JUSTIFICATION_MIN_CHARS)
+            || !rubricReady;
+        };
+        content.querySelector(`#official-assessment-${course.course_id}`).addEventListener('input', updateSubmitState);
+        content.querySelector(`#official-justification-${course.course_id}`).addEventListener('input', updateSubmitState);
+        rubric.addEventListener('change', updateSubmitState);
+        updateSubmitState();
         content.appendChild(submit); status.textContent = 'Conteúdo oficial carregado e tentativa iniciada; você tem 15 minutos para responder.';
       } catch (error) { status.textContent = clientFailureText(error, 'Não foi possível carregar a prova oficial; verifique a sessão autenticada e tente novamente.'); }
       finally { start.disabled = false; }

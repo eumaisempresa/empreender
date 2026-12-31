@@ -31,7 +31,9 @@ async function open(dom, hash) { dom.window.location.hash = hash; for (let i = 0
 async function submitAssessment(dom) {
   const text = dom.window.document.querySelector('#official-assessment-curso-01');
   const justification = dom.window.document.querySelector('#official-justification-curso-01');
-  text.value = 'x'.repeat(160); justification.value = 'y'.repeat(90);
+  text.value = 'x'.repeat(160); text.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  justification.value = 'y'.repeat(90); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  dom.window.document.querySelectorAll('.official-assessment-content input[type=\"checkbox\"]').forEach((input) => input.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
   dom.window.document.querySelector('.official-assessment-content button.button-primary').click();
   await tick();
 }
@@ -71,16 +73,66 @@ test('prova final Empreender envia notas numéricas 0–10 para três critérios
   assert.match(dom.window.document.querySelector('.official-assessment-content').textContent, /Aprovação a partir de 70%\./);
   assert.doesNotMatch(dom.window.document.querySelector('.official-assessment-content').textContent, /70 de 30 pontos/);
   const justification = dom.window.document.querySelector('#official-justification-curso-01');
-  text.value = 'x'.repeat(160); justification.value = 'y'.repeat(90);
+  text.value = 'x'.repeat(160); text.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  justification.value = 'y'.repeat(90); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   const scores = [...dom.window.document.querySelectorAll('.official-assessment-content select')];
   assert.equal(scores.length, 3);
-  for (const select of scores) select.value = '7';
+  for (const select of scores) { select.value = '7'; select.dispatchEvent(new dom.window.Event('change', { bubbles: true })); }
   dom.window.document.querySelector('.official-assessment-content button.button-primary').click(); await tick();
   assert.equal(payload[0], 'curso-01'); assert.equal(payload[1], 'assessment-attempt');
   assert.deepEqual(Object.keys(payload[2]).sort(), ['justification', 'rubricScores', 'text']);
   assert.equal(payload[2].text, 'x'.repeat(160)); assert.equal(payload[2].justification, 'y'.repeat(90));
   assert.deepEqual(Array.from(payload[2].rubricScores), [7, 7, 7]);
   assert.match(dom.window.document.querySelector('.assessment-card .status-line').textContent, /70%/);
+  dom.window.close();
+});
+
+
+test('envio oficial fica desabilitado até os campos mínimos e volta a desabilitar quando ficam inválidos', async () => {
+  let calls = 0;
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'controls-attempt', prompt: 'Enunciado', rubric: ['critério'] }),
+    submitFinalAssessment: async () => { calls += 1; return { submitted: true, score: 0, passed: false }; }
+  };
+  const dom = load(client); await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  const content = dom.window.document.querySelector('.official-assessment-content');
+  const text = content.querySelector('textarea[id^="official-assessment-"]');
+  const justification = content.querySelector('textarea[id^="official-justification-"]');
+  const submit = content.querySelector('button.button-primary');
+  assert.equal(submit.disabled, true);
+  text.value = 'x'.repeat(150); text.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  justification.value = 'y'.repeat(80); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(submit.disabled, false, 'modo booleano aceita rubric false sem exigir nota boa');
+  text.value = 'curto'; text.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(submit.disabled, true);
+  submit.click(); await tick();
+  assert.equal(calls, 0, 'botão inválido não chama o serviço');
+  dom.window.close();
+});
+
+test('rubrica numérica aceita zero, mas exige nota em cada critério', async () => {
+  let payload;
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'zero-attempt', prompt: 'Enunciado', rubric: ['a', 'b'], rubricScoring: { mode: 'criteria_scaled', criterionCount: 2, minScore: 0, maxScorePerCriterion: 10, step: 1 } }),
+    submitFinalAssessment: async (...args) => { payload = args; return { submitted: true, score: 0, passed: false }; }
+  };
+  const dom = load(client); await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  const content = dom.window.document.querySelector('.official-assessment-content');
+  const text = content.querySelector('textarea[id^="official-assessment-"]');
+  const justification = content.querySelector('textarea[id^="official-justification-"]');
+  text.value = 'x'.repeat(150); text.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  justification.value = 'y'.repeat(80); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  const selects = [...content.querySelectorAll('select')];
+  selects[0].value = '0'; selects[0].dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.equal(content.querySelector('button.button-primary').disabled, true);
+  selects[1].value = '0'; selects[1].dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.equal(content.querySelector('button.button-primary').disabled, false);
+  content.querySelector('button.button-primary').click(); await tick();
+  assert.deepEqual(Array.from(payload[2].rubricScores), [0, 0]);
   dom.window.close();
 });
 
