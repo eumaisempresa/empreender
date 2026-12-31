@@ -90,8 +90,8 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        version = '?v=20261231-sync-assessment-2'
-        self.assertIn('src="app.js?v=20261231-proof-controls-3"', html)
+        version = '?v=20261231-certificate-gate-1'
+        self.assertIn('src="app.js?v=20261231-certificate-gate-1"', html)
         for asset in (
             'euplus-mf-config.js',
             'integrada/euplus-course-client.js',

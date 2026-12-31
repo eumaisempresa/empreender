@@ -1,6 +1,6 @@
 # EU+ Empreender
 
-Trilha educacional aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis e provas finais aplicadas. O frontend usa o contrato V22 verificado para cadastro, login e sincronização opcional de andamento.
+Trilha educacional aberta e prática para pessoas que estão tirando uma ideia do papel ou estruturando um pequeno negócio. O portal reúne 10 cursos, 7 módulos por curso, testes formativos, Books preenchíveis e provas finais aplicadas. O frontend usa as rotas de cadastro, login e sincronização opcional de andamento disponíveis na ponte MultiFront; os testes locais não verificam o serviço real.
 
 ## Abrir o portal
 
@@ -26,7 +26,7 @@ Edite somente o JSON do módulo desejado, por exemplo `data/cursos/curso-01/modu
 
 A navegação abre diretamente, sem cadastro obrigatório, pagamento ou bloqueio de estudo. O visitante pode criar cadastro/login por código de e-mail e escolher separadamente se deseja salvar progresso; a caixa de salvamento começa desmarcada. Sem esse opt-in, o estado fica apenas na sessão e não é enviado. A faixa superior permite baixar uma cópia JSON ou apagar o estado da sessão; essa cópia não é importada automaticamente. Books e volume podem ser impressos ou salvos em PDF.
 
-O bridge V22 está habilitado somente para as rotas verificadas de cadastro, login, consentimentos de andamento e leitura/escrita de estado com revisão otimista. O consentimento de novidades permanece separado. Certificados continuam bloqueados nesta frente até confirmação dos contratos de solicitação/emissão/validação; isso não bloqueia cadastro nem sincronização. Exibição pública, quando habilitada futuramente, deverá continuar como opt-in separado e desmarcado.
+O bridge MultiFront está habilitado para cadastro, login, consentimentos de andamento e leitura/escrita de estado com revisão otimista. O consentimento de novidades permanece separado. O fluxo de certificados está habilitado no frontend, mas cada consulta, consentimento, elegibilidade e emissão depende de confirmação do serviço real. A exibição pública continua como opt-in separado e desmarcado.
 
 ## Conteúdo da trilha
 
@@ -85,6 +85,6 @@ Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 ar
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. A configuração aponta para o endpoint Apps Script conhecido; nenhuma alteração de backend ou planilha faz parte deste repositório. O gate frontend de certificados está habilitado somente para o contrato confirmado; a emissão continua fail-closed e exige conta ativa, consentimento explícito separado confirmado, nome impresso com dois nomes, elegibilidade remota e prova oficial submetida e aprovada com pelo menos 70%. A exibição pública continua opt-in separado e desmarcado.
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. A configuração aponta para o endpoint Apps Script conhecido; nenhuma alteração de backend ou planilha faz parte deste repositório. O gate frontend de certificados está habilitado e a emissão continua fail-closed: exige conta ativa, consentimento explícito separado confirmado, nome impresso com dois nomes, elegibilidade remota e prova oficial submetida e aprovada com pelo menos 70%. A exibição pública continua opt-in separado e desmarcado. Os testes locais usam mocks e não comprovam a disponibilidade ou os contratos do serviço real.
 
 O repositório `eumaisempresa/empreender` é a fonte deste portal. O projeto separado `eumaisempresa/executivo` foi consultado apenas como referência de organização e princípios de experiência; seus arquivos não são alterados por este projeto.

@@ -1069,7 +1069,7 @@
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card official-assessment-card');
-    panel.append(el('p', 'eyebrow', 'PROVA OFICIAL DO SERVIÇO'), el('h2', '', 'Prova final oficial'), el('p', '', 'O conteúdo, a tentativa e a pontuação vêm do serviço oficial. A autoavaliação local abaixo é apenas estudo e não substitui este resultado.'), el('p', 'field-help', 'É necessário entrar em uma conta. A tentativa expira em 15 minutos; não repita chamadas automaticamente. A prova aprovada não desbloqueia certificado enquanto os gates de emissão permanecerem desligados.'), link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
+    panel.append(el('p', 'eyebrow', 'PROVA OFICIAL DO SERVIÇO'), el('h2', '', 'Prova final oficial'), el('p', '', 'O conteúdo, a tentativa e a pontuação vêm do serviço oficial. A autoavaliação local abaixo é apenas estudo e não substitui este resultado.'), el('p', 'field-help', 'É necessário entrar em uma conta. A tentativa expira em 15 minutos; não repita chamadas automaticamente. A aprovação da prova é um requisito de elegibilidade, mas não emite o certificado sozinha: a emissão também exige consentimento explícito, status elegível e confirmação do serviço.'), link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
     const status = el('p', 'status-line', 'Entre na conta para carregar o conteúdo oficial.'); status.setAttribute('role', 'status');
     const content = el('div', 'official-assessment-content');
     const start = actionButton('Carregar prova oficial', 'button button-primary', async () => {
