@@ -1003,12 +1003,35 @@
     panel.appendChild(invitation);
   }
 
+  function showFinalAvailabilityStatus(course, heading) {
+    const status = el('p', 'status-line', 'Consultando disponibilidade da prova final…');
+    status.setAttribute('role', 'status');
+    heading.appendChild(status);
+    const client = window.EUPlusFinalAvailabilityClient;
+    if (!client || typeof client.getFinalAvailabilityReadOnly !== 'function') {
+      status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
+      return;
+    }
+    try {
+      Promise.resolve(client.getFinalAvailabilityReadOnly(course.course_id)).then((result) => {
+        status.textContent = result && result.available === true
+          ? 'Disponibilidade da prova final confirmada pela ponte.'
+          : 'A prova final não está disponível para consulta neste curso.';
+      }).catch(() => {
+        status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
+      });
+    } catch (_) {
+      status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
+    }
+  }
+
   function renderAssessment(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · MINI-PROVA APLICADA`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
     heading.appendChild(el('div', 'heading-actions no-print', ''));
     heading.querySelector('.heading-actions').append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
+    showFinalAvailabilityStatus(course, heading);
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card official-assessment-card');
