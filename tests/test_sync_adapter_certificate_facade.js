@@ -56,13 +56,15 @@ test('sync V22 habilitado não expõe certificado enquanto o flag separado está
 
 test('adapter enabled exposes only allowlisted wrappers and never exposes session token', async () => {
   const calls = [];
+  let sessionToken = 'private-session-token';
   const client = {
-    getSessionToken: () => 'private-session-token',
+    getSessionToken: () => sessionToken,
     setCertificateConsent: (value) => { calls.push(['setCertificateConsent', value]); return 'consent'; },
     setCertificateDisplayConsent: (value) => { calls.push(['setCertificateDisplayConsent', value]); return 'display'; },
     startModuleQuiz: (...args) => { calls.push(['startModuleQuiz', ...args]); return 'module'; },
     submitModuleQuiz: (...args) => { calls.push(['submitModuleQuiz', ...args]); return 'submit-module'; },
     saveCertificateEvidence: (...args) => { calls.push(['saveCertificateEvidence', ...args]); return 'evidence'; },
+    getFinalAssessment: (...args) => { calls.push(['getFinalAssessment', ...args]); return 'official-assessment'; },
     startFinalAssessment: (...args) => { calls.push(['startFinalAssessment', ...args]); return 'start-final'; },
     submitFinalAssessment: (...args) => { calls.push(['submitFinalAssessment', ...args]); return 'submit-final'; },
     getCourseCertificationStatus: (...args) => { calls.push(['getCourseCertificationStatus', ...args]); return 'status'; },
@@ -73,6 +75,11 @@ test('adapter enabled exposes only allowlisted wrappers and never exposes sessio
   const facade = result.window.EUPlusCertificateClient;
   assert.deepEqual(Object.keys(facade), EXPECTED_KEYS);
   assert.equal(facade.hasSession(), true);
+  const assessmentFacade = result.window.EUPlusAssessmentClient;
+  assert.deepEqual(Object.keys(assessmentFacade), ['hasSession', 'getFinalAssessment', 'startFinalAssessment', 'submitFinalAssessment']);
+  assert.equal(assessmentFacade.hasSession(), true);
+  assert.equal(assessmentFacade.getFinalAssessment('c1'), 'official-assessment');
+  assert.deepEqual(calls.at(-1), ['getFinalAssessment', 'c1']);
   assert.equal('sessionToken' in facade, false);
   assert.equal('getSessionToken' in facade, false);
   assert.equal('payload' in facade, false);
@@ -82,6 +89,9 @@ test('adapter enabled exposes only allowlisted wrappers and never exposes sessio
   assert.equal(facade.saveCertificateEvidence('c1', [{ book: 'x' }]), 'evidence');
   assert.equal(facade.startFinalAssessment('c1'), 'start-final');
   assert.equal(facade.submitFinalAssessment('c1', 'attempt', { answer: 'x' }), 'submit-final');
+  sessionToken = '';
+  assert.equal(facade.hasSession(), false, 'a fachada acompanha a sessão do mesmo client em memória');
+  assert.equal(assessmentFacade.hasSession(), false, 'a fachada de prova acompanha o mesmo client em memória');
   assert.equal(facade.getCourseCertificationStatus('c1'), 'status');
   await facade.issueCourseCertificate('c1', 'Nome Completo');
   assert.deepEqual(calls.at(-1), ['issueCourseCertificate', 'c1', 'Nome Completo', true]);

@@ -61,7 +61,12 @@
     else if (legacyRoot) legacyRoot.hidden = true;
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false });
     if (root.location && root.location.origin === root.EUPlusMF_SITE_ORIGIN && typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
-    if (typeof client.getFinalAssessment === 'function' && typeof client.startFinalAssessment === 'function' && typeof client.submitFinalAssessment === 'function') root.EUPlusAssessmentClient = Object.freeze({ getFinalAssessment: function (courseId) { return client.getFinalAssessment(courseId); }, startFinalAssessment: function (courseId) { return client.startFinalAssessment(courseId); }, submitFinalAssessment: function (courseId, attemptToken, fields) { return client.submitFinalAssessment(courseId, attemptToken, fields); } });
+    if (typeof client.startFinalAssessment === 'function' && typeof client.submitFinalAssessment === 'function') root.EUPlusAssessmentClient = Object.freeze({
+      hasSession: function () { return Boolean(client && typeof client.getSessionToken === 'function' && client.getSessionToken()); },
+      getFinalAssessment: function (courseId) { return typeof client.getFinalAssessment === 'function' ? client.getFinalAssessment(courseId) : Promise.reject(new Error('Prova oficial não disponível.')); },
+      startFinalAssessment: function (courseId) { return client.startFinalAssessment(courseId); },
+      submitFinalAssessment: function (courseId, attemptToken, fields) { return client.submitFinalAssessment(courseId, attemptToken, fields); }
+    });
     if (certificateEnabled && typeof client.revokeCertificateDisplayByToken === 'function') {
       root.EUPlusCertificateRevocationClient = {
         revokeCertificateDisplayByToken: function (token) { return client.revokeCertificateDisplayByToken(token); }

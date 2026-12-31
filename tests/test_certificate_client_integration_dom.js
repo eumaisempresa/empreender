@@ -103,6 +103,29 @@ test('prova final Empreender envia notas numéricas 0–10 para três critérios
   dom.window.close();
 });
 
+test('sessão ausente recusa carregar prova; login em memória permite hash→carregar sem nova autenticação', async () => {
+  let sessionToken = '';
+  const calls = [];
+  const client = {
+    getSessionToken: () => sessionToken,
+    hasSession: () => Boolean(sessionToken),
+    getFinalAssessment: async (...args) => { calls.push(['getFinalAssessment', ...args]); return { available: true, prompt: 'Prova oficial', rubric: ['critério'] }; },
+    startFinalAssessment: async (...args) => { calls.push(['startFinalAssessment', ...args]); return { attemptToken: 'session-attempt', prompt: 'Prova oficial', rubric: ['critério'] }; },
+    submitFinalAssessment: async (...args) => { calls.push(['submitFinalAssessment', ...args]); return { submitted: true, score: 70, passed: true }; }
+  };
+  const dom = load(client);
+  await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  assert.match(dom.window.document.querySelector('.assessment-card .status-line').textContent, /Entre na conta autenticada/);
+  sessionToken = 'session-after-login';
+  await open(dom, '#trilha');
+  await open(dom, '#prova/curso-01');
+  dom.window.document.querySelector('button.button-primary').click(); await tick();
+  assert.deepEqual(calls.slice(0, 2), [['getFinalAssessment', 'curso-01'], ['startFinalAssessment', 'curso-01']]);
+  assert.equal(calls.some((call) => call[0] === 'requestEmailCode' || call[0] === 'confirmEmailCode'), false);
+  dom.window.close();
+});
+
 
 test('envio oficial fica desabilitado até os campos mínimos e volta a desabilitar quando ficam inválidos', async () => {
   let calls = 0;
