@@ -219,7 +219,7 @@ test('emissão privada sem consentimento público nem token de display renderiza
   } finally { dom.window.close(); }
 });
 
-test('retorno tardio incompleto com token válido só volta para a identidade A após troca de conta', async () => {
+test('retorno tardio incompleto com token válido é descartado após troca de conta', async () => {
   const token = 'd'.repeat(64);
   let release;
   const client = {
@@ -250,7 +250,7 @@ test('retorno tardio incompleto com token válido só volta para a identidade A 
     dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'temporary', frontId: 'empreender' } }));
     mode('account-A');
     await tick();
-    assert.match(dom.window.document.body.textContent, new RegExp(token));
+    assert.doesNotMatch(dom.window.document.body.textContent, new RegExp(token));
     assert.doesNotMatch(dom.window.document.body.textContent, /Código:/);
   } finally { dom.window.close(); }
 });

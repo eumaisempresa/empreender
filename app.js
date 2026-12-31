@@ -249,15 +249,10 @@
     const delivery = normalizedCertificateDelivery(result, courseId);
     if (!delivery) return false;
     const identity = typeof issuedForIdentity === 'string' ? issuedForIdentity : '';
-    if (identity && (accessMode !== 'account' || identity !== accountIdentity)) {
-      const pending = pendingCertificateDeliveriesByIdentity[identity] || (pendingCertificateDeliveriesByIdentity[identity] = []);
-      const key = `${delivery.courseId}|${delivery.token || delivery.code || delivery.issuedAt}`;
-      const index = pending.findIndex((item) => `${item.courseId}|${item.delivery.token || item.delivery.code || item.delivery.issuedAt}` === key);
-      if (index < 0) pending.push({ result, courseId, delivery });
-      else if (!pending[index].delivery.printableReady && delivery.printableReady) pending[index] = { result, courseId, delivery };
-      return false;
-    }
-    if (!identity && accountIdentity) return false;
+    // Emissão é uma resposta autenticada da sessão que a solicitou. Sem a
+    // identidade, ou depois de logout/troca de conta, nunca revelar nem
+    // guardar a credencial para uma sessão futura.
+    if (!identity || accessMode !== 'account' || identity !== accountIdentity) return false;
     return applyCertificateDelivery(delivery);
   }
 
@@ -1448,6 +1443,7 @@
   function clearLearningState(reason) {
     state = emptyState();
     privateRevocationCredentials = [];
+    Object.keys(pendingCertificateDeliveriesByIdentity).forEach((identity) => { delete pendingCertificateDeliveriesByIdentity[identity]; });
     Object.keys(issuedCertificateResults).forEach((courseId) => { delete issuedCertificateResults[courseId]; });
     certificateDisplayConsentBySession.clear();
     if (reason) saveStatus.textContent = reason;
