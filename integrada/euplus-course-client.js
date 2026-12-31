@@ -9,12 +9,12 @@
   const FRONTS = new Set(['empreender', 'negocio', 'gestor', 'vida', 'missao', 'executivo']);
   // Exact HTTPS origins accepted by the Apps Script bridge.
   const DEFAULT_BRIDGE_ORIGIN = 'https://script.google.com';
-  const AUTH_ACTIONS = new Set(['mfRequestRegistrationCode', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad', 'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSetCertificateConsent', 'mfSetCertificateDisplayConsent', 'mfIssueCourseCertificate', 'mfRevokeCertificateDisplayByToken', 'mfStartModuleQuiz', 'mfSubmitModuleQuiz', 'mfSaveCertificateEvidence', 'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment']);
+  const AUTH_ACTIONS = new Set(['mfGetFinalAssessment', 'mfRequestRegistrationCode', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad', 'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSetCertificateConsent', 'mfSetCertificateDisplayConsent', 'mfIssueCourseCertificate', 'mfRevokeCertificateDisplayByToken', 'mfStartModuleQuiz', 'mfSubmitModuleQuiz', 'mfSaveCertificateEvidence', 'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment']);
   const PROFILE_KEYS = ['firstName', 'currentRole', 'desiredRole', 'email', 'whatsapp'];
   const PROGRESS_KEYS = ['modules', 'books', 'miniProva'];
   const DELETE_CONFIRMATION = 'APAGAR MULTIFRENTE';
   const ACTIONS = new Set([
-    'mfRequestRegistrationCode', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
+    'mfGetFinalAssessment', 'mfRequestRegistrationCode', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
     'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSaveCourseProgress',
     'mfGetCourseProgress', 'mfSetConsentPreferences', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState',
     'mfSetCertificateConsent', 'mfSetCertificateDisplayConsent', 'mfRevokeCertificateDisplayConsent', 'mfRevokeCertificateDisplayByToken',
@@ -456,6 +456,10 @@
       finalAvailabilityRequests.set(cleanCourseId, request);
       return request;
     }
+    function getFinalAssessment(courseId) {
+      const payload = authenticatedCoursePayload(courseId);
+      return transport.request('mfGetFinalAssessment', payload);
+    }
     function startFinalAssessment(courseId) {
       const sessionAtStart = authenticatedToken(sessionToken);
       const generationAtStart = sessionGeneration;
@@ -498,7 +502,7 @@
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setContactMaterialsConsent, setConsentPreferences, getContactMaterialsConsent, setCertificateConsent, setCertificateDisplayConsent, revokeCertificateDisplayByToken, getProfile, saveCourseProgress, getCourseProgress, startModuleQuiz, submitModuleQuiz, saveCertificateEvidence, getCourseCertificationStatus, getFinalAvailabilityReadOnly, startFinalAssessment, submitFinalAssessment, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setContactMaterialsConsent, setConsentPreferences, getContactMaterialsConsent, setCertificateConsent, setCertificateDisplayConsent, revokeCertificateDisplayByToken, getProfile, saveCourseProgress, getCourseProgress, startModuleQuiz, submitModuleQuiz, saveCertificateEvidence, getCourseCertificationStatus, getFinalAvailabilityReadOnly, getFinalAssessment, startFinalAssessment, submitFinalAssessment, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
   return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, API_ROUTE_BY_METHOD, SUPPORTED_ACTIONS: Array.from(ACTIONS), whitelistProfile, whitelistProgress, createTransport, createClient };
 });

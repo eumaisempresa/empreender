@@ -532,6 +532,11 @@
     setMain(page);
   }
 
+  function assessmentClient() {
+    const client = window.EUPlusAssessmentClient || window.EUPlusCertificateClient;
+    if (!client || typeof client.startFinalAssessment !== 'function' || typeof client.submitFinalAssessment !== 'function') return null;
+    return client;
+  }
   function certificateClient() {
     const client = window.EUPlusCertificateClient;
     if (!client || typeof client.hasSession !== 'function') return null;
@@ -671,6 +676,7 @@
     const start = actionButton('Iniciar quiz oficial', 'button button-secondary', async () => {
       const client = certificateClient();
       if (!client || typeof client.startModuleQuiz !== 'function') { status.textContent = serviceUnavailableText(); return; }
+      renderAssessmentInvitation(panel, false);
       start.disabled = true;
       try {
         const result = await client.startModuleQuiz(course.course_id, module.number);
@@ -1051,81 +1057,76 @@
   function renderAssessment(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
-    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · MINI-PROVA APLICADA`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · PROVA FINAL`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
     heading.appendChild(el('div', 'heading-actions no-print', ''));
     heading.querySelector('.heading-actions').append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
-    if (!certificateServiceEnabled()) {
-      const wrap = el('div', 'content-wrap narrow');
-      wrap.append(el('section', 'panel certificate-unavailable-panel'), renderLocalAssessment(course));
-      wrap.querySelector('.certificate-unavailable-panel').append(el('h2', '', 'Prova oficial indisponível'), el('p', 'status-line', 'A autoavaliação local continua aberta para estudo. A prova oficial e a certificação estão desligadas no momento.'));
-      page.append(heading, wrap); setMain(page); return;
-    }
     showFinalAvailabilityStatus(course, heading);
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card official-assessment-card');
-    panel.append(el('p', 'eyebrow', 'MINI-PROVA DO CURSO'), el('h2', '', 'Prova final para certificação'), el('p', '', 'O enunciado e a rubrica vêm do serviço de certificados. Envie sua entrega e as notas de cada critério para registrar o resultado.'), el('p', 'field-help', 'Para registrar a prova final, o cadastro e a emissão de certificado ainda não estão disponíveis nesta página. A resposta fica somente nesta sessão e não altera sua elegibilidade.'), link('Ver requisitos e consentimentos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
-    const status = el('p', 'status-line', 'Inicie para carregar o enunciado oficial.'); status.setAttribute('role', 'status');
+    panel.append(el('p', 'eyebrow', 'PROVA OFICIAL DO SERVIÇO'), el('h2', '', 'Prova final oficial'), el('p', '', 'O conteúdo, a tentativa e a pontuação vêm do serviço oficial. A autoavaliação local abaixo é apenas estudo e não substitui este resultado.'), el('p', 'field-help', 'É necessário entrar em uma conta. A tentativa expira em 15 minutos; não repita chamadas automaticamente. A prova aprovada não desbloqueia certificado enquanto os gates de emissão permanecerem desligados.'), link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
+    const status = el('p', 'status-line', 'Entre na conta para carregar o conteúdo oficial.'); status.setAttribute('role', 'status');
     const content = el('div', 'official-assessment-content');
-    const start = actionButton('Iniciar avaliação oficial', 'button button-primary', async () => {
-      const client = certificateClient();
-      if (!client || typeof client.startFinalAssessment !== 'function') { status.textContent = serviceUnavailableText(); return; }
+    const start = actionButton('Carregar prova oficial', 'button button-primary', async () => {
+      const client = assessmentClient();
+      if (!client) { status.textContent = 'Entre na conta autenticada para carregar a prova oficial.'; return; }
       renderAssessmentInvitation(panel, false);
       start.disabled = true;
       try {
+        const official = typeof client.getFinalAssessment === 'function' ? await client.getFinalAssessment(course.course_id) : { available: true };
+        if (!official || official.available !== true) { status.textContent = 'A prova oficial não está disponível para este curso.'; return; }
         const result = await client.startFinalAssessment(course.course_id);
-        const assessment = result && typeof result === 'object' ? result : {};
+        const assessment = Object.assign({}, official, result || {});
         const attemptToken = assessment.attemptToken || assessment.attempt_token;
-        if (!attemptToken) { status.textContent = 'A sessão da avaliação expirou ou não foi validada.'; return; }
+        if (!attemptToken || (Object.prototype.hasOwnProperty.call(assessment, 'started') && assessment.started !== true)) { status.textContent = 'O serviço não confirmou o início da tentativa.'; return; }
         content.replaceChildren();
-        const prompt = assessment.prompt || assessment.statement || assessment.challenge || course.final_assessment.challenge;
-        content.append(el('p', 'assessment-prompt', prompt));
+        content.append(el('p', 'assessment-prompt', assessment.challenge || assessment.prompt || course.final_assessment.challenge));
+        if (assessment.deliverable) content.append(el('p', 'field-help', `Entregável oficial: ${assessment.deliverable}`));
         const text = textAreaField('Sua entrega', '', 'Descreva a entrega concreta.', () => {}, `official-assessment-${course.course_id}`, ASSESSMENT_MIN_CHARS);
         const justification = textAreaField('Justificativa', '', 'Explique evidências, incertezas e decisão.', () => {}, `official-justification-${course.course_id}`, ASSESSMENT_JUSTIFICATION_MIN_CHARS);
-        content.append(text, justification, el('h3', '', 'Rubrica oficial'));
-        const rubric = el('div', 'rubric'); const marks = Array.isArray(assessment.rubric) ? assessment.rubric : (Array.isArray(assessment.criteria) ? assessment.criteria : course.final_assessment.rubric);
+        content.append(text, justification, el('h3', '', 'Critérios oficiais'));
+        const rubric = el('div', 'rubric');
+        const marks = Array.isArray(assessment.rubric) ? assessment.rubric : [];
         const scoring = assessment.rubricScoring && assessment.rubricScoring.mode === 'criteria_scaled' ? assessment.rubricScoring : null;
-        const numericScoring = scoring && Number.isSafeInteger(scoring.maxScorePerCriterion) && Number.isSafeInteger(scoring.criterionCount);
-        if (numericScoring) rubric.appendChild(el('p', 'field-help', `Dê uma nota de ${scoring.minScore} a ${scoring.maxScorePerCriterion} para cada critério. Aprovação a partir de ${scoring.passScorePercent}%.`));
+        const numericScoring = scoring && Number.isSafeInteger(scoring.maxScorePerCriterion) && Number.isSafeInteger(scoring.criterionCount) && scoring.criterionCount === marks.length;
+        // Mínimo: 70% é a regra oficial de referência; o valor exibido continua vindo do servidor.
+        if (numericScoring) rubric.appendChild(el('p', 'field-help', `Dê uma nota de ${scoring.minScore} a ${scoring.maxScorePerCriterion} para cada critério. Aprovação a partir de ${scoring.passScorePercent || 70}%. Mínimo: ${scoring.passScorePercent || 70}%. A pontuação oficial será calculada pelo servidor.`));
         marks.forEach((criterion, index) => {
-          const criterionText = typeof criterion === 'string' ? criterion : (criterion.label || criterion.description || `Critério ${index + 1}`);
+          const criterionText = typeof criterion === 'string' ? criterion : (criterion && (criterion.criterion || criterion.description || criterion.label)) || `Critério ${index + 1}`;
+          const label = el('label', 'field-label', `${index + 1}. ${criterionText}`);
           if (numericScoring) {
-            const label = el('label', 'field-label', `${index + 1}. ${criterionText}`);
             const select = document.createElement('select'); select.className = 'text-input'; select.name = `official-rubric-${index}`;
             const blank = document.createElement('option'); blank.value = ''; blank.textContent = 'Selecione uma nota'; select.appendChild(blank);
-            for (let score = scoring.minScore; score <= scoring.maxScorePerCriterion; score += scoring.step || 1) {
-              const option = document.createElement('option'); option.value = String(score); option.textContent = `${score} / ${scoring.maxScorePerCriterion}`; select.appendChild(option);
-            }
-            label.appendChild(select); rubric.appendChild(label);
+            const min = Number.isSafeInteger(scoring.minScore) ? scoring.minScore : 0, max = scoring.maxScorePerCriterion, step = Number.isSafeInteger(scoring.step) && scoring.step > 0 ? scoring.step : 1;
+            for (let score = min; score <= scoring.maxScorePerCriterion; score += step) { const option = document.createElement('option'); option.value = String(score); option.textContent = `${score} / ${max}`; select.appendChild(option); }
+            label.appendChild(select);
           } else {
-            const label = el('label', ''); const input = document.createElement('input'); input.type = 'checkbox'; input.name = `official-rubric-${index}`;
-            label.append(input, el('span', '', criterionText)); rubric.appendChild(label);
+            const input = document.createElement('input'); input.type = 'checkbox'; input.name = `official-rubric-${index}`; label.append(input);
           }
-        }); content.appendChild(rubric);
-        const submit = actionButton('Enviar avaliação ao servidor', 'button button-primary', async () => {
+          rubric.appendChild(label);
+        });
+        content.appendChild(rubric);
+        const submit = actionButton('Enviar prova ao serviço oficial', 'button button-primary', async () => {
           const delivery = content.querySelector(`#official-assessment-${course.course_id}`).value.trim();
           const justificationValue = content.querySelector(`#official-justification-${course.course_id}`).value.trim();
           if (!EUPlusProgress.hasMinimumText(delivery, 150) || !EUPlusProgress.hasMinimumText(justificationValue, 80)) { status.textContent = 'A entrega precisa ter pelo menos 150 caracteres e a justificativa pelo menos 80.'; return; }
-          const rubricMarks = numericScoring
-            ? Array.from(rubric.querySelectorAll('select')).map((select) => select.value === '' ? null : Number(select.value))
-            : Array.from(rubric.querySelectorAll('input[type="checkbox"]')).map((input) => input.checked);
-          if (numericScoring && (rubricMarks.length !== scoring.criterionCount || rubricMarks.some((value) => value === null))) { status.textContent = 'Atribua uma nota de 0 a 10 a cada critério.'; return; }
+          const rubricMarks = numericScoring ? Array.from(rubric.querySelectorAll('select')).map((select) => select.value === '' ? null : Number(select.value)) : Array.from(rubric.querySelectorAll('input[type="checkbox"]')).map((input) => input.checked);
+          if (rubricMarks.some((value) => value === null)) { status.textContent = 'Informe uma nota em cada critério.'; return; }
           submit.disabled = true;
           try {
             const fields = numericScoring ? { text: delivery, justification: justificationValue, rubricScores: rubricMarks } : { text: delivery, justification: justificationValue, rubricSelections: rubricMarks };
             const response = await client.submitFinalAssessment(course.course_id, attemptToken, fields);
             const officialPassed = response?.submitted === true && response?.passed === true && Number.isFinite(response?.score) && response.score >= 70 && response.score <= 100;
             renderAssessmentInvitation(panel, officialPassed);
-            status.textContent = typeof response?.score === 'number'
-              ? `${officialPassed ? 'Prova aprovada' : 'Prova não aprovada'}: ${response.score}%. Mínimo: 70%.`
-              : serverText(response, officialPassed ? 'Prova aprovada pelo servidor.' : 'Resultado recebido, mas sem confirmação oficial de aprovação.');
-          } catch (error) { renderAssessmentInvitation(panel, false); status.textContent = clientFailureText(error, 'Não foi possível enviar a avaliação; verifique a sessão ou tente novamente.'); }
-          finally { submit.disabled = false; }
-        }); content.appendChild(submit); status.textContent = 'Enunciado e rubrica oficiais carregados.';
-      } catch (error) { status.textContent = clientFailureText(error, 'Não foi possível iniciar a avaliação; verifique a sessão ou tente novamente.'); }
+            status.textContent = response && response.submitted === true && typeof response.score === 'number' ? `${officialPassed ? 'Prova aprovada' : 'Prova não aprovada'}: ${response.score}%. Resultado confirmado pelo servidor.` : `${response && response.passed === false ? 'Prova não aprovada.' : 'Prova não aprovada: o serviço não confirmou uma submissão válida.'}`;
+            submit.disabled = true;
+          } catch (error) { renderAssessmentInvitation(panel, false); status.textContent = clientFailureText(error, 'Não foi possível enviar a prova; verifique a sessão ou a expiração da tentativa.'); submit.disabled = false; }
+        });
+        content.appendChild(submit); status.textContent = 'Conteúdo oficial carregado e tentativa iniciada; você tem 15 minutos para responder.';
+      } catch (error) { status.textContent = clientFailureText(error, 'Não foi possível carregar a prova oficial; verifique a sessão autenticada e tente novamente.'); }
       finally { start.disabled = false; }
     });
-    panel.append(start, content, status, link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
+    panel.append(start, content, status);
     wrap.appendChild(panel);
     wrap.appendChild(renderLocalAssessment(course));
     page.appendChild(wrap); setMain(page);
