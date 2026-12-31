@@ -128,13 +128,13 @@ test('catálogo aparece após manifesto e carrega sob demanda só os sete módul
   await tick();
   assert.equal(moduleRequests.length, 7, 'abrir um curso baixa apenas seus sete módulos');
   assert.match(window.document.getElementById('app').textContent, /Acesso liberado/);
-  assert.match(window.document.getElementById('app').textContent, /0 de 7 módulos prontos/);
+  assert.match(window.document.getElementById('app').textContent, /Carregando os módulos do curso/);
   const loadingStatus = window.document.getElementById('course-loading-status');
 
   pendingModules[0].resolve({ ok: true, json: () => Promise.resolve(moduleData(pendingModules[0].url)) });
   await tick();
   await tick();
-  assert.match(window.document.getElementById('app').textContent, /1 de 7 módulos prontos/);
+  assert.match(window.document.getElementById('app').textContent, /1 de 7 módulos carregados/);
   assert.equal(window.document.getElementById('course-loading-status'), loadingStatus, 'atualiza o progresso sem reconstruir/refocar a página');
 
   pendingModules.slice(1).forEach(({ url, resolve }) => resolve({ ok: true, json: () => Promise.resolve(moduleData(url)) }));

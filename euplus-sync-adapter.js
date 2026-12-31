@@ -40,16 +40,25 @@
     }
     var bridge = root.EUPlusFrontStagingBridge;
     var legacyRoot = document.getElementById('euplus-legacy-recovery');
-    if (legacyRoot && root.EUPlusLegacyRecovery) root.EUPlusLegacyRecovery.mountLegacyRecovery({
+    var legacyStorage = root.localStorage;
+    var legacyKey = 'euplus.' + String(frontId || '').trim().toLowerCase() + '.progress.v1';
+    var hasLegacyCopy = false;
+    if (legacyStorage && typeof legacyStorage.length === 'number' && typeof legacyStorage.key === 'function') {
+      for (var legacyIndex = 0; legacyIndex < legacyStorage.length; legacyIndex += 1) {
+        if (legacyStorage.key(legacyIndex) === legacyKey) { hasLegacyCopy = true; break; }
+      }
+    }
+    if (legacyRoot && root.EUPlusLegacyRecovery && hasLegacyCopy) root.EUPlusLegacyRecovery.mountLegacyRecovery({
       root: legacyRoot,
       frontId: frontId,
-      storage: root.localStorage,
+      storage: legacyStorage,
       eventTarget: root,
       getMode: function () { return { mode: bridge.getMode() }; },
       getState: function () { return bridge.getLearningState(); },
       replaceState: function (value, isCurrent) { return bridge.replaceLearningState(value, isCurrent); },
       normalizeLegacy: function (value) { return bridge.normalizeLegacy(value); }
     });
+    else if (legacyRoot) legacyRoot.hidden = true;
     var client = root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: root.EUPlusMF_BRIDGE_URL, bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN, frontId: frontId, consent: false });
     if (root.location && root.location.origin === root.EUPlusMF_SITE_ORIGIN && typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
     if (certificateEnabled && typeof client.revokeCertificateDisplayByToken === 'function') {

@@ -112,7 +112,7 @@ test('cliente ausente não fabrica certificado', async () => {
   const dom = load(null); await open(dom, '#certificado/curso-01');
   const buttons = [...dom.window.document.querySelectorAll('button')];
   assert.equal(buttons.some((button) => /Consultar elegibilidade|Emitir certificado/i.test(button.textContent)), false);
-  assert.match(dom.window.document.body.textContent, /Cadastro, solicitação e emissão ainda não estão disponíveis nesta página/i);
+  assert.match(dom.window.document.body.textContent, /A certificação está desligada no momento/i);
   assert.equal((dom.window.document.body.textContent.match(/Para solicitar o certificado:/g) || []).length, 1, 'requisitos do certificado não aparecem duplicados');
   assert.doesNotMatch(dom.window.document.body.textContent, /REAL-|Código:/);
   dom.window.close();

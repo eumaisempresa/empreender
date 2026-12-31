@@ -477,6 +477,7 @@
       const activityStatus = progress.complete ? 'Atividades de estudo concluídas.' : `${progress.books}/7 registros do Book · mini-prova de estudo ${progress.assessment ? 'concluída' : 'pendente'}`;
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
       card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
+      makeCardClickable(card, `#curso/${course.course_id}`);
       grid.appendChild(card);
     });
     content.appendChild(grid);
@@ -519,6 +520,7 @@
       const info = document.createElement('div');
       info.append(el('h3', '', module.title), el('p', '', module.outcome));
       card.append(info, link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary'));
+      makeCardClickable(card, `#curso/${course.course_id}/modulo/${module.number}`);
       list.appendChild(card);
     });
     wrap.appendChild(list);
@@ -534,6 +536,25 @@
     const client = window.EUPlusCertificateClient;
     if (!client || typeof client.hasSession !== 'function') return null;
     try { return client.hasSession() ? client : null; } catch (error) { return null; }
+  }
+
+  function certificateServiceEnabled() {
+    // Harnesses without config stay compatible; production config is explicit.
+    return window.EUPlusMF_CERTIFICATE_ENABLED !== false;
+  }
+
+  function makeCardClickable(card, href) {
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a,button,input,textarea,select,label')) return;
+      location.hash = href;
+    });
+    card.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      if (event.target.closest('a,button,input,textarea,select,label')) return;
+      event.preventDefault();
+      location.hash = href;
+    });
   }
 
   function accountContextIsCurrent(identity, generation) {
@@ -558,7 +579,7 @@
   function serviceUnavailableText() { return 'Serviço não conectado/validado.'; }
 
   function certificateAvailabilityText() {
-    return window.EUPlusCertificateClient
+    return certificateServiceEnabled() && window.EUPlusCertificateClient
       ? 'Certificados dependem de conta ativa, consentimento separado e confirmação do servidor.'
       : 'A solicitação e a emissão de certificados ainda não estão disponíveis.';
   }
@@ -643,7 +664,7 @@
 
   function officialModuleQuiz(course, module, side) {
     const panel = el('section', 'official-quiz-panel');
-    if (!window.EUPlusCertificateClient) return panel;
+    if (!certificateServiceEnabled() || !window.EUPlusCertificateClient) return panel;
     panel.append(el('p', 'eyebrow', 'QUIZ OFICIAL DO SERVIDOR'), el('h3', '', 'Avaliação transitória'), el('p', '', 'Esta avaliação é independente do teste local: perguntas, opções e resultado vêm do servidor e não alteram seu progresso nesta trilha.'), el('p', 'field-help', 'Para usar avaliações do servidor como evidência de certificação sem salvar progresso, entre na conta e registre separadamente o consentimento de emissão. O estudo e os testes locais continuam abertos.'), link('Ver requisitos e consentimentos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
     const status = el('p', 'status-line', 'Ainda não iniciado.'); status.setAttribute('role', 'status');
     const content = el('div', 'official-quiz-content');
@@ -888,7 +909,7 @@
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
     const bookIntro = temporarySessionWarning();
-    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', `Este caderno reúne suas respostas dos sete módulos.${bookIntro ? ` ${bookIntro}` : ''}`));
+    heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · BOOK DO CURSO`), el('h1', '', course.title), el('p', 'book-optional-badge', 'BOOK OPCIONAL · atividade de estudo, sem requisito de certificado'), el('p', '', `Este caderno reúne suas respostas dos sete módulos.${bookIntro ? ` ${bookIntro}` : ''}`));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -1033,6 +1054,12 @@
     heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · MINI-PROVA APLICADA`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
     heading.appendChild(el('div', 'heading-actions no-print', ''));
     heading.querySelector('.heading-actions').append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
+    if (!certificateServiceEnabled()) {
+      const wrap = el('div', 'content-wrap narrow');
+      wrap.append(el('section', 'panel certificate-unavailable-panel'), renderLocalAssessment(course));
+      wrap.querySelector('.certificate-unavailable-panel').append(el('h2', '', 'Prova oficial indisponível'), el('p', 'status-line', 'A autoavaliação local continua aberta para estudo. A prova oficial e a certificação estão desligadas no momento.'));
+      page.append(heading, wrap); setMain(page); return;
+    }
     showFinalAvailabilityStatus(course, heading);
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
@@ -1109,9 +1136,9 @@
     const page = document.createElement('div'); const wrap = el('div', 'certificate-wrap');
     const ruleText = 'Para solicitar o certificado: cadastro, consentimento explícito de emissão e aprovação na prova final deste curso com pelo menos 70%. Books, testes de módulo, atividades adicionais e consentimento para salvar progresso não são condições de emissão.';
     const heading = el('div', 'no-print'); heading.append(el('p', 'eyebrow', 'EU+ EMPREENDER · RECONHECIMENTO'), el('h1', '', 'Requisitos do certificado'), el('p', '', ruleText)); wrap.appendChild(heading);
-    if (!window.EUPlusCertificateClient) {
-      const unavailable = el('section', 'panel');
-      unavailable.append(el('h2', '', 'Serviço de certificados'), el('p', 'status-line', 'Cadastro, solicitação e emissão ainda não estão disponíveis nesta página.'), link('Voltar ao curso', `#curso/${course.course_id}`));
+    if (!certificateServiceEnabled() || !window.EUPlusCertificateClient) {
+      const unavailable = el('section', 'panel certificate-unavailable-panel');
+      unavailable.append(el('h2', '', 'Serviço de certificados'), el('p', 'status-line', 'A certificação está desligada no momento. Este formulário não está disponível; o estudo e a autoavaliação local continuam abertos.'), link('Voltar ao curso', `#curso/${course.course_id}`));
       wrap.appendChild(unavailable); page.appendChild(wrap); setMain(page); return;
     }
     const issued = issuedCertificateResults[course.course_id];
@@ -1147,7 +1174,7 @@
     });
     const issueLabel = el('label', 'consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueLabel.append(issueConsent, el('span', '', 'Li e aceito os termos de emissão do certificado e autorizo, separadamente, sua emissão e o registro permanente mínimo necessário para validar a credencial.'));
     const displayLabel = el('label', 'consent-check'); const displayConsent = document.createElement('input'); displayConsent.type = 'checkbox'; displayLabel.append(displayConsent, el('span', '', 'Autorizo, separadamente e de forma opcional, que a validação pública mostre somente meu primeiro nome e a data do certificado; posso revogar esta autorização.'));
-    const nameLabel = el('label', 'field-label', 'Nome impresso (dois nomes)'); const name = el('input', 'text-input'); name.id = `certificate-name-${course.course_id}`; nameLabel.htmlFor = name.id; name.autocomplete = 'name';
+    const nameLabel = el('label', 'field-label', 'Nome impresso (dois nomes)'); const name = el('input', 'text-input'); name.id = `certificate-name-${course.course_id}`; nameLabel.htmlFor = name.id; name.autocomplete = 'name'; name.required = true; name.setAttribute('aria-required', 'true');
     const consentIdentity = accountIdentity;
     const consentSession = accountSessionGeneration;
     const consentSessionKey = certificateConsentSessionKey(consentIdentity, consentSession);
@@ -1281,7 +1308,7 @@
     page.append(
       el('p', 'eyebrow', 'EU+ EMPREENDER'),
       el('h1', '', failed ? 'Não foi possível carregar o curso' : `Preparando ${course.title}`),
-      Object.assign(el('p', '', failed ? `${error} Verifique sua conexão e tente novamente.` : `Acesso liberado. ${loaded} de ${course.module_files.length} módulos prontos.`), { id: 'course-loading-status' })
+      Object.assign(el('p', '', failed ? `${error} Verifique sua conexão e tente novamente.` : 'Acesso liberado. Carregando os módulos do curso…'), { id: 'course-loading-status' })
     );
     page.querySelector('#course-loading-status').setAttribute('role', 'status');
     page.querySelector('#course-loading-status').setAttribute('aria-live', 'polite');
@@ -1316,7 +1343,7 @@
     if (course.moduleLoadError) return;
     if (activeCourseContentRoute(course.course_id)) {
       const status = document.getElementById('course-loading-status');
-      if (status) status.textContent = `Acesso liberado. ${course.modulesLoadedCount} de ${course.module_files.length} módulos prontos.`;
+      if (status) status.textContent = `${course.modulesLoadedCount} de ${course.module_files.length} módulos carregados.`;
       return;
     }
     if (location.hash.startsWith('#volume') && !courses.some((item) => item.moduleLoadError)) {

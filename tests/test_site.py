@@ -132,6 +132,17 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('!EUPlusProgress.hasMinimumText(bookValue(course.course_id, module.number), BOOK_MIN_CHARS)', next_step)
         self.assertIn('if (!courseProgress(course).assessment)', next_step)
 
+    def test_disabled_certificate_ui_is_gated_and_book_is_optional(self):
+        app = (ROOT / 'app.js').read_text(encoding='utf-8')
+        config = (ROOT / 'euplus-mf-config.js').read_text(encoding='utf-8')
+        self.assertIn('root.EUPlusMF_CERTIFICATE_ENABLED = false;', config)
+        self.assertIn('function certificateServiceEnabled()', app)
+        self.assertIn("if (!certificateServiceEnabled() || !window.EUPlusCertificateClient)", app)
+        self.assertIn('BOOK OPCIONAL', app)
+        self.assertIn("name.required = true", app)
+        self.assertIn('makeCardClickable(card', app)
+        self.assertIn('Carregando os módulos do curso', app)
+
     def test_certificate_requires_registration_issue_consent_final_pass_and_backend_confirmation(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         certificate = app[app.index('function renderCertificate'):app.index('function renderVolume')]
@@ -151,7 +162,7 @@ class StaticApplicationTests(unittest.TestCase):
         self.assertIn('client.issueCourseCertificate(course.course_id, printedName, true)', certificate)
         self.assertNotIn('saveCertificateEvidence', certificate)
         self.assertNotIn('bookValue(', certificate)
-        self.assertIn('Cadastro, solicitação e emissão ainda não estão disponíveis nesta página.', certificate)
+        self.assertIn('A certificação está desligada no momento.', certificate)
         self.assertNotIn('CERTIFICATE_VALIDATION_ENABLED', app)
 
     def test_course_study_progress_tracks_quizzes_books_and_assessment_separately_from_certificate(self):
