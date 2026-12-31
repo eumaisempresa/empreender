@@ -9,7 +9,7 @@ test('cadastro permite recusar progresso e só sincroniza com consentimento expl
   assert.match(source, /name="saveProgress"\><span>Quero salvar meu progresso/);
   assert.doesNotMatch(source, /name="saveProgress" required/);
   assert.match(source, /registerAccount\(profile\.email, code, profile, registerForm\.elements\.saveProgress\.checked,/);
-  assert.match(source, /activateAccount\(r, true, registerForm\.elements\.saveProgress\.checked\)/);
+  assert.match(source, /activateAccount\(r, true, registerForm\.elements\.saveProgress\.checked, \{ issue: issueConsent, display: displayConsent \}\)/);
   assert.match(source, /if \(canSync\) coordinator\.setIdentity\(identity\); else coordinator\.optOut\(true\)/);
   assert.match(source, /if \(canSync\) coordinator\.syncAll\(\)/);
 });
