@@ -29,6 +29,7 @@ async function load() {
   window.scrollTo = () => {};
   window.HTMLElement.prototype.scrollIntoView = () => {};
   window.fetch = (url) => url === './data/cursos.json' ? Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) }) : Promise.resolve({ ok: true, json: () => Promise.resolve(moduleData(url)) });
+  window.EUPlusMF_CERTIFICATE_ENABLED = true;
   window.EUPlusCertificateClient = { hasSession: () => true };
   window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(ROOT, 'integrada', 'euplus-course-progress.js'), 'utf8'));

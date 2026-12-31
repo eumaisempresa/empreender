@@ -14,13 +14,14 @@ const manifest = Array.from({ length: 10 }, (_, courseIndex) => ({
 function moduleData(number) {
   return { number, title: `Módulo ${number}`, outcome: 'Resultado', lesson: 'Aula', activity: 'Atividade', book_prompt: 'Registro', quiz: { question: 'Local?', options: ['A', 'B'], answer_index: 0, explanation: 'local' } };
 }
-function load(client) {
+function load(client, certificateEnabled) {
   const dom = new JSDOM('<main id="app" tabindex="-1"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', { url: 'https://example.test/empreender/', runScripts: 'outside-only', pretendToBeVisual: true });
   dom.window.scrollTo = () => {};
   dom.window.HTMLElement.prototype.scrollIntoView = () => {};
   dom.window.fetch = (url) => url === './data/cursos.json'
     ? Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) })
     : Promise.resolve({ ok: true, json: () => Promise.resolve(moduleData(Number(url.match(/m(\d+)\.json/)[1]))) });
+  dom.window.EUPlusMF_CERTIFICATE_ENABLED = arguments.length < 2 ? true : certificateEnabled;
   if (client) dom.window.EUPlusCertificateClient = client;
   dom.window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
   dom.window.eval(fs.readFileSync(path.join(ROOT, 'integrada', 'euplus-course-progress.js'), 'utf8'));
@@ -37,6 +38,21 @@ async function submitAssessment(dom) {
   dom.window.document.querySelector('.official-assessment-content button.button-primary').click();
   await tick();
 }
+
+test('serviço de certificados falha fechado quando a flag não é estritamente true', async () => {
+  const client = { hasSession: () => true };
+  for (const flag of [undefined, false]) {
+    const dom = load(client, flag);
+    await open(dom, '#certificado/curso-01');
+    assert.match(dom.window.document.body.textContent, /A certificação está desligada no momento/i);
+    assert.equal([...dom.window.document.querySelectorAll('button')].some((button) => /Emitir certificado|Consultar elegibilidade/i.test(button.textContent)), false);
+    dom.window.close();
+  }
+  const enabledDom = load(client, true);
+  await open(enabledDom, '#certificado/curso-01');
+  assert.doesNotMatch(enabledDom.window.document.body.textContent, /A certificação está desligada no momento/i);
+  enabledDom.window.close();
+});
 
  test('sessão presente renderiza opções reais e preserva índice no quiz transitório sem progresso local', async () => {
   const calls = []; const client = { hasSession: () => true, startModuleQuiz: async () => ({ attemptToken: 'attempt', questions: [{ question: 'Servidor?', options: [{ id: 'a', text: 'um' }, { id: 'b', text: 'dois' }] }] }), submitModuleQuiz: async (...args) => { calls.push(args); return { passed: false, feedback: [{ correct: false, explanation: '<explicação segura>' }] }; } };

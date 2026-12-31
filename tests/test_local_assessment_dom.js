@@ -38,6 +38,7 @@ function loadUi({ client = null } = {}) {
     if (url === './data/cursos.json') return Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) });
     return Promise.resolve({ ok: true, json: () => Promise.resolve(moduleFixture(url)) });
   };
+  window.EUPlusMF_CERTIFICATE_ENABLED = true;
   if (client) window.EUPlusCertificateClient = client;
   window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(ROOT, 'integrada', 'euplus-course-progress.js'), 'utf8'));

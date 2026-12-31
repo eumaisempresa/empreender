@@ -544,8 +544,7 @@
   }
 
   function certificateServiceEnabled() {
-    // Harnesses without config stay compatible; production config is explicit.
-    return window.EUPlusMF_CERTIFICATE_ENABLED !== false;
+    return window.EUPlusMF_CERTIFICATE_ENABLED === true;
   }
 
   function makeCardClickable(card, href) {
