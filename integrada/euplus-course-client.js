@@ -67,25 +67,8 @@
       });
       return result;
     }
-    const assessments = {}, rawAssessments = object(source.avaliacoes || source.miniProva);
-    Object.keys(rawAssessments).forEach((id) => {
-      const raw = rawAssessments[id], entry = object(raw);
-      if (id !== 'mini-prova' || !(raw === true || entry.concluida === true)) return;
-      const item = { concluida: true };
-      ['answer', 'justification'].forEach((field) => {
-        if (typeof entry[field] !== 'string') return;
-        item[field] = cleanString(entry[field], 5000);
-        if (field === 'answer' && item[field].length < 150) throw new Error('Resposta da mini-prova deve ter pelo menos 150 caracteres.');
-        if (field === 'justification' && item[field].length < 80) throw new Error('Justificativa deve ter pelo menos 80 caracteres.');
-      });
-      if (entry.score !== undefined) {
-        const score = Number(entry.score);
-        if (!Number.isFinite(score) || score < 0 || score > 100) throw new Error('Nota inválida.');
-        item.score = score;
-      }
-      assessments[id] = item;
-    });
-    const result = { modulos: flags(source.modulos || source.modules, 'concluido'), books: flags(source.books, 'concluido'), avaliacoes: assessments };
+    // A avaliação permanece somente no estado local; mfSaveCourseProgress aceita apenas os marcadores oficiais.
+    const result = { modulos: flags(source.modulos || source.modules, 'concluido'), books: flags(source.books, 'concluido') };
     Object.keys(result.books).forEach((id) => {
       const item = result.books[id];
       if (!item.text && item.response) item.text = item.response;
