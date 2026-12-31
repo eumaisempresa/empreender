@@ -35,10 +35,21 @@ test('prova Empreender usa notas inteiras de 0 a 10 e exibe o mínimo recebido d
 test('a carga real é 57h50 e cadastro/sync V22 permanecem habilitados', () => {
   assert.match(app, /Dedicação estimada: 57h50/);
   assert.match(html, /57h50/);
-  assert.match(html, /app\.js\?v=20261231-readonly-availability/);
-  assert.match(html, /euplus-mf-config\.js\?v=20261229v22sync/);
-  assert.match(html, /integrada\/euplus-course-client\.js\?v=20261231-readonly-availability/);
-  assert.match(html, /euplus-sync-adapter\.js\?v=20261231-readonly-availability/);
+  for (const asset of [
+    'styles.css',
+    'integrada/euplus-sync-ui.css',
+    'progress.js',
+    'app.js',
+    'euplus-mf-config.js',
+    'integrada/euplus-course-client.js',
+    'integrada/euplus-course-progress.js',
+    'integrada/euplus-sync-ui.js',
+    'integrada/euplus-legacy-recovery.js',
+    'euplus-sync-adapter.js',
+  ]) {
+    assert.ok(html.includes(`${asset}?v=20261231-sync-assessment-2`), `missing versioned asset: ${asset}`);
+  }
+  assert.doesNotMatch(html, /20261231-readonly-availability/);
   assert.match(config, /EUPlusMF_STAGING_ENABLED = true/);
   assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED = false/);
 });

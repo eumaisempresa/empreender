@@ -90,13 +90,21 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20261231-readonly-availability"', html)
-        self.assertIn('src="euplus-mf-config.js?v=20261229v22sync"', html)
-        self.assertIn('src="integrada/euplus-course-client.js?v=20261231-readonly-availability"', html)
-        self.assertIn('src="integrada/euplus-sync-ui.js?v=20261224v16"', html)
-        self.assertIn('src="euplus-sync-adapter.js?v=20261231-readonly-availability"', html)
-        self.assertIn('href="styles.css?v=20261224v16"', html)
-        self.assertIn('href="integrada/euplus-sync-ui.css?v=20261216e"', html)
+        version = '?v=20261231-sync-assessment-2'
+        for asset in (
+            'app.js',
+            'euplus-mf-config.js',
+            'integrada/euplus-course-client.js',
+            'integrada/euplus-sync-ui.js',
+            'euplus-sync-adapter.js',
+            'progress.js',
+            'integrada/euplus-course-progress.js',
+            'integrada/euplus-legacy-recovery.js',
+        ):
+            self.assertIn(f'src="{asset}{version}"', html)
+        for asset in ('styles.css', 'integrada/euplus-sync-ui.css'):
+            self.assertIn(f'href="{asset}{version}"', html)
+        self.assertNotIn('20261231-readonly-availability', html)
         self.assertIn('57h50', html)
         self.assertNotIn('50–60h para toda a trilha', html)
 
