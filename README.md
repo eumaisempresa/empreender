@@ -85,6 +85,6 @@ Os testes conferem quantidade e estrutura dos cursos, correspondência dos 70 ar
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. A configuração aponta para o endpoint Apps Script conhecido; nenhuma alteração de backend ou planilha faz parte deste repositório. A emissão permanece explicitamente desabilitada até seus contratos V22 serem confirmados.
+O workflow em `.github/workflows/pages.yml` publica o site no GitHub Pages quando há atualização na branch `main`, após rodar as verificações de integridade. Também pode ser iniciado manualmente em **Actions**. A configuração aponta para o endpoint Apps Script conhecido; nenhuma alteração de backend ou planilha faz parte deste repositório. O gate frontend de certificados está habilitado somente para o contrato confirmado; a emissão continua fail-closed e exige conta ativa, consentimento explícito separado confirmado, nome impresso com dois nomes, elegibilidade remota e prova oficial submetida e aprovada com pelo menos 70%. A exibição pública continua opt-in separado e desmarcado.
 
 O repositório `eumaisempresa/empreender` é a fonte deste portal. O projeto separado `eumaisempresa/executivo` foi consultado apenas como referência de organização e princípios de experiência; seus arquivos não são alterados por este projeto.

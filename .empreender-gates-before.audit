@@ -1,0 +1,6 @@
+Repository: /workspace/euplus-v24-availability-frontends/empreender
+HEAD before change: c02754ff147cb43dc1d9180a01a815bfec159880
+Branch: main; remote: origin https://github.com/eumaisempresa/empreender.git
+Gate before: EUPlusMF_STAGING_ENABLED=true; EUPlusMF_CERTIFICATE_ENABLED=false
+Runtime certificate gates already present: active account, explicit issue consent confirmed by backend, printed name >=2 names, remote eligibility=true, official final assessment submitted/passed, score 70..100, complete issuance response; display consent separate optional.
+No backend/data/RPC changes authorized or made; synthetic tests are mocks only.

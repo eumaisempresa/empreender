@@ -52,7 +52,7 @@ test('a carga real é 57h50 e cadastro/sync V22 permanecem habilitados', () => {
   }
   assert.doesNotMatch(html, /20261231-readonly-availability/);
   assert.match(config, /EUPlusMF_STAGING_ENABLED = true/);
-  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED = false/);
+  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED = true/);
 });
 
 test('nenhum parâmetro temporário controla o acesso V22', () => {

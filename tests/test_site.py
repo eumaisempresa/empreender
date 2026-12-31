@@ -143,7 +143,7 @@ class StaticApplicationTests(unittest.TestCase):
     def test_disabled_certificate_ui_is_gated_and_book_is_optional(self):
         app = (ROOT / 'app.js').read_text(encoding='utf-8')
         config = (ROOT / 'euplus-mf-config.js').read_text(encoding='utf-8')
-        self.assertIn('root.EUPlusMF_CERTIFICATE_ENABLED = false;', config)
+        self.assertIn('root.EUPlusMF_CERTIFICATE_ENABLED = true;', config)
         self.assertIn('function certificateServiceEnabled()', app)
         self.assertIn("if (!certificateServiceEnabled() || !window.EUPlusCertificateClient)", app)
         self.assertIn('BOOK OPCIONAL', app)

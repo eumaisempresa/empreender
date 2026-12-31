@@ -12,7 +12,7 @@ test('a URL da ponte ativa a rota MultiFront do Apps Script', () => {
   assert.equal(bridge.searchParams.get('bridge'), 'mf');
   assert.equal(window.EUPlusMF_SITE_ORIGIN, 'https://trilhas.eumaisempresa.com.br');
   assert.equal(window.EUPlusMF_STAGING_ENABLED, true);
-  assert.equal(window.EUPlusMF_CERTIFICATE_ENABLED, false);
+  assert.equal(window.EUPlusMF_CERTIFICATE_ENABLED, true);
 });
 
 test('a ponte V22 ignora parâmetros sintéticos e mantém certificado separado', () => {
@@ -21,6 +21,6 @@ test('a ponte V22 ignora parâmetros sintéticos e mantém certificado separado'
     const window = { location: { search } };
     vm.runInNewContext(source, { window, URLSearchParams });
     assert.equal(window.EUPlusMF_STAGING_ENABLED, true, search);
-    assert.equal(window.EUPlusMF_CERTIFICATE_ENABLED, false, search);
+    assert.equal(window.EUPlusMF_CERTIFICATE_ENABLED, true, search);
   }
 });
