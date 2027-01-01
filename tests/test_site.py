@@ -90,8 +90,7 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        version = '?v=20261231-certificate-session-1'
-        self.assertIn('src="app.js?v=20261231-certificate-session-1"', html)
+        self.assertIn('src="app.js?v=20270101-p0-2"', html)
         for asset in (
             'euplus-mf-config.js',
             'integrada/euplus-course-client.js',
@@ -101,6 +100,7 @@ class StaticApplicationTests(unittest.TestCase):
             'integrada/euplus-course-progress.js',
             'integrada/euplus-legacy-recovery.js',
         ):
+            version = '?v=20270101-p0-2' if asset == 'integrada/euplus-sync-ui.js' else '?v=20261231-certificate-session-1'
             self.assertIn(f'src="{asset}{version}"', html)
         for asset in ('styles.css', 'integrada/euplus-sync-ui.css'):
             self.assertIn(f'href="{asset}{version}"', html)
@@ -253,9 +253,10 @@ class StaticApplicationTests(unittest.TestCase):
     def test_pages_workflow_runs_integrity_checks(self):
         workflow = (ROOT / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
         self.assertIn('python3 -m unittest discover -s tests -v', workflow)
-        self.assertIn('node --test tests/test_progress.js', workflow)
-        self.assertIn('node --test tests/test_v18_frontend_contract.js', workflow)
-        self.assertIn('node --check app.js', workflow)
+        self.assertIn('actions/setup-node@v4', workflow)
+        self.assertIn('jsdom@22.1.0', workflow)
+        self.assertIn('node --test tests/*.js', workflow)
+        self.assertIn("find . -type f -name '*.js' -not -path './.git/*' -print0 | xargs -0 -n1 node --check", workflow)
         self.assertIn('actions/deploy-pages', workflow)
 
 

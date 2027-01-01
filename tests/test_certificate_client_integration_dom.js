@@ -22,6 +22,7 @@ function load(client, certificateEnabled) {
     ? Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) })
     : Promise.resolve({ ok: true, json: () => Promise.resolve(moduleData(Number(url.match(/m(\d+)\.json/)[1]))) });
   dom.window.EUPlusMF_CERTIFICATE_ENABLED = arguments.length < 2 ? true : certificateEnabled;
+  dom.window.EUPlusFinalAvailabilityClient = { getFinalAvailabilityReadOnly: () => Promise.resolve({ available: true }) };
   if (client) dom.window.EUPlusCertificateClient = client;
   dom.window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
   dom.window.eval(fs.readFileSync(path.join(ROOT, 'integrada', 'euplus-course-progress.js'), 'utf8'));
@@ -100,6 +101,57 @@ test('prova final Empreender envia notas numéricas 0–10 para três critérios
   assert.equal(payload[2].text, 'x'.repeat(160)); assert.equal(payload[2].justification, 'y'.repeat(90));
   assert.deepEqual(Array.from(payload[2].rubricScores), [7, 7, 7]);
   assert.match(dom.window.document.querySelector('.assessment-card .status-line').textContent, /70%/);
+  dom.window.close();
+});
+
+test('prova oficial booleana submete [true,true,false] e aceita reprovação do servidor', async () => {
+  let payload;
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'boolean-attempt', prompt: 'Enunciado', rubric: ['a', 'b', 'c'] }),
+    submitFinalAssessment: async (...args) => { payload = args; return { submitted: true, score: 40, passed: false }; }
+  };
+  const dom = load(client); await open(dom, '#prova/curso-01');
+  const start = dom.window.document.querySelector('.official-assessment-card > button.button-primary');
+  assert.equal(start.disabled, false); start.click(); await tick();
+  const content = dom.window.document.querySelector('.official-assessment-content');
+  content.querySelector('textarea[id^="official-assessment-"]').value = 'x'.repeat(160);
+  content.querySelector('textarea[id^="official-justification-"]').value = 'y'.repeat(90);
+  const checks = [...content.querySelectorAll('input[type="checkbox"]')];
+  checks[0].checked = true; checks[1].checked = true; checks[2].checked = false;
+  checks.forEach((input) => input.dispatchEvent(new dom.window.Event('change', { bubbles: true })));
+  const submit = content.querySelector('button.button-primary'); assert.equal(submit.disabled, false);
+  submit.click(); await tick();
+  assert.deepEqual(Array.from(payload[2].rubricSelections), [true, true, false]);
+  assert.match(dom.window.document.querySelector('.official-assessment-card > .status-line').textContent, /não aprovada/i);
+  assert.equal(dom.window.document.querySelector('.assessment-contribution-invitation'), null);
+  dom.window.close();
+});
+
+test('prova oficial booleana aceita todos false e aprovação, mas fica bloqueada enquanto aguarda disponibilidade', async () => {
+  let resolveAvailability; let payload;
+  const pending = new Promise((resolve) => { resolveAvailability = resolve; });
+  const client = {
+    hasSession: () => true,
+    startFinalAssessment: async () => ({ attemptToken: 'all-false-attempt', prompt: 'Enunciado', rubric: ['a', 'b', 'c'] }),
+    submitFinalAssessment: async (...args) => { payload = args; return { submitted: true, score: 80, passed: true }; }
+  };
+  const dom = load(client); dom.window.EUPlusFinalAvailabilityClient = { getFinalAvailabilityReadOnly: () => pending };
+  await open(dom, '#prova/curso-01');
+  const start = dom.window.document.querySelector('.official-assessment-card > button.button-primary');
+  assert.equal(start.disabled, true); start.click(); await tick();
+  assert.equal(dom.window.document.querySelector('.official-assessment-content').children.length, 0);
+  resolveAvailability({ available: true }); await tick(); assert.equal(start.disabled, false);
+  start.click(); await tick();
+  const content = dom.window.document.querySelector('.official-assessment-content');
+  content.querySelector('textarea[id^="official-assessment-"]').value = 'x'.repeat(160);
+  content.querySelector('textarea[id^="official-justification-"]').value = 'y'.repeat(90);
+  const checks = [...content.querySelectorAll('input[type="checkbox"]')];
+  checks.forEach((input) => { input.checked = false; input.dispatchEvent(new dom.window.Event('change', { bubbles: true })); });
+  content.querySelector('button.button-primary').click(); await tick();
+  assert.deepEqual(Array.from(payload[2].rubricSelections), [false, false, false]);
+  assert.match(dom.window.document.querySelector('.official-assessment-card > .status-line').textContent, /aprovada/i);
+  assert.equal(dom.window.document.querySelectorAll('.assessment-contribution-invitation').length, 1);
   dom.window.close();
 });
 
@@ -191,12 +243,43 @@ test('certificado Empreender não depende de Books nem chama salvamento de evid�
   issue().click(); await tick(); assert.deepEqual(calls, []);
   page.querySelector('input[type="checkbox"]').checked = true;
   [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click(); await tick();
-  page.querySelector('input.text-input').value = 'Ana Silva'; issue().click(); await tick();
+  page.querySelector('input.text-input').value = 'Ana Silva'; page.querySelector('input.text-input').dispatchEvent(new dom.window.Event('input', { bubbles: true })); issue().click(); await tick();
   assert.deepEqual(calls.map((call) => Array.isArray(call) ? call[0] : call), ['issue-consent', 'status']);
   assert.doesNotMatch(page.body.textContent, /Complete os sete Books|evidência de Books/i);
   assert.equal(calls.some((call) => Array.isArray(call) && call[0] === 'issue'), false);
   assert.equal(calls.some((call) => Array.isArray(call) && call[0] === 'display-consent'), false);
   dom.window.close();
+});
+
+test('gate de emissão exige nome completo depois da elegibilidade remota', async () => {
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async (value) => ({ saved: true, certificateConsent: value }),
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 80 } })
+  };
+  const dom = load(client);
+  try {
+    dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: 'account', frontId: 'empreender', identityKey: 'account-name-gate' } }));
+    await open(dom, '#certificado/curso-01');
+    const page = dom.window.document;
+    const button = [...page.querySelectorAll('button')].find((item) => item.textContent.includes('Emitir certificado'));
+    const consent = page.querySelector('input[type="checkbox"]');
+    const name = page.querySelector('input.text-input');
+    assert.equal(button.disabled, true);
+    consent.checked = true;
+    consent.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+    [...page.querySelectorAll('button')].find((item) => item.textContent.includes('Registrar consentimento de emissão')).click();
+    await tick(); await tick();
+    assert.equal(button.disabled, true, 'sem nome impresso o botão permanece fechado mesmo com elegibilidade remota');
+    name.value = 'Ana';
+    name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert.equal(button.disabled, true, 'um único nome não satisfaz o nome impresso completo');
+    assert.match([...page.querySelectorAll('.status-line')].find((line) => line.textContent.includes('Emissão bloqueada')).textContent, /informe o nome completo/i);
+    name.value = 'Ana Silva';
+    name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert.equal(button.disabled, false, 'nome completo válido libera o gate visual após os demais requisitos');
+    assert.equal(page.querySelectorAll('input[type="checkbox"]')[1].checked, false, 'consentimento público segue separado e desmarcado');
+  } finally { dom.window.close(); }
 });
 
 test('cliente ausente não fabrica certificado', async () => {
@@ -228,6 +311,7 @@ test('emissão privada sem consentimento público nem token de display renderiza
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
     await tick();
     page.querySelector('input.text-input').value = 'Ana Silva';
+    page.querySelector('input.text-input').dispatchEvent(new dom.window.Event('input', { bubbles: true }));
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado')).click();
     await tick();
     const renderedText = dom.window.document.body.textContent;
@@ -261,6 +345,7 @@ test('retorno tardio incompleto com token válido é descartado após troca de c
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Registrar consentimento de emissão')).click();
     await tick();
     page.querySelector('input.text-input').value = 'Ana Silva';
+    page.querySelector('input.text-input').dispatchEvent(new dom.window.Event('input', { bubbles: true }));
     [...page.querySelectorAll('button')].find((button) => button.textContent.includes('Emitir certificado')).click();
     await tick();
     assert.equal(typeof release, 'function');
@@ -275,6 +360,38 @@ test('retorno tardio incompleto com token válido é descartado após troca de c
     await tick();
     assert.doesNotMatch(dom.window.document.body.textContent, new RegExp(token));
     assert.doesNotMatch(dom.window.document.body.textContent, /Código:/);
+  } finally { dom.window.close(); }
+});
+
+test('retorno tardio da emissão A não atravessa logout e novo login A', async () => {
+  const token = 'e'.repeat(64);
+  let release;
+  const client = {
+    hasSession: () => true,
+    setCertificateConsent: async () => ({ saved: true, certificateConsent: true }),
+    getCourseCertificationStatus: async () => ({ eligible: true, courseId: 'curso-01', certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 80 } }),
+    issueCourseCertificate: async () => new Promise((resolve) => { release = resolve; })
+  };
+  const dom = load(client);
+  try {
+    const mode = (nextMode, identityKey) => dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { mode: nextMode, frontId: 'empreender', identityKey } }));
+    const button = (text) => [...dom.window.document.querySelectorAll('button')].find((item) => item.textContent.includes(text));
+    mode('account', 'account-A');
+    await open(dom, '#certificado/curso-01');
+    dom.window.document.querySelector('input[type="checkbox"]').checked = true;
+    button('Registrar consentimento de emissão').click(); await tick();
+    const name = dom.window.document.querySelector('input.text-input'); name.value = 'Ana Silva'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    button('Emitir certificado').click(); await tick();
+    assert.equal(typeof release, 'function');
+    mode('temporary');
+    mode('account', 'account-A');
+    await open(dom, '#certificado/curso-01');
+    release({ issued: true, verificationCode: 'LATE-A', printedName: 'Ana Silva', issuedAt: '2026-12-24T12:00:00.000Z', displayRevocationToken: token });
+    await tick(); await tick();
+    assert.doesNotMatch(dom.window.document.body.textContent, new RegExp(token));
+    assert.doesNotMatch(dom.window.document.body.textContent, /LATE-A/);
+    assert.equal(dom.window.document.querySelector('.certificate-paper'), null);
+    assert.equal(button('Emitir certificado').disabled, true, 'a sessão A nova não recebe desbloqueio do finally obsoleto');
   } finally { dom.window.close(); }
 });
 
@@ -495,7 +612,7 @@ test('consentimentos aceitos exigem saved e o campo semântico correspondente ao
     boxes[1].checked = true; button('Registrar consentimento de exibição').click(); await tick();
     assert.match(page.body.textContent, /Consentimento de exibição registrado/i);
     assert.equal(calls.some((item) => Array.isArray(item) && item[0] === 'issue'), false);
-    assert.deepEqual(calls, [['issue-consent', true], ['display-consent', true]]);
+    assert.deepEqual(calls, [['issue-consent', true], 'status', ['display-consent', true]]);
   } finally { dom.window.close(); }
 });
 
@@ -519,7 +636,7 @@ test('documento emitido independe de exibição pública, mas some ao retirar em
     const boxes = () => [...dom.window.document.querySelectorAll('input[type="checkbox"]')];
     boxes()[0].checked = true; byText('Registrar consentimento de emissão').click(); await tick();
     boxes()[1].checked = true; byText('Registrar consentimento de exibição').click(); await tick();
-    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; byText('Emitir certificado').click(); await tick(); await tick();
+    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; dom.window.document.querySelector('input.text-input').dispatchEvent(new dom.window.Event('input', { bubbles: true })); byText('Emitir certificado').click(); await tick(); await tick();
     assert.ok(dom.window.document.querySelector('.certificate-paper'));
     byText('Imprimir / salvar em PDF').click(); assert.equal(printCalls, 1);
     boxes()[1].checked = false; boxes()[1].dispatchEvent(new dom.window.Event('change', { bubbles: true }));
@@ -553,7 +670,7 @@ test('revogação pública não remove o certificado privado nem seu cache', asy
     const boxes = [...dom.window.document.querySelectorAll('input[type="checkbox"]')];
     boxes[0].checked = true; button('Registrar consentimento de emissão').click(); await tick();
     boxes[1].checked = true; button('Registrar consentimento de exibição').click(); await tick();
-    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; button('Emitir certificado').click(); await tick(); await tick();
+    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; dom.window.document.querySelector('input.text-input').dispatchEvent(new dom.window.Event('input', { bubbles: true })); button('Emitir certificado').click(); await tick(); await tick();
     assert.ok(dom.window.document.querySelector('.certificate-paper'));
     const credentialInput = dom.window.document.querySelector('input[type="password"]'); credentialInput.value = token;
     button('Revogar exibição pública').click(); await tick();
@@ -578,7 +695,7 @@ test('trocar identidade não reapresenta documento nem consentimento da sessão 
     const boxes = [...dom.window.document.querySelectorAll('input[type="checkbox"]')];
     boxes[0].checked = true; button('Registrar consentimento de emissão').click(); await tick();
     boxes[1].checked = true; button('Registrar consentimento de exibição').click(); await tick();
-    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; button('Emitir certificado').click(); await tick(); await tick();
+    dom.window.document.querySelector('input.text-input').value = 'Ana Silva'; dom.window.document.querySelector('input.text-input').dispatchEvent(new dom.window.Event('input', { bubbles: true })); button('Emitir certificado').click(); await tick(); await tick();
     assert.ok(dom.window.document.querySelector('.certificate-paper'));
     mode('account-B'); await open(dom, '#certificado/curso-01');
     assert.equal(dom.window.document.querySelector('.certificate-paper'), null);

@@ -30,7 +30,11 @@ function setup({ requestResult = {}, requestError = null, delayed = false } = {}
   const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), client, getState: () => ({ modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} }) });
   const panel = mounted.panel;
   panel.querySelector('[data-action="open-register"]').click();
-  Object.entries(profile).forEach(([name, value]) => { panel.querySelector(`[data-register] [name="${name}"]`).value = value; });
+  Object.entries(profile).forEach(([name, value]) => {
+    const input = panel.querySelector(`[data-register] [name="${name}"]`);
+    input.value = value;
+    input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  });
   return { dom, mounted, panel, calls };
 }
 
@@ -44,7 +48,9 @@ test('cadastro apresenta botões separados e cada ação chama somente sua API',
   await tick();
   assert.deepEqual(x.calls.request, [profile.email]);
   assert.deepEqual(x.calls.register, []);
-  x.panel.querySelector('[data-register] [name="registrationCode"]').value = '123456';
+  const code = x.panel.querySelector('[data-register] [name="registrationCode"]');
+  code.value = '123456';
+  code.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
   create.click();
   await tick();
   assert.equal(x.calls.register.length, 1);

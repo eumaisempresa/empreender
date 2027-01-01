@@ -39,6 +39,7 @@ function loadUi({ client = null } = {}) {
     return Promise.resolve({ ok: true, json: () => Promise.resolve(moduleFixture(url)) });
   };
   window.EUPlusMF_CERTIFICATE_ENABLED = true;
+  window.EUPlusFinalAvailabilityClient = { getFinalAvailabilityReadOnly: () => Promise.resolve({ available: true }) };
   if (client) window.EUPlusCertificateClient = client;
   window.eval(fs.readFileSync(path.join(ROOT, 'progress.js'), 'utf8'));
   window.eval(fs.readFileSync(path.join(ROOT, 'integrada', 'euplus-course-progress.js'), 'utf8'));
@@ -73,6 +74,21 @@ function switchAccount(window, identity) {
   assert.ok(local.querySelector('textarea[id^="local-assessment-"]'));
   assert.equal(local.querySelector('button').disabled, true);
   assert.equal(window.EUPlusCertificateClient, undefined);
+  dom.window.close();
+});
+
+test('mini-prova local vazia permanece bloqueada e não usa campos da tentativa oficial', async () => {
+  const dom = loadUi();
+  await openAssessment(dom);
+  const { window } = dom;
+  const local = window.document.querySelector('.local-assessment-card');
+  const button = local.querySelector('button');
+  assert.equal(local.querySelector('textarea[id^="official-assessment-"]'), null);
+  assert.equal(local.querySelector('textarea[id^="official-justification-"]'), null);
+  assert.equal(button.disabled, true);
+  button.click();
+  assert.match(local.textContent, /pelo menos 150 caracteres/i);
+  assert.equal(JSON.stringify(window.EUPlusFrontStagingBridge.getLearningState().assessments), JSON.stringify({ 'curso-01': {} }));
   dom.window.close();
 });
 
@@ -175,7 +191,10 @@ test('emissão não chama issue após status de A resolver quando sessão já mu
   const panel = await certificatePanel(dom);
   panel.querySelector('input[type="checkbox"]').checked = true; Array.from(panel.querySelectorAll('button')).find((button) => button.textContent.includes('Registrar consentimento de emissão')).click(); await tick();
   window.EUPlusFrontStagingBridge.replaceLearningState({ modules: {}, books: { 'curso-01': Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(i + 1), longText(80)])) }, assessments: {}, certificates: {}, profile: {}, journey: {} });
-  panel.querySelector('input.text-input').value = 'Ana Pessoa'; panel.querySelector('button.button-primary').click(); await tick();
+  const printedName = panel.querySelector('input.text-input');
+  printedName.value = 'Ana Pessoa';
+  printedName.dispatchEvent(new window.Event('input', { bubbles: true }));
+  panel.querySelector('button.button-primary').click(); await tick();
   switchAccount(window, 'B'); releaseStatus({ eligible: true }); await tick(); await tick();
   assert.deepEqual(calls, ['status']);
   dom.window.close();

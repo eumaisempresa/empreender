@@ -23,12 +23,20 @@ function makeClient(results, calls) {
   };
 }
 
-function openLoginAndSubmit(dom, mounted, email = profile.email) {
+async function openLoginAndSubmit(dom, mounted, email = profile.email) {
   const panel = mounted.panel;
   panel.querySelector('[data-action="open-login"]').click();
-  panel.querySelector('[data-login] [name=email]').value = email;
-  panel.querySelector('[data-login] [name=code]').value = '123456';
-  panel.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  const emailInput = panel.querySelector('[data-login] [name=email]');
+  emailInput.value = email;
+  emailInput.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  const form = panel.querySelector('[data-login]');
+  const codeInput = form.querySelector('[name=code]');
+  codeInput.value = '';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
+  codeInput.value = '123456';
+  codeInput.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
 }
 
 test('A logouta limpa o estado, publica temporary e B sem consentimento não sincroniza Books de A', async () => {

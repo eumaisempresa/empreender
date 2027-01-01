@@ -53,3 +53,18 @@ test('clique real envia código quando o campo está vazio, sem relaxar autentic
   x.mounted.destroy();
   x.dom.window.close();
 });
+
+test('OTP pendente fica vinculado ao mesmo e-mail e troca de e-mail solicita novo código', async () => {
+  const x = setup();
+  const submit = x.form.querySelector('button[type="submit"]');
+  submit.click();
+  await tick();
+  x.form.elements.email.value = 'outra@example.com';
+  x.form.elements.code.value = '123456';
+  submit.click();
+  await tick();
+  assert.deepEqual(x.calls.requests, ['ana@example.com', 'outra@example.com']);
+  assert.deepEqual(x.calls.confirmations, []);
+  x.mounted.destroy();
+  x.dom.window.close();
+});

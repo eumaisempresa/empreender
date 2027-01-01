@@ -6,7 +6,8 @@ const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-sync-ui.js'), 'utf8');
 
 test('cadastro permite recusar progresso e só sincroniza com consentimento explícito', () => {
-  assert.match(source, /name="saveProgress"\><span>Quero salvar meu progresso/);
+  assert.match(source, /name="saveProgress"/);
+  assert.match(source, /<span>Quero salvar meu progresso, Books, respostas e textos na conta \(opcional\)\.<\/span>/);
   assert.doesNotMatch(source, /name="saveProgress" required/);
   assert.match(source, /registerAccount\(profile\.email, code, profile, registerForm\.elements\.saveProgress\.checked,/);
   assert.match(source, /activateAccount\(r, true, registerForm\.elements\.saveProgress\.checked, \{ issue: issueConsent, display: displayConsent \}\)/);
@@ -16,7 +17,7 @@ test('cadastro permite recusar progresso e só sincroniza com consentimento expl
 
 test('consentimentos de progresso e novidades permanecem parâmetros separados', () => {
   assert.match(source, /registerForm\.elements\.saveProgress\.checked, registerForm\.elements\.materialsOptIn\.checked/);
-  assert.match(source, /setConsentPreferences\(state\.saveProgressConsent === true, consent\)/);
+  assert.match(source, /setConsentPreferences\(saveProgress, consent\)/);
 });
 
 test('cadastro usa OTP próprio quando o cliente novo está disponível', () => {

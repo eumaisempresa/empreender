@@ -25,7 +25,7 @@
     requestRegistrationCode: 'mfRequestRegistrationCode', registerAccount: 'mfRegisterAccount',
     requestEmailCode: 'mfRequestEmailCode', confirmEmailCode: 'mfConfirmEmailCode', issueCourseCertificate: 'mfIssueCourseCertificate'
   });
-  const SYNC_ACTIONS = new Set(['mfSetConsentPreferences', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfSaveCourseProgress', 'mfGetCourseProgress', 'mfSaveLeadershipProfile']);
+  const SYNC_ACTIONS = new Set(['mfGetLearningState', 'mfSaveLearningState', 'mfSaveCourseProgress', 'mfGetCourseProgress', 'mfSaveLeadershipProfile']);
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
   function cleanString(value, max) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
@@ -325,13 +325,6 @@
     }
     function setOptIn(value) {
       optIn = value === true && accountState && accountState.saveProgressConsent === true;
-      if (!optIn) {
-        if (accountState) accountState = Object.assign({}, accountState, { saveProgressConsent: false });
-        sessionGeneration += 1;
-        finalAttemptBindings.clear();
-        transport.cancelPending(new Error('Sincronização desativada.'));
-        // Recusar progresso não encerra a sessão autenticada.
-      }
       return optIn;
     }
     function setSessionToken(token, state) {
@@ -339,7 +332,8 @@
       finalAttemptBindings.clear();
       transport.cancelPending(new Error('Identidade alterada.'));
       sessionToken = cleanString(token, 240);
-      if (state && typeof state === 'object') accountState = state;
+      if (state && typeof state === 'object') { accountState = state; optIn = state.saveProgressConsent === true; }
+      else { accountState = null; optIn = false; }
       return sessionToken;
     }
     function clearSession() {
@@ -347,12 +341,15 @@
       transport.cancelPending(new Error('Sessão encerrada.'));
       sessionToken = '';
       accountState = null;
+      optIn = false;
       finalAttemptBindings.clear();
     }
     function rememberAccount(result, generation) {
       if (generation !== sessionGeneration) return result;
-      sessionToken = cleanString(result && result.sessionToken, 240) || sessionToken;
-      if (result && result.state && typeof result.state === 'object') { accountState = result.state; if (accountState.saveProgressConsent === true) optIn = true; }
+      var nextToken = cleanString(result && result.sessionToken, 240), tokenChanged = !!nextToken && nextToken !== sessionToken;
+      sessionToken = nextToken || sessionToken;
+      if (result && result.state && typeof result.state === 'object') { accountState = result.state; optIn = accountState.saveProgressConsent === true; }
+      else if (tokenChanged) { accountState = null; optIn = false; }
       return result;
     }
     function requestRegistrationCode(email) {
@@ -481,7 +478,7 @@
       if (!sessionToken) return Promise.reject(new Error('Sessão autenticada necessária para apagar os dados multifrente.'));
       if (confirmation !== DELETE_CONFIRMATION) return Promise.reject(new Error('Digite a confirmação exata: APAGAR MULTIFRENTE.'));
       return call('mfDeleteMultiFrontData', { sessionToken, confirmation: DELETE_CONFIRMATION }).then((result) => {
-        setOptIn(false);
+        clearSession();
         return result;
       });
     }

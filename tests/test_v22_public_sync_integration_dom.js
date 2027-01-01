@@ -43,10 +43,18 @@ function mount(state, remote) {
 async function submitRegister(x, save) {
   const p = x.mounted.panel;
   p.querySelector('[data-action="open-register"]').click();
-  for (const [name, value] of Object.entries(profile)) p.querySelector(`[data-register] [name="${name}"]`).value = value;
+  for (const [name, value] of Object.entries(profile)) {
+    const input = p.querySelector(`[data-register] [name="${name}"]`);
+    input.value = value;
+    input.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
+  }
   p.querySelector('[data-register] [name="saveProgress"]').checked = save;
   p.querySelector('[data-register] [name="materialsOptIn"]').checked = true;
-  p.querySelector('[data-register] [name="registrationCode"]').value = '123456';
+  p.querySelector('[data-action="request-registration-code"]').click();
+  await tick();
+  const registrationCode = p.querySelector('[data-register] [name="registrationCode"]');
+  registrationCode.value = '123456';
+  registrationCode.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
   p.querySelector('[data-register]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick(); await tick(); await tick();
 }
@@ -56,7 +64,7 @@ test('cadastro envia saveProgressConsent true/false sem exigir consentimento de 
     const x = mount(empty(), { found: false });
     await submitRegister(x, save);
     assert.deepEqual(x.calls.register[0], { email: profile.email, code: '123456', p: profile, save, news: true });
-    assert.equal(x.calls.registration.length, 0);
+    assert.deepEqual(x.calls.registration, [profile.email]);
     assert.equal(x.calls.load, save ? 1 : 0);
     x.mounted.destroy(); x.dom.window.close();
   }
@@ -67,8 +75,14 @@ test('login restaura remoto, autosave envia curso, logout limpa e troca conta n�
   const x = mount(empty(), remote);
   const p = x.mounted.panel;
   p.querySelector('[data-action="open-login"]').click();
-  p.querySelector('[data-login] [name="email"]').value = profile.email;
-  p.querySelector('[data-login] [name="code"]').value = '654321';
+  const loginEmail = p.querySelector('[data-login] [name="email"]');
+  loginEmail.value = profile.email;
+  loginEmail.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
+  const loginCode = p.querySelector('[data-login] [name="code"]');
+  loginCode.value = '654321';
+  loginCode.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
+  p.querySelector('[data-login]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
   p.querySelector('[data-login]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick(); await tick(); await tick();
   assert.deepEqual(x.calls.login, [{ email: profile.email, code: '654321' }]);
@@ -87,8 +101,14 @@ test('preferências separadas e conflito não fazem RPC real fora do mock', asyn
   const x = mount({ modules: { local: { concluido: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} }, { found: true, revision: 2, state: { modules: { remote: { concluido: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} } });
   const p = x.mounted.panel;
   p.querySelector('[data-action="open-login"]').click();
-  p.querySelector('[data-login] [name="email"]').value = profile.email;
-  p.querySelector('[data-login] [name="code"]').value = '123456';
+  const loginEmail = p.querySelector('[data-login] [name="email"]');
+  loginEmail.value = profile.email;
+  loginEmail.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
+  const loginCode = p.querySelector('[data-login] [name="code"]');
+  loginCode.value = '123456';
+  loginCode.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
+  p.querySelector('[data-login]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
   p.querySelector('[data-login]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick(); await tick(); await tick();
   assert.match(p.querySelector('[data-status]').textContent, /sincronização não confirmada|versões diferentes/i);

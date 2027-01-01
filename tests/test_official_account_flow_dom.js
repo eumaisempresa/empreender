@@ -94,6 +94,8 @@ test('resposta tardia não reativa sessão após logout', async () => {
   const p = x.mounted.panel;
   p.querySelector('[data-action=open-login]').click();
   p.querySelector('[data-login] [name=email]').value = profile.email;
+  p.querySelector('[data-login]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
   p.querySelector('[data-login] [name=code]').value = '123456';
   p.querySelector('[data-login]').dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick();

@@ -27,13 +27,15 @@ function setup({ issue = false, display = false, issueResults = [{ saved: true, 
   const panel = mounted.panel;
   panel.querySelector('[data-action="open-register"]').click();
   const values = { firstName: 'Ana', currentRole: 'Analista', desiredRole: 'Gestora', email: 'ana@example.com', whatsapp: '', registrationCode: '123456' };
-  Object.entries(values).forEach(([name, value]) => { panel.querySelector(`[data-register] [name="${name}"]`).value = value; });
+  Object.entries(values).forEach(([name, value]) => { const input = panel.querySelector(`[data-register] [name="${name}"]`); input.value = value; input.dispatchEvent(new dom.window.Event('input', { bubbles: true })); });
+  panel.querySelector('[data-action="request-registration-code"]').click();
   panel.querySelector('[name="certificateIssueConsent"]').checked = issue;
   panel.querySelector('[name="certificateDisplayConsent"]').checked = display;
   return { dom, panel, mounted, calls };
 }
 
 async function register(x) {
+  await tick();
   x.panel.querySelector('[data-action="create-registration"]').click();
   await tick(); await tick();
 }

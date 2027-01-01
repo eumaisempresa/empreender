@@ -11,8 +11,6 @@
   // A credencial privada nunca entra no estado de aprendizagem, URL, exportação ou logs.
   // Credenciais entregues ficam somente em memória durante esta sessão; não entram no estado de aprendizagem.
   let privateRevocationCredentials = [];
-  // Uma emissão que conclua após logout fica isolada por identidade e só volta a ser mostrada à mesma conta.
-  const pendingCertificateDeliveriesByIdentity = Object.create(null);
   // Resultado de emissão confirmado pelo servidor: somente em memória, nunca inventado nem persistido.
   const issuedCertificateResults = {};
   // Confirmações de emissão ficam somente nesta aba e somente para a identidade
@@ -245,23 +243,15 @@
     return isNewToken || printableChanged;
   }
 
-  function receiveIssuedCertificate(result, courseId, issuedForIdentity) {
+  function receiveIssuedCertificate(result, courseId, issuedForIdentity, issuedForGeneration) {
     const delivery = normalizedCertificateDelivery(result, courseId);
     if (!delivery) return false;
     const identity = typeof issuedForIdentity === 'string' ? issuedForIdentity : '';
-    // Emissão é uma resposta autenticada da sessão que a solicitou. Sem a
-    // identidade, ou depois de logout/troca de conta, nunca revelar nem
-    // guardar a credencial para uma sessão futura.
-    if (!identity || accessMode !== 'account' || identity !== accountIdentity) return false;
+    // Emissão é uma resposta autenticada da sessão e geração que a solicitaram.
+    // Sem ambos, ou depois de logout e login (inclusive na mesma conta), nunca
+    // revelar, guardar a credencial ou renderizar o documento.
+    if (!identity || !Number.isInteger(issuedForGeneration) || !accountContextIsCurrent(identity, issuedForGeneration)) return false;
     return applyCertificateDelivery(delivery);
-  }
-
-  function restorePendingCertificateDeliveries(identity) {
-    if (!identity || !pendingCertificateDeliveriesByIdentity[identity]) return false;
-    const pending = pendingCertificateDeliveriesByIdentity[identity];
-    delete pendingCertificateDeliveriesByIdentity[identity];
-    pending.forEach((item) => receiveIssuedCertificate(item.result, item.courseId, identity));
-    return pending.length > 0;
   }
 
   async function shareCurrentTrail() {
@@ -1035,27 +1025,29 @@
     panel.appendChild(invitation);
   }
 
-  function showFinalAvailabilityStatus(course, heading) {
+  function showFinalAvailabilityStatus(course, heading, onState) {
     const status = el('p', 'status-line', 'Consultando disponibilidade da prova final…');
     status.setAttribute('role', 'status');
     heading.appendChild(status);
+    const setState = (state, message) => {
+      status.textContent = message;
+      if (typeof onState === 'function') onState(state);
+    };
     const client = window.EUPlusFinalAvailabilityClient;
     if (!client || typeof client.getFinalAvailabilityReadOnly !== 'function') {
-      status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
+      setState('unknown', 'Não foi possível confirmar a disponibilidade da prova final agora.');
       return;
     }
     try {
       Promise.resolve(client.getFinalAvailabilityReadOnly(course.course_id)).then((result) => {
-        status.textContent = result && result.available === true
-          ? 'Disponibilidade da prova final confirmada pela ponte.'
-          : result && result.available === false
-            ? 'A prova final não está disponível para consulta neste curso.'
-            : 'Não foi possível confirmar a disponibilidade da prova final agora.';
+        if (result && result.available === true) setState('available', 'Disponibilidade da prova final confirmada pela ponte.');
+        else if (result && result.available === false) setState('unavailable', 'A prova final não está disponível para consulta neste curso.');
+        else setState('unknown', 'Não foi possível confirmar a disponibilidade da prova final agora.');
       }).catch(() => {
-        status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
+        setState('unknown', 'Não foi possível confirmar a disponibilidade da prova final agora.');
       });
     } catch (_) {
-      status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
+      setState('unknown', 'Não foi possível confirmar a disponibilidade da prova final agora.');
     }
   }
 
@@ -1065,16 +1057,21 @@
     heading.append(el('p', 'eyebrow', `EU+ EMPREENDER · PROVA FINAL`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
     heading.appendChild(el('div', 'heading-actions no-print', ''));
     heading.querySelector('.heading-actions').append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
-    showFinalAvailabilityStatus(course, heading);
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card official-assessment-card');
     panel.append(el('p', 'eyebrow', 'PROVA OFICIAL DO SERVIÇO'), el('h2', '', 'Prova final oficial'), el('p', '', 'O conteúdo, a tentativa e a pontuação vêm do serviço oficial. A autoavaliação local abaixo é apenas estudo e não substitui este resultado.'), el('p', 'field-help', 'É necessário entrar em uma conta. A tentativa expira em 15 minutos; não repita chamadas automaticamente. A aprovação da prova é um requisito de elegibilidade, mas não emite o certificado sozinha: a emissão também exige consentimento explícito, status elegível e confirmação do serviço.'), link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary'));
-    const status = el('p', 'status-line', 'Entre na conta para carregar o conteúdo oficial.'); status.setAttribute('role', 'status');
+    const status = el('p', 'status-line', 'Consultando disponibilidade antes de liberar a prova oficial…'); status.setAttribute('role', 'status');
     const content = el('div', 'official-assessment-content');
+    let availabilityState = 'pending';
+    const canStart = () => {
+      const client = assessmentClient();
+      try { return availabilityState === 'available' && Boolean(client && typeof client.hasSession === 'function' && client.hasSession() === true); } catch (_) { return false; }
+    };
     const start = actionButton('Carregar prova oficial', 'button button-primary', async () => {
       const client = assessmentClient();
-      if (!client) { status.textContent = 'Entre na conta autenticada para carregar a prova oficial.'; return; }
+      if (availabilityState !== 'available') { status.textContent = 'A disponibilidade da prova oficial não foi confirmada; a ação permanece bloqueada.'; return; }
+      if (!client) { status.textContent = 'Serviço oficial não conectado/validado; a prova permanece bloqueada.'; return; }
       if (typeof client.hasSession !== 'function' || client.hasSession() !== true) { status.textContent = 'Entre na conta autenticada para carregar a prova oficial.'; return; }
       renderAssessmentInvitation(panel, false);
       start.disabled = true;
@@ -1147,7 +1144,18 @@
       } catch (error) { status.textContent = clientFailureText(error, 'Não foi possível carregar a prova oficial; verifique a sessão autenticada e tente novamente.'); }
       finally { start.disabled = false; }
     });
+    start.disabled = true;
     panel.append(start, content, status);
+    showFinalAvailabilityStatus(course, heading, (nextState) => {
+      availabilityState = nextState;
+      if (nextState === 'available') {
+        let hasSession = false;
+        try { hasSession = Boolean(assessmentClient() && assessmentClient().hasSession() === true); } catch (_) {}
+        status.textContent = hasSession ? 'Disponibilidade confirmada. Você pode carregar a prova oficial.' : 'Entre na conta autenticada para iniciar após a disponibilidade confirmada.';
+      } else if (nextState === 'unavailable') status.textContent = 'A prova oficial não está disponível para este curso; a ação permanece bloqueada.';
+      else status.textContent = 'Não foi possível confirmar a disponibilidade; a ação permanece bloqueada.';
+      start.disabled = !canStart();
+    });
     wrap.appendChild(panel);
     wrap.appendChild(renderLocalAssessment(course));
     page.appendChild(wrap); setMain(page);
@@ -1190,11 +1198,31 @@
       wrap.append(paper, printActions, contributionInvitation());
     }
     const panel = el('section', 'panel'); panel.appendChild(el('p', 'field-help', ruleText)); const status = el('p', 'status-line', 'Consulte o status do curso para começar.'); status.setAttribute('role', 'status');
-    const statusBox = el('p', 'feedback'); const consult = actionButton('Consultar elegibilidade no servidor', 'button button-secondary', async () => {
-      const client = certificateClient(); if (!client || typeof client.getCourseCertificationStatus !== 'function') { status.textContent = serviceUnavailableText(); return; }
-      consult.disabled = true; try { const result = await client.getCourseCertificationStatus(course.course_id); const eligible = statusAllowsIssuance(result, course.course_id); statusBox.textContent = serverText(result, eligible ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.'); statusBox.dataset.eligible = eligible ? 'true' : 'false'; } catch (error) { status.textContent = 'Não foi possível consultar o status remoto; tente novamente.'; } finally { consult.disabled = false; }
-    });
-    const issueLabel = el('label', 'consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueLabel.append(issueConsent, el('span', '', 'Li e aceito os termos de emissão do certificado e autorizo, separadamente, sua emissão e o registro permanente mínimo necessário para validar a credencial.'));
+    const statusBox = el('p', 'feedback');
+    const issueGate = el('p', 'status-line', 'Emissão bloqueada: entre na conta, confirme o consentimento, informe o nome completo e aguarde a aprovação da prova oficial (mínimo de 70%).');
+    issueGate.setAttribute('role', 'status');
+    let eligibilityConfirmed = false;
+    let eligibilityGeneration = 0;
+    const consultEligibility = async () => {
+      const client = certificateClient(); if (!client || typeof client.getCourseCertificationStatus !== 'function') { status.textContent = serviceUnavailableText(); return false; }
+      const request = ++eligibilityGeneration;
+      const identity = accountIdentity;
+      const session = accountSessionGeneration;
+      const currentRequest = () => request === eligibilityGeneration && accountContextIsCurrent(identity, session);
+      consult.disabled = true; eligibilityConfirmed = false; statusBox.dataset.eligible = 'false'; updateIssueGate();
+      try {
+        const result = await client.getCourseCertificationStatus(course.course_id);
+        if (!currentRequest()) return false;
+        const eligible = statusAllowsIssuance(result, course.course_id);
+        eligibilityConfirmed = eligible;
+        statusBox.textContent = serverText(result, eligible ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.');
+        statusBox.dataset.eligible = eligible ? 'true' : 'false';
+        return eligible;
+      } catch (error) { if (currentRequest()) { eligibilityConfirmed = false; statusBox.dataset.eligible = 'false'; status.textContent = 'Não foi possível consultar o status remoto; emissão bloqueada.'; } return false; }
+      finally { if (currentRequest()) { consult.disabled = false; updateIssueGate(); } }
+    };
+    const consult = actionButton('Consultar elegibilidade no servidor', 'button button-secondary', consultEligibility);
+    const issueLabel = el('label', 'consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueLabel.append(issueConsent, el('span', '', 'Li e aceito os termos de emissão do certificado e autorizo, separadamente, sua emissão e o registro permanente mínimo necessário para validar a credencial. '), link('Consultar termos e privacidade (seção 4)', 'https://ails.eumaisempresa.com.br/privacidade/', 'legal-link'));
     const displayLabel = el('label', 'consent-check'); const displayConsent = document.createElement('input'); displayConsent.type = 'checkbox'; displayLabel.append(displayConsent, el('span', '', 'Autorizo, separadamente e de forma opcional, que a validação pública mostre somente meu primeiro nome e a data do certificado; posso revogar esta autorização.'));
     const nameLabel = el('label', 'field-label', 'Nome impresso (dois nomes)'); const name = el('input', 'text-input'); name.id = `certificate-name-${course.course_id}`; nameLabel.htmlFor = name.id; name.autocomplete = 'name'; name.required = true; name.setAttribute('aria-required', 'true');
     const consentIdentity = accountIdentity;
@@ -1204,6 +1232,7 @@
     // é a confirmação explícita já recebida nesta identidade e geração exatas.
     let issueConsentConfirmed = Boolean(consentSessionKey && certificateIssueConsentBySession.get(consentSessionKey) === true);
     let displayConsentConfirmed = Boolean(consentSessionKey && certificateDisplayConsentBySession.get(consentSessionKey) === true);
+    let consentOperationGeneration = 0;
     issueConsent.checked = issueConsentConfirmed;
     displayConsent.checked = displayConsentConfirmed;
     issueConsent.addEventListener('change', () => {
@@ -1217,8 +1246,8 @@
       displayConsentConfirmed = false;
       if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey);
     });
-    const saveConsent = actionButton('Registrar consentimento de emissão', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = issueConsent.checked; try { const result = await client.setCertificateConsent(requestedConsent); if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || issueConsent.checked !== requestedConsent) return; if (!backendConsentConfirmed(result, requestedConsent, 'certificateConsent')) { issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); clearIssuedCertificateDisplay(); status.textContent = 'O servidor não confirmou o consentimento de emissão; nada foi considerado registrado.'; return; } issueConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateIssueConsentBySession.set(consentSessionKey, true); else certificateIssueConsentBySession.delete(consentSessionKey); } if (!requestedConsent) clearIssuedCertificateDisplay(); status.textContent = serverText(result, requestedConsent ? 'Consentimento de emissão registrado.' : 'Consentimento de emissão retirado.'); if (requestedConsent && issuedCertificateResults[course.course_id] && location.hash === `#certificado/${course.course_id}`) render(); } catch (error) { if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || issueConsent.checked !== requestedConsent) return; issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); clearIssuedCertificateDisplay(); status.textContent = 'Não foi possível registrar o consentimento de emissão.'; } });
-    const saveDisplayConsent = actionButton('Registrar consentimento de exibição', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateDisplayConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = displayConsent.checked; try { const result = await client.setCertificateDisplayConsent(requestedConsent); if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || displayConsent.checked !== requestedConsent) return; rememberRevocationTokens(result); if (!backendConsentConfirmed(result, requestedConsent, 'certificateDisplayConsent')) { displayConsentConfirmed = false; if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey); status.textContent = 'O servidor não confirmou o consentimento de exibição; nada foi considerado registrado.'; return; } displayConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateDisplayConsentBySession.set(consentSessionKey, true); else certificateDisplayConsentBySession.delete(consentSessionKey); } status.textContent = serverText(result, requestedConsent ? 'Consentimento de exibição registrado.' : 'Consentimento de exibição retirado.'); } catch (error) { if (consentSession !== accountSessionGeneration || accessMode !== 'account' || accountIdentity !== consentIdentity || displayConsent.checked !== requestedConsent) return; displayConsentConfirmed = false; if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey); status.textContent = 'Não foi possível registrar o consentimento de exibição.'; } });
+    const saveConsent = actionButton('Registrar consentimento de emissão', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = issueConsent.checked; const operation = ++consentOperationGeneration; const currentOperation = () => operation === consentOperationGeneration && consentSession === accountSessionGeneration && accessMode === 'account' && accountIdentity === consentIdentity && issueConsent.checked === requestedConsent; issueConsent.disabled = true; saveConsent.disabled = true; try { const result = await client.setCertificateConsent(requestedConsent); if (!currentOperation()) return; if (!backendConsentConfirmed(result, requestedConsent, 'certificateConsent')) { issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); clearIssuedCertificateDisplay(); status.textContent = 'O servidor não confirmou o consentimento de emissão; nada foi considerado registrado.'; return; } issueConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateIssueConsentBySession.set(consentSessionKey, true); else certificateIssueConsentBySession.delete(consentSessionKey); } if (!requestedConsent) clearIssuedCertificateDisplay(); status.textContent = serverText(result, requestedConsent ? 'Consentimento de emissão registrado.' : 'Consentimento de emissão retirado.'); if (requestedConsent && issuedCertificateResults[course.course_id] && location.hash === `#certificado/${course.course_id}`) render(); if (requestedConsent) await consultEligibility(); } catch (error) { if (!currentOperation()) return; issueConsentConfirmed = false; if (consentSessionKey) certificateIssueConsentBySession.delete(consentSessionKey); clearIssuedCertificateDisplay(); status.textContent = 'Não foi possível registrar o consentimento de emissão.'; } finally { if (currentOperation()) { issueConsent.disabled = false; saveConsent.disabled = false; } } });
+    const saveDisplayConsent = actionButton('Registrar consentimento de exibição', 'button button-secondary', async () => { const client = certificateClient(); if (!client || typeof client.setCertificateDisplayConsent !== 'function') { status.textContent = serviceUnavailableText(); return; } const requestedConsent = displayConsent.checked; const operation = ++consentOperationGeneration; const currentOperation = () => operation === consentOperationGeneration && consentSession === accountSessionGeneration && accessMode === 'account' && accountIdentity === consentIdentity && displayConsent.checked === requestedConsent; displayConsent.disabled = true; saveDisplayConsent.disabled = true; try { const result = await client.setCertificateDisplayConsent(requestedConsent); if (!currentOperation()) return; rememberRevocationTokens(result); if (!backendConsentConfirmed(result, requestedConsent, 'certificateDisplayConsent')) { displayConsentConfirmed = false; if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey); status.textContent = 'O servidor não confirmou o consentimento de exibição; nada foi considerado registrado.'; return; } displayConsentConfirmed = requestedConsent; if (consentSessionKey) { if (requestedConsent) certificateDisplayConsentBySession.set(consentSessionKey, true); else certificateDisplayConsentBySession.delete(consentSessionKey); } status.textContent = serverText(result, requestedConsent ? 'Consentimento de exibição registrado.' : 'Consentimento de exibição retirado.'); } catch (error) { if (!currentOperation()) return; displayConsentConfirmed = false; if (consentSessionKey) certificateDisplayConsentBySession.delete(consentSessionKey); status.textContent = 'Não foi possível registrar o consentimento de exibição.'; } finally { if (currentOperation()) { displayConsent.disabled = false; saveDisplayConsent.disabled = false; } } });
     const issue = actionButton('Emitir certificado', 'button button-primary', async () => {
       const client = certificateClient(); if (!client || typeof client.issueCourseCertificate !== 'function') { status.textContent = serviceUnavailableText(); return; }
       if (accessMode !== 'account' || !accountIdentity) { status.textContent = 'É necessário estar em uma sessão de conta ativa para emitir o certificado.'; return; }
@@ -1226,32 +1255,52 @@
       const printedName = name.value.trim(); if (printedName.split(/\s+/).filter(Boolean).length < 2) { status.textContent = 'Informe um nome impresso com dois nomes.'; name.focus(); return; }
       const issuanceIdentity = accountIdentity;
       const issuanceGeneration = accountSessionGeneration;
+      const currentIssuance = () => accountContextIsCurrent(issuanceIdentity, issuanceGeneration);
       issue.disabled = true;
       try {
         if (typeof client.getCourseCertificationStatus !== 'function') { status.textContent = serviceUnavailableText(); return; }
         const eligibility = await client.getCourseCertificationStatus(course.course_id);
-        if (!accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) return;
+        if (!currentIssuance()) return;
         statusBox.textContent = serverText(eligibility, statusAllowsIssuance(eligibility, course.course_id) ? 'Elegível segundo o servidor.' : 'Não elegível segundo o servidor.');
         statusBox.dataset.eligible = statusAllowsIssuance(eligibility, course.course_id) ? 'true' : 'false';
         if (!statusAllowsIssuance(eligibility, course.course_id)) { status.textContent = 'O servidor ainda não confirmou o status exato do curso, o consentimento remoto e a prova oficial aprovada; o certificado não foi emitido.'; return; }
-        if (!accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) return;
+        if (!currentIssuance() || !issueConsent.checked || !issueConsentConfirmed) return;
         const result = await client.issueCourseCertificate(course.course_id, printedName, true);
+        if (!currentIssuance()) return;
         // Preserve a valid private revocation credential even when the server's
         // response is too incomplete to prepare a printable certificate.
-        receiveIssuedCertificate(result, course.course_id, issuanceIdentity);
+        receiveIssuedCertificate(result, course.course_id, issuanceIdentity, issuanceGeneration);
         if (exactIssuedResponse(result)) {
           const delivery = normalizedCertificateDelivery(result, course.course_id);
           // Mesmo que a sessão mude enquanto a última chamada aguardava, a entrega
           // confirmada continua separada e é atribuída apenas à identidade original.
-          if (!accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) return;
+          if (!currentIssuance()) return;
           if (!delivery || !delivery.printableReady) { status.textContent = 'A resposta de emissão não contém os campos oficiais completos; nenhum documento foi preparado.'; return; }
           status.textContent = serverText(result, `Registro de conclusão recebido. Código: ${delivery.code}`);
-        } else if (accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) {
+        } else if (currentIssuance()) {
           status.textContent = serverText(result, 'O servidor não confirmou a emissão.');
         }
-      } catch (error) { if (accountContextIsCurrent(issuanceIdentity, issuanceGeneration)) status.textContent = 'Não foi possível emitir; a sessão pode ter expirado.'; } finally { issue.disabled = false; }
+      } catch (error) { if (currentIssuance()) status.textContent = 'Não foi possível emitir; a sessão pode ter expirado.'; } finally { if (currentIssuance()) issue.disabled = false; }
     });
-    panel.append(el('h2', '', 'Status remoto'), consult, statusBox, status, el('h2', '', 'Consentimentos separados'), issueLabel, saveConsent, displayLabel, saveDisplayConsent, nameLabel, name, issue); wrap.appendChild(panel); wrap.appendChild(privateCredentialPanel());
+    const updateIssueGate = () => {
+      const printedNameValid = validPrintedName(name.value); // !validPrintedName(name.value) permanece parte do gate de emissão.
+      const reason = accessMode !== 'account' || !accountIdentity
+        ? 'Emissão bloqueada: é necessário estar em uma sessão autenticada.'
+        : !issueConsent.checked || !issueConsentConfirmed
+          ? 'Emissão bloqueada: registre e confirme o consentimento específico de emissão.'
+          : !eligibilityConfirmed
+            ? 'Emissão bloqueada: o servidor ainda não confirmou a prova oficial aprovada com mínimo de 70%.'
+            : !printedNameValid
+              ? 'Emissão bloqueada: informe o nome completo para o certificado.'
+              : '';
+      issue.disabled = Boolean(reason);
+      issueGate.textContent = reason || 'Emissão liberada: todos os requisitos confirmados pelo servidor.';
+    };
+    name.addEventListener('input', updateIssueGate);
+    issueConsent.addEventListener('change', updateIssueGate);
+    issue.disabled = true;
+    panel.append(el('h2', '', 'Status remoto'), consult, statusBox, status, el('h2', '', 'Consentimentos separados'), issueLabel, saveConsent, displayLabel, saveDisplayConsent, nameLabel, name, issueGate, issue); wrap.appendChild(panel); wrap.appendChild(privateCredentialPanel());
+    updateIssueGate();
     const nav = el('div', 'actions-row no-print'); nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha', '#trilha')); wrap.appendChild(nav); page.appendChild(wrap); setMain(page);
   }
 
@@ -1443,7 +1492,6 @@
   function clearLearningState(reason) {
     state = emptyState();
     privateRevocationCredentials = [];
-    Object.keys(pendingCertificateDeliveriesByIdentity).forEach((identity) => { delete pendingCertificateDeliveriesByIdentity[identity]; });
     Object.keys(issuedCertificateResults).forEach((courseId) => { delete issuedCertificateResults[courseId]; });
     certificateDisplayConsentBySession.clear();
     if (reason) saveStatus.textContent = reason;
@@ -1501,6 +1549,7 @@
     replaceLearningState: replaceLearningState,
     getMode: function () { return accessMode; },
     getAccountIdentity: function () { return accessMode === 'account' ? accountIdentity : ''; },
+    getAccountSessionGeneration: function () { return accessMode === 'account' ? accountSessionGeneration : 0; },
     normalizeLegacy: normalizeLegacyState
   };
   // O adaptador de emissão deve chamar esta função com o retorno bruto da emissão.
@@ -1582,7 +1631,6 @@
     }
     if (nextMode === 'account') accountIdentity = nextIdentity || accountIdentity;
     accessMode = nextMode;
-    if (nextMode === 'account') restorePendingCertificateDeliveries(accountIdentity);
     updateAccountControls();
     // clearLearningState() may render while the previous mode is still active.
     // Render again after committing the new mode so logout/expiration cannot leave
