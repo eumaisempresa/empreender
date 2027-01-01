@@ -292,6 +292,14 @@ test('cliente ausente não fabrica certificado', async () => {
   dom.window.close();
 });
 
+test('rota pública do certificado exibe uma única cópia dos requisitos', async () => {
+  const dom = load({});
+  await open(dom, '#certificado/curso-01');
+  const rule = 'Para solicitar o certificado:';
+  assert.equal((dom.window.document.body.textContent.match(new RegExp(rule, 'g')) || []).length, 1, 'requisitos do certificado não aparecem duplicados na rota pública');
+  dom.window.close();
+});
+
 test('emissão privada sem consentimento público nem token de display renderiza sem exigir Books', async () => {
   let evidenceCalls = 0;
   const client = {

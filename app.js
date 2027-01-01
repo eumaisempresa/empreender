@@ -1197,7 +1197,7 @@
       const printActions = el('div', 'actions-row no-print'); printActions.appendChild(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()));
       wrap.append(paper, printActions, contributionInvitation());
     }
-    const panel = el('section', 'panel'); panel.appendChild(el('p', 'field-help', ruleText)); const status = el('p', 'status-line', 'Consulte o status do curso para começar.'); status.setAttribute('role', 'status');
+    const panel = el('section', 'panel'); const status = el('p', 'status-line', 'Consulte o status do curso para começar.'); status.setAttribute('role', 'status');
     const statusBox = el('p', 'feedback');
     const issueGate = el('p', 'status-line', 'Emissão bloqueada: entre na conta, confirme o consentimento, informe o nome completo e aguarde a aprovação da prova oficial (mínimo de 70%).');
     issueGate.setAttribute('role', 'status');
