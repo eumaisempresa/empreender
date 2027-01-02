@@ -90,7 +90,7 @@ class CurriculumIntegrityTests(unittest.TestCase):
 class StaticApplicationTests(unittest.TestCase):
     def test_index_uses_relative_static_assets(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('src="app.js?v=20270101-p0-3"', html)
+        self.assertIn('src="app.js?v=20270101-mobile-focus-1"', html)
         for asset in (
             'euplus-mf-config.js',
             'integrada/euplus-course-client.js',
@@ -102,8 +102,8 @@ class StaticApplicationTests(unittest.TestCase):
         ):
             version = '?v=20270101-p0-2' if asset == 'integrada/euplus-sync-ui.js' else '?v=20261231-certificate-session-1'
             self.assertIn(f'src="{asset}{version}"', html)
-        for asset in ('styles.css', 'integrada/euplus-sync-ui.css'):
-            self.assertIn(f'href="{asset}{version}"', html)
+        self.assertIn('href="styles.css?v=20270101-mobile-focus-1"', html)
+        self.assertIn('href="integrada/euplus-sync-ui.css?v=20261231-certificate-session-1"', html)
         self.assertNotIn('20261231-readonly-availability', html)
         self.assertIn('57h50', html)
         self.assertNotIn('50–60h para toda a trilha', html)

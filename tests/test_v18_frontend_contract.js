@@ -47,8 +47,8 @@ test('a carga real é 57h50 e cadastro/sync V22 permanecem habilitados', () => {
     'integrada/euplus-legacy-recovery.js',
     'euplus-sync-adapter.js',
   ]) {
-    const version = asset === 'app.js'
-      ? '20270101-p0-3'
+    const version = asset === 'app.js' || asset === 'styles.css'
+      ? '20270101-mobile-focus-1'
       : asset === 'integrada/euplus-sync-ui.js'
         ? '20270101-p0-2'
         : '20261231-certificate-session-1';

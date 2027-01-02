@@ -7,9 +7,10 @@ const { JSDOM } = require('jsdom');
 const FRONT_ID = 'empreender';
 const ROOT = path.join(__dirname, '..');
 
-function loadUi(fetchImpl = () => new Promise(() => {})) {
-  const dom = new JSDOM('<!doctype html><title>EU+</title><section id="public-course-summary"></section><section id="euplus-sync-root"></section><main id="app"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>', {
-    url: 'http://localhost/' + FRONT_ID + '/',
+function loadUi(fetchImpl = () => new Promise(() => {}), url = 'http://localhost/' + FRONT_ID + '/', { includeAccessRoot = true } = {}) {
+  const accessMarkup = includeAccessRoot ? '<section id="euplus-sync-root"></section>' : '';
+  const dom = new JSDOM(`<!doctype html><title>EU+</title><a class="skip-link" href="#public-course-summary">Pular para o catálogo</a><header><nav aria-label="Navegação principal"><a href="#trilha">Trilha</a></nav></header><section id="public-course-summary"></section>${accessMarkup}<main id="app" tabindex="-1"></main><p id="save-status"></p><button id="export-backup"></button><button id="clear-data"></button>`, {
+    url,
     runScripts: 'outside-only',
   });
   const { window } = dom;
@@ -150,4 +151,134 @@ test('catálogo aparece após manifesto e carrega sob demanda só os sete módul
   assert.equal(window.document.getElementById('public-course-summary').hidden, false, 'catálogo retorna na homepage da trilha');
   assert.equal(window.document.getElementById('euplus-sync-root').hidden, false, 'acesso retorna na homepage da trilha');
   dom.window.close();
+});
+
+function focusTestManifest() {
+  return Array.from({ length: 10 }, (_, index) => {
+    const courseId = `curso-${String(index + 1).padStart(2, '0')}`;
+    return {
+      course_id: courseId,
+      title: `Curso de teste ${index + 1}`,
+      summary: 'Resumo de teste.',
+      objective: 'Objetivo de teste.',
+      estimated_minutes: 60,
+      module_files: Array.from({ length: 7 }, (_, moduleIndex) => `${courseId}-modulo-${moduleIndex + 1}.json`),
+      final_assessment: { title: 'Mini-prova', challenge: 'Desafio de teste.', rubric: ['critério'] }
+    };
+  });
+}
+
+function emptyLearningState() {
+  return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+}
+
+test('catálogo inicial e rerender automático não focam main; primeira ordem preserva skip-link e rota real foca main', async () => {
+  const fetchImpl = (url) => url === './data/cursos.json'
+    ? Promise.resolve({ ok: true, json: () => Promise.resolve(focusTestManifest()) })
+    : Promise.resolve({ ok: true, json: () => Promise.resolve({ number: Number(url.match(/modulo-(\d+)\.json$/)[1]), title: 'Módulo de teste', outcome: 'Resultado.', lesson: 'Microaula final.', activity: 'Atividade.', book_prompt: 'Registro.', quiz: { question: '?', options: ['A', 'B'], answer_index: 0, explanation: 'Explicação.' } }) });
+  const dom = loadUi(fetchImpl);
+  const { window } = dom;
+  const app = window.document.getElementById('app');
+  const skip = window.document.querySelector('.skip-link');
+  await new Promise((resolve) => setImmediate(resolve));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.match(app.textContent, /10 cursos/);
+  assert.notEqual(window.document.activeElement, app, 'render inicial do catálogo não deve focar main');
+  assert.ok(skip.compareDocumentPosition(window.document.querySelector('nav')) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'skip-link fica antes da navegação');
+  assert.ok(window.document.querySelector('nav').compareDocumentPosition(app) & window.Node.DOCUMENT_POSITION_FOLLOWING, 'skip-link/navegação precedem main no fluxo do documento');
+
+  skip.focus();
+  assert.equal(window.document.activeElement, skip, 'skip-link continua sendo um alvo focável');
+  assert.equal(window.EUPlusFrontStagingBridge.replaceLearningState(emptyLearningState()), true);
+  assert.equal(window.document.activeElement, skip, 'rerender automático do mesmo catálogo não rouba o foco');
+
+  const routeChanged = new Promise((resolve) => window.addEventListener('hashchange', resolve, { once: true }));
+  window.location.hash = '#curso/curso-01';
+  await routeChanged;
+  for (let attempt = 0; attempt < 50 && !app.textContent.includes('Microaula final.'); attempt += 1) await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(window.document.activeElement, app, 'transição real para rota interna foca main');
+  const returnedToCatalog = new Promise((resolve) => window.addEventListener('hashchange', resolve, { once: true }));
+  window.location.hash = '#trilha';
+  await returnedToCatalog;
+  assert.equal(window.document.activeElement, app, 'retorno real à trilha mantém o destino de foco em main');
+  dom.window.close();
+});
+
+test('hashes #acesso e #euplus-sync-root continuam focando o destino de acesso após render e rerender', async () => {
+  const fetchImpl = (url) => url === './data/cursos.json'
+    ? Promise.resolve({ ok: true, json: () => Promise.resolve(focusTestManifest()) })
+    : new Promise(() => {});
+  for (const hash of ['#acesso', '#euplus-sync-root']) {
+    const dom = loadUi(fetchImpl, `http://localhost/${FRONT_ID}/${hash}`);
+    const { window } = dom;
+    const accessRoot = window.document.getElementById('euplus-sync-root');
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(window.document.activeElement, accessRoot, `${hash}: destino inicial de acesso focado`);
+    window.EUPlusFrontStagingBridge.replaceLearningState(emptyLearningState());
+    assert.equal(window.document.activeElement, accessRoot, `${hash}: rerender mantém o foco no destino de acesso`);
+    dom.window.close();
+  }
+});
+
+test('o contorno global mantém largura e deslocamento com dourado de contraste adequado', () => {
+  const styles = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+  assert.match(styles, /a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible\{outline:3px solid #8a672d;outline-offset:3px\}/i);
+});
+
+
+test('ambos os hashes de acesso focam painel em transição e usam main se o painel não existe', async () => {
+  const fetchImpl = (url) => url === './data/cursos.json'
+    ? Promise.resolve({ ok: true, json: () => Promise.resolve(focusTestManifest()) })
+    : new Promise(() => {});
+  for (const hash of ['#acesso', '#euplus-sync-root']) {
+    const withPanel = loadUi(fetchImpl, 'http://localhost/' + FRONT_ID + '/#trilha');
+    const panelWindow = withPanel.window;
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    const panelHashChanged = new Promise((resolve) => panelWindow.addEventListener('hashchange', resolve, { once: true }));
+    panelWindow.location.hash = hash;
+    await panelHashChanged;
+    assert.equal(panelWindow.document.activeElement, panelWindow.document.getElementById('euplus-sync-root'), `${hash}: transição foca painel`);
+    withPanel.window.close();
+
+    const withoutPanel = loadUi(fetchImpl, 'http://localhost/' + FRONT_ID + '/#trilha', { includeAccessRoot: false });
+    const fallbackWindow = withoutPanel.window;
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    const fallbackHashChanged = new Promise((resolve) => fallbackWindow.addEventListener('hashchange', resolve, { once: true }));
+    fallbackWindow.location.hash = hash;
+    await fallbackHashChanged;
+    assert.equal(fallbackWindow.document.activeElement, fallbackWindow.document.getElementById('app'), `${hash}: transição usa main de fallback`);
+    withoutPanel.window.close();
+
+    const initial = loadUi(fetchImpl, 'http://localhost/' + FRONT_ID + '/' + hash, { includeAccessRoot: false });
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(initial.window.document.activeElement, initial.window.document.getElementById('app'), `${hash}: inicial usa main de fallback`);
+    initial.window.close();
+  }
+});
+
+test('deep link inicial e mudança de hash aguardam o conteúdo do curso antes de focar main', async () => {
+  const manifest = focusTestManifest();
+  const requests = [];
+  const fetchImpl = (url) => {
+    if (url === './data/cursos.json') return Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) });
+    return new Promise((resolve) => requests.push({ url, resolve }));
+  };
+  const moduleData = (url) => {
+    const number = Number(url.match(/modulo-(\d+)\.json$/)[1]);
+    return { number, title: `Módulo ${number}`, outcome: 'Resultado.', lesson: 'Microaula final.', activity: 'Atividade.', book_prompt: 'Registro.', quiz: { question: '?', options: ['A', 'B'], answer_index: 0, explanation: 'Explicação.' } };
+  };
+  const tick = () => new Promise((resolve) => setImmediate(resolve));
+  const direct = loadUi(fetchImpl, 'http://localhost/' + FRONT_ID + '/#curso/curso-01');
+  const directMain = direct.window.document.getElementById('app');
+  await tick(); await tick();
+  assert.equal(requests.length, 7);
+  assert.notEqual(direct.window.document.activeElement, directMain, 'loading de módulos não deve consumir foco inicial');
+  requests.splice(0).forEach(({ url, resolve }) => resolve({ ok: true, json: () => Promise.resolve(moduleData(url)) }));
+  for (let index = 0; index < 10 && !directMain.textContent.includes('Microaula final.'); index += 1) await tick();
+  assert.equal(direct.window.document.activeElement, directMain);
+  direct.window.close();
 });
